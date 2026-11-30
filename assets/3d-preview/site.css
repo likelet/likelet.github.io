@@ -50,7 +50,7 @@ h1, .list-heading h2, .feature-band h2, .reading-row > h2, .contact-grid h2 {
 .home-hero { display: grid; grid-template-columns: minmax(0,.91fr) minmax(0,1.25fr); align-items: center; gap: 4.5%; padding-block: clamp(3rem,5.7vw,5.75rem); }
 .hero-copy h1, .profile-lead h1 { font-size: clamp(5.8rem,9.2vw,9.3rem); margin: .12em 0 .13em; line-height: .95; letter-spacing: -.07em; }
 .affiliation { color: var(--muted); font-size: clamp(.96rem,1.2vw,1.12rem); }
-.home-lead { max-width: 37ch; font-size: clamp(1.12rem,1.52vw,1.45rem); line-height: 1.5; margin-block: 1.7rem 1.8rem; letter-spacing: -.017em; }
+.home-lead { max-width: 48ch; font-size: clamp(1.12rem,1.52vw,1.45rem); line-height: 1.5; margin-bottom: 1.5rem; letter-spacing: -.017em; }
 .action-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 .action-links a, .inline-link, .list-heading a { font-size: .93rem; font-weight: 550; }
 a.primary-action { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.35rem; min-height: 44px; padding: .7rem 1.15rem; background: var(--teal); color: white; text-decoration: none; }
@@ -70,6 +70,18 @@ a.primary-action:hover { background: var(--teal-dark); }
   padding: 0; border: 0; background: transparent; color: var(--teal);
   text-decoration: underline; text-underline-offset: .23em;
 }
+.home-directions { scroll-margin-top: 1rem; padding-bottom: clamp(2.5rem, 4vw, 4rem); }
+.home-direction-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(2rem,3.4vw,3.5rem) clamp(1.5rem,3vw,3rem); }
+.home-direction {
+  grid-column: span 2; min-width: 0; display: flex; flex-direction: column;
+  border-top: 1px solid var(--rule); padding-top: 1rem;
+}
+.home-direction:nth-child(-n+2) { grid-column: span 3; }
+.home-direction h3 { font: 400 clamp(1.55rem,2.3vw,2.3rem)/1.1 var(--serif); letter-spacing: -.035em; }
+.home-direction .cell-diagram { margin-block: 1rem .6rem; }
+.home-direction .diagram-actions { font-size: .82rem; gap: 0 .9rem; }
+.home-direction > p { max-width: 53ch; font-size: .98rem; color: var(--muted); margin-bottom: .7rem; }
+.direction-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: auto; font-size: .94rem; font-weight: 600; }
 .feature-band, .reading-row { display: grid; grid-template-columns: minmax(160px,.54fr) minmax(0,1.45fr); gap: 5%; padding-block: clamp(2rem,4vw,4.3rem); border-top: 1px solid var(--ink); }
 .section-label p { margin-top: 1rem; }
 .section-label .kicker { color: var(--coral); }
@@ -125,6 +137,8 @@ address { font-style: normal; }
 @media(max-width: 900px) {
   .people-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .home-hero { grid-template-columns: 1fr 1.1fr; gap: 4%; }
+  .home-direction-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-direction, .home-direction:nth-child(-n+2) { grid-column: auto; }
 }
 @media(max-width: 800px) {
   .nav-wrap { min-height: 62px; flex-wrap: wrap; column-gap: 1rem; row-gap: 0; padding-block: 10px; }
@@ -133,11 +147,24 @@ address { font-style: normal; }
   .menu-toggle { margin-left: auto; }
   .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+@media(min-width: 681px) and (max-width: 900px) {
+  .home-direction:first-child {
+    display: grid; grid-column: 1/-1; grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
+    grid-template-areas: "heading diagram" "summary diagram" "links diagram";
+    gap: .6rem 1.5rem; align-items: start;
+  }
+  .home-direction:first-child h3 { grid-area: heading; align-self: end; }
+  .home-direction:first-child .cell-diagram { grid-area: diagram; margin: 0; }
+  .home-direction:first-child > p { grid-area: summary; margin-bottom: 0; }
+  .home-direction:first-child .direction-links { grid-area: links; margin: 0; }
+}
 @media(max-width: 680px) {
   .home-hero, .profile-hero, .contact-grid, .detail-layout { grid-template-columns: minmax(0,1fr); gap: 2rem; }
   .home-hero { padding-top: 2.5rem; }
   .hero-copy h1, .profile-lead h1 { font-size: clamp(4.6rem,18vw,6.8rem); }
-  .home-lead { max-width: 43ch; margin-block: 1.1rem 1.4rem; }
+  .home-lead { max-width: 43ch; margin-bottom: 1.4rem; }
+  .home-direction-grid { grid-template-columns: minmax(0,1fr); }
+  .home-directions .list-heading { flex-direction: column; align-items: flex-start; gap: .5rem; padding-block: 1.4rem; }
   .profile-hero { gap: 1.5rem; }
   .pi-photo { justify-self: start; width: min(56%,240px); }
   .feature-band, .reading-row { grid-template-columns: 1fr; gap: 1.35rem; }

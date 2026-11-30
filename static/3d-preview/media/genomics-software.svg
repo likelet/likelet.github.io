@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320"
+     class="direction-schematic gs-schematic" role="img" aria-labelledby="gs-title gs-description"
+     font-family="Arial, Helvetica, sans-serif">
+  <title id="gs-title">GCAP infers circular amplification from a copy-number profile</title>
+  <desc id="gs-description">A scan moves across a schematic sequencing-derived copy-number profile. A focal peak is highlighted and a dashed arrow leads to a circular DNA symbol, representing a prediction of circular amplification.</desc>
+  <defs>
+    <linearGradient id="gs-peak-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#edb5ac" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#f6dcd5" stop-opacity=".26"/>
+    </linearGradient>
+    <radialGradient id="gs-ring-halo">
+      <stop offset=".68" stop-color="#f4eaf1"/>
+      <stop offset="1" stop-color="#f9f4f7" stop-opacity=".25"/>
+    </radialGradient>
+    <clipPath id="gs-reveal-clip">
+      <rect class="gs-motion gs-reveal" x="64" y="50" width="231" height="180"/>
+    </clipPath>
+    <style>
+      .gs-schematic .gs-motion { animation-duration: 6.4s; animation-iteration-count: infinite; animation-timing-function: linear; }
+      .gs-schematic .gs-reveal { transform-origin: 64px 0; animation-name: gs-trace; }
+      .gs-schematic .gs-cursor { animation-name: gs-scan; }
+      .gs-schematic .gs-peak { animation-name: gs-highlight; }
+      .gs-schematic .gs-signal { animation-name: gs-transmit; }
+      .gs-schematic .gs-ring { transform-origin: 485px 144px; animation-name: gs-resolve; }
+      .gs-schematic .gs-halo { transform-origin: 485px 144px; animation-name: gs-glow; }
+      .gs-schematic[data-playback="paused"] .gs-motion { animation-play-state: paused; }
+      @media (prefers-reduced-motion: reduce) {
+        .gs-schematic:not([data-playback="playing"]):not([data-playback="paused"]) .gs-motion { animation: none; }
+      }
+      @keyframes gs-trace {
+        0%, 100% { transform: scaleX(0); }
+        35% { transform: scaleX(.67); }
+        51%, 88% { transform: scaleX(1); }
+        98% { transform: scaleX(0); }
+      }
+      @keyframes gs-scan {
+        0%, 100% { opacity: 0; transform: translateX(0); }
+        5% { opacity: .64; transform: translateX(20px); }
+        35% { opacity: .92; transform: translateX(149px); }
+        51% { opacity: .48; transform: translateX(224px); }
+        57%, 92% { opacity: 0; transform: translateX(224px); }
+        98% { opacity: 0; transform: translateX(0); }
+      }
+      @keyframes gs-highlight {
+        0%, 17%, 100% { opacity: .15; }
+        35% { opacity: 1; }
+        56%, 83% { opacity: .80; }
+      }
+      @keyframes gs-transmit {
+        0%, 42%, 100% { opacity: 0; transform: translateX(0); }
+        46% { opacity: 1; transform: translateX(6px); }
+        60% { opacity: 1; transform: translateX(63px); }
+        65%, 91% { opacity: 0; transform: translateX(77px); }
+      }
+      @keyframes gs-resolve {
+        0%, 40%, 100% { opacity: .36; transform: scale(.82) rotate(-12deg); }
+        56% { opacity: .63; transform: scale(.90) rotate(-7deg); }
+        70% { opacity: 1; transform: scale(1.045) rotate(1deg); }
+        82% { opacity: 1; transform: scale(1) rotate(0deg); }
+      }
+      @keyframes gs-glow {
+        0%, 49%, 100% { opacity: .12; transform: scale(.80); }
+        69% { opacity: .95; transform: scale(1.05); }
+        85% { opacity: .76; transform: scale(1); }
+      }
+    </style>
+  </defs>
+  <rect width="640" height="320" fill="#fff"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Segment-level estimates and their scattered observations. -->
+    <path d="M64 72 V213 H295" stroke="#b9c8c9" stroke-width="2"/>
+    <path d="M66 103 H294 M66 145 H294 M66 186 H294" stroke="#e1e8e6" stroke-width="1.4" stroke-dasharray="3 6"/>
+    <path class="gs-motion gs-peak" d="M174 182 V128 H187 V86 H203 V73 H214 V98 H226 V143 H236 V182 Z"
+          fill="url(#gs-peak-shade)"/>
+    <g fill="#83a5a7" opacity=".78">
+      <circle cx="70" cy="189" r="2.3"/><circle cx="78" cy="184" r="2.5"/>
+      <circle cx="88" cy="193" r="2.2"/><circle cx="99" cy="186" r="2.5"/>
+      <circle cx="108" cy="174" r="2.2"/><circle cx="116" cy="168" r="2.3"/>
+      <circle cx="125" cy="177" r="2.3"/><circle cx="134" cy="170" r="2.4"/>
+      <circle cx="143" cy="185" r="2.2"/><circle cx="154" cy="179" r="2.4"/>
+      <circle cx="164" cy="186" r="2.4"/><circle cx="241" cy="181" r="2.3"/>
+      <circle cx="249" cy="186" r="2.4"/><circle cx="258" cy="179" r="2.3"/>
+      <circle cx="267" cy="166" r="2.3"/><circle cx="276" cy="174" r="2.3"/>
+      <circle cx="286" cy="181" r="2.4"/>
+    </g>
+    <g fill="#c57f80">
+      <circle cx="179" cy="132" r="2.6"/><circle cx="184" cy="123" r="2.3"/>
+      <circle cx="193" cy="89" r="2.4"/><circle cx="198" cy="80" r="2.5"/>
+      <circle cx="207" cy="68" r="2.5"/><circle cx="212" cy="77" r="2.3"/>
+      <circle cx="219" cy="94" r="2.5"/><circle cx="224" cy="101" r="2.3"/>
+      <circle cx="231" cy="147" r="2.6"/>
+    </g>
+    <path d="M66 188 H103 V172 H139 V182 H174 V128 H187 V86 H203 V73 H214 V98 H226 V143 H236 V182 H264 V170 H281 V180 H293"
+          stroke="#bbd0cf" stroke-width="3"/>
+    <g clip-path="url(#gs-reveal-clip)" stroke-width="4">
+      <path d="M66 188 H103 V172 H139 V182 H174 M236 182 H264 V170 H281 V180 H293" stroke="#59868a"/>
+      <path d="M174 182 V128 H187 V86 H203 V73 H214 V98 H226 V143 H236 V182" stroke="#b56c78"/>
+    </g>
+    <g class="gs-motion gs-cursor" opacity="0">
+      <path d="M68 60 V209" stroke="#89aeb0" stroke-width="11" opacity=".32"/>
+      <path d="M68 60 V209" stroke="#699697" stroke-width="1.5"/>
+    </g>
+
+    <path d="M312 145 H384" stroke="#93a7a9" stroke-width="2.6" stroke-dasharray="3 6"/>
+    <path d="m379 138 9 7 -9 7" stroke="#779295" stroke-width="2.6"/>
+    <circle class="gs-motion gs-signal" cx="309" cy="145" r="5" fill="#8d717f" stroke="white" stroke-width="1.3" opacity="0"/>
+
+    <!-- This circular symbol denotes a predicted class. Its colored features are illustrative. -->
+    <ellipse class="gs-motion gs-halo" cx="485" cy="144" rx="85" ry="89" fill="url(#gs-ring-halo)"/>
+    <g class="gs-motion gs-ring">
+      <path d="M477 85 C505 79 534 100 543 128 C554 158 536 190 507 201
+               C478 211 447 199 431 178 C417 159 418 135 430 116 C442 98 458 91 477 85 Z"
+            stroke="#876c8a" stroke-width="10"/>
+      <path d="M477 85 C505 79 534 100 543 128 C554 158 536 190 507 201
+               C478 211 447 199 431 178 C417 159 418 135 430 116 C442 98 458 91 477 85 Z"
+            stroke="#e1d0df" stroke-width="5.7"/>
+      <path d="M477 85 C487 83 501 85 512 91 M544 149 C543 167 532 184 516 195"
+            stroke="#ac6977" stroke-width="12.5"/>
+      <path d="M477 85 C487 83 501 85 512 91 M544 149 C543 167 532 184 516 195"
+            stroke="#e6a7a0" stroke-width="7.4"/>
+      <path d="M445 191 C438 186 430 178 427 170" stroke="#5c8b8b" stroke-width="11.5"/>
+      <path d="M445 191 C438 186 430 178 427 170" stroke="#a6c9c2" stroke-width="6.6"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-size="22" font-weight="600">
+    <text x="178" y="263" fill="#4d7077">copy-number profile</text>
+    <text x="485" y="263" fill="#745978">predicted ecDNA</text>
+  </g>
+</svg>

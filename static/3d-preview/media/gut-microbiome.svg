@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320"
+     class="direction-schematic" role="img" aria-labelledby="gm-title gm-description"
+     font-family="Arial, Helvetica, sans-serif">
+  <title id="gm-title">Gut microbial communities in controls and people with colorectal cancer</title>
+  <desc id="gm-description">Two circular views compare patterns observed in gut microbiome cohorts. Curved rods and paired round cells represent bacteria, and purple faceted shapes represent viruses. Lines reveal which microbes tend to occur together. The colorectal cancer example has a virus at the center of several associations. Both networks are illustrative.</desc>
+  <defs>
+    <radialGradient id="gm-field">
+      <stop stop-color="#fffdf8"/>
+      <stop offset=".82" stop-color="#faf6ed"/>
+      <stop offset="1" stop-color="#f3ede4"/>
+    </radialGradient>
+    <linearGradient id="gm-olive" x1="0" y1="0" x2=".55" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#dae6c3"/>
+      <stop offset="1" stop-color="#a7c2a2"/>
+    </linearGradient>
+    <linearGradient id="gm-gold" x1="0" y1="0" x2=".55" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#f2d9a6"/>
+      <stop offset="1" stop-color="#d6b077"/>
+    </linearGradient>
+    <g id="gm-rod">
+      <path d="M-21 -4 C-21 -10 -15 -13 -8 -12 C-1 -10 7 -7 16 -8
+               C24 -9 28 -3 25 3 C23 9 18 11 10 10 C0 10 -5 7 -13 7 C-19 7 -22 2 -21 -4Z"
+            fill="url(#gm-olive)" stroke="#708c70" stroke-width="2"/>
+      <path d="M-16 -5 Q-13 -10 -8 -8 Q4 -3 13 -4" fill="none" stroke="#f2f6df" stroke-width="1.9"/>
+      <g fill="#89a487">
+        <ellipse cx="-8" cy="1" rx="2.2" ry="1.6"/>
+        <circle cx="13" cy="3" r="1.9"/>
+      </g>
+    </g>
+    <g id="gm-curved">
+      <path d="M-21 -3 C-19 -8 -14 -8 -10 -5 C-2 2 4 2 12 -5
+               C16 -9 20 -9 23 -5 C27 -1 24 5 20 9 C10 19 -7 18 -18 8 C-21 5 -23 1 -21 -3Z"
+            fill="url(#gm-gold)" stroke="#ad8959" stroke-width="2"/>
+      <path d="M-17 0 Q-13 -1 -10 3 Q0 11 11 5" fill="none" stroke="#f9e9c7" stroke-width="1.9"/>
+      <g fill="#b99662">
+        <circle cx="5" cy="10" r="1.5"/>
+        <ellipse cx="17" cy="2" rx="2.2" ry="1.4" transform="rotate(-37 17 2)"/>
+      </g>
+    </g>
+    <g id="gm-pair" stroke="#77958a" stroke-width="1.9">
+      <path d="M-13 -9 C-9 -15 -1 -14 3 -9 C8 -2 4 6 -3 8 C-10 11 -17 6 -17 0 Q-17 -5 -13 -9Z"
+            fill="#b3cec0"/>
+      <path d="M1 -4 C6 -10 13 -9 16 -4 C21 2 17 10 11 13 C5 15 -2 11 -3 5 Q-4 0 1 -4Z"
+            fill="#c7dccc"/>
+      <path d="M-13 -4 Q-12 -9 -6 -9 M1 3 Q1 -2 7 -3" fill="none" stroke="#eaf4e6"/>
+    </g>
+    <g id="gm-phage">
+      <path d="M0 4 V14 M-4 11 H4 M0 14 L-9 19 -12 25 M0 14 L7 18 12 24 M0 15 L1 24"
+            fill="none" stroke="#937991" stroke-width="2.3"/>
+      <path d="M-10 -14 L0 -20 11 -14 13 -4 4 4 -6 3 -13 -4Z"
+            fill="#d7c8dc" stroke="#8d7693" stroke-width="2"/>
+      <path d="M-10 -14 L-4 -7 6 -8 11 -14 M-4 -7 L-6 3 M6 -8 L4 4 M0 -20 L-4 -7"
+            fill="none" stroke="#a28aa8" stroke-width="1.3"/>
+    </g>
+    <g id="gm-rim">
+      <path d="M-119 -1 C-120 -59 -72 -106 -13 -112 C48 -118 103 -86 119 -32
+               C139 23 109 80 58 103 C7 126 -51 114 -88 79 C-108 59 -119 29 -119 -1Z"
+            fill="url(#gm-field)" stroke="#cdbfac" stroke-width="2"/>
+      <path d="M-108 -14 C-103 -57 -67 -92 -25 -99 M-10 -102 Q12 -107 34 -99
+               M105 36 Q93 71 62 88 M45 96 Q27 103 9 104"
+            fill="none" stroke="#e5d9c8" stroke-width="1.7"/>
+    </g>
+    <style>
+      .direction-schematic .gm-motion { animation-duration: 6.4s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+      .direction-schematic .gm-locate { animation-name: gm-locate; }
+      .direction-schematic .gm-left-link { animation-name: gm-left-link; stroke-dasharray: 1; }
+      .direction-schematic .gm-right-link { animation-name: gm-right-link; stroke-dasharray: 1; }
+      .direction-schematic .gm-hub { animation-name: gm-hub; transform-origin: 469px 142px; }
+      .direction-schematic[data-playback="paused"] .gm-motion { animation-play-state: paused; }
+      @media (prefers-reduced-motion: reduce) {
+        .direction-schematic:not([data-playback="playing"]):not([data-playback="paused"]) .gm-motion { animation: none; }
+      }
+      @keyframes gm-locate {
+        0%, 100% { transform: translate(var(--gm-x), var(--gm-y)); }
+        28%, 84% { transform: translate(0, 0); }
+      }
+      @keyframes gm-left-link {
+        0%, 13%, 100% { stroke-dashoffset: 1; opacity: 0; }
+        18% { opacity: .75; }
+        43%, 82% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      @keyframes gm-right-link {
+        0%, 32%, 100% { stroke-dashoffset: 1; opacity: 0; }
+        41% { opacity: .75; }
+        65%, 84% { stroke-dashoffset: 0; opacity: 1; }
+      }
+      @keyframes gm-hub {
+        0%, 38%, 100% { transform: scale(.58); opacity: 0; }
+        66%, 84% { transform: scale(1); opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect width="640" height="320" fill="#fff"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use href="#gm-rim" transform="translate(166 142)"/>
+    <use href="#gm-rim" transform="translate(470 142)"/>
+
+    <!-- Undirected lines represent co-occurrence across samples. -->
+    <g fill="none" stroke="#98aaa2" stroke-width="2.7">
+      <path class="gm-motion gm-left-link" pathLength="1" d="M110 106 L168 80"/>
+      <path class="gm-motion gm-left-link" pathLength="1" d="M110 106 L111 178"/>
+      <path class="gm-motion gm-left-link" pathLength="1" d="M111 178 L164 145"/>
+      <path class="gm-motion gm-left-link" pathLength="1" d="M164 145 L224 106"/>
+      <path class="gm-motion gm-left-link" pathLength="1" d="M224 106 L226 174"/>
+      <path class="gm-motion gm-left-link" pathLength="1" d="M226 174 L179 209"/>
+      <path class="gm-motion gm-left-link" pathLength="1" d="M179 209 L111 178"/>
+    </g>
+    <g fill="none" stroke="#a694a7" stroke-width="2.7">
+      <path class="gm-motion gm-right-link" pathLength="1" d="M406 105 L469 142"/>
+      <path class="gm-motion gm-right-link" pathLength="1" d="M473 77 L469 142"/>
+      <path class="gm-motion gm-right-link" pathLength="1" d="M534 104 L469 142"/>
+      <path class="gm-motion gm-right-link" pathLength="1" d="M546 173 L469 142"/>
+      <path class="gm-motion gm-right-link" pathLength="1" d="M496 211 L469 142"/>
+      <path class="gm-motion gm-right-link" pathLength="1" d="M408 189 L469 142"/>
+      <path class="gm-motion gm-right-link" pathLength="1" d="M534 104 L546 173"/>
+    </g>
+    <circle class="gm-motion gm-hub" cx="469" cy="142" r="34" fill="#f0e6ee" stroke="#bba9ba" stroke-width="1.5"/>
+
+    <g class="gm-motion gm-locate" style="--gm-x:-12px;--gm-y:11px">
+      <use href="#gm-curved" transform="translate(110 106) rotate(-29)"/>
+      <use href="#gm-rod" transform="translate(406 105) rotate(-27)"/>
+    </g>
+    <g class="gm-motion gm-locate" style="--gm-x:17px;--gm-y:-5px">
+      <use href="#gm-phage" transform="translate(168 80) rotate(-19) scale(.94)"/>
+      <use href="#gm-curved" transform="translate(473 77) rotate(18)"/>
+    </g>
+    <g class="gm-motion gm-locate" style="--gm-x:9px;--gm-y:10px">
+      <use href="#gm-rod" transform="translate(224 106) rotate(42)"/>
+      <use href="#gm-phage" transform="translate(534 104) rotate(38) scale(.9)"/>
+    </g>
+    <g class="gm-motion gm-locate" style="--gm-x:-15px;--gm-y:11px">
+      <use href="#gm-pair" transform="translate(164 145) rotate(-19)"/>
+      <use href="#gm-phage" transform="translate(469 142) rotate(-22) scale(1.08)"/>
+    </g>
+    <g class="gm-motion gm-locate" style="--gm-x:14px;--gm-y:-3px">
+      <use href="#gm-phage" transform="translate(226 174) rotate(37) scale(.93)"/>
+      <use href="#gm-pair" transform="translate(546 173) rotate(-18)"/>
+    </g>
+    <g class="gm-motion gm-locate" style="--gm-x:-8px;--gm-y:13px">
+      <use href="#gm-curved" transform="translate(179 209) rotate(-18) scale(.88)"/>
+      <use href="#gm-curved" transform="translate(496 211) rotate(-39) scale(.91)"/>
+    </g>
+    <g class="gm-motion gm-locate" style="--gm-x:-10px;--gm-y:-15px">
+      <use href="#gm-rod" transform="translate(111 178) rotate(65) scale(.91)"/>
+      <use href="#gm-phage" transform="translate(408 189) rotate(22) scale(.89)"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-size="23" font-weight="600" fill="#68594e">
+    <text x="167" y="288">control group</text>
+    <text x="471" y="288">colorectal cancer</text>
+  </g>
+</svg>

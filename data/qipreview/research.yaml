@@ -14,26 +14,38 @@ features:
 
 directions:
   - field: Immunotherapy biomarkers
+    illustration: tumor-immune-suppression
+    example: In gastric cancer, signals between tumor cells and nearby immune cells can help explain resistance to immunotherapy.
     question: Which tumors respond to immunotherapy?
     text: We study how genetic alterations and the local immune environment relate to response in gastrointestinal cancers.
     link: /3d-preview/research/treatment-response/
     label: Explore the gastric cancer study
   - field: Cancer genomics software
+    illustration: genomics-software
+    example: Our GCAP software uses DNA copy-number patterns to flag genes that may be amplified on circles outside the chromosomes.
+    example_link: /3d-preview/research/extrachromosomal-dna/
+    example_label: Explore the GCAP study
     question: What else can we learn from existing sequencing data?
     text: We develop algorithms and curate resources for researchers studying tumor mutations, evolution, and gene amplification.
     link: /3d-preview/tools/
     label: Browse tools and databases
   - field: Targeted therapy
+    illustration: targeted-therapy
+    example: Under combined KRAS and EGFR inhibition, some colorectal tumor cells acquire features of intestinal Paneth cells.
     question: How do tumors adapt to targeted drugs?
     text: We trace changes in cancer cells during treatment to investigate resistance. In colorectal cancer, one study examined how cells adopted features of intestinal Paneth cells during KRAS and EGFR inhibition.
     link: https://pubmed.ncbi.nlm.nih.gov/41237766/
     label: Read the KRAS and EGFR study
   - field: Machine learning
+    illustration: machine-learning
+    example: A model learns differences in Raman spectra to distinguish gastric cancer cell lines.
     question: Which measurements help us recognize cancer or estimate prognosis?
     text: We develop models that connect measurable features of tumors to clinical questions. One investigation used light-scattering spectra to distinguish gastric cell lines.
     link: https://doi.org/10.1016/j.csbj.2022.12.050
     label: Read the Raman spectroscopy study
   - field: The gut microbiome
+    illustration: gut-microbiome
+    example: We compare how gut bacteria and viruses occur together in people with colorectal cancer and in controls.
     question: What changes in the gut microbial community accompany cancer?
     text: We study relationships among microbes and the tumor environment. In colorectal cancer cohorts, we examined how patterns involving both bacteria and viruses differed between patients and controls.
     link: https://pubmed.ncbi.nlm.nih.gov/40462511/

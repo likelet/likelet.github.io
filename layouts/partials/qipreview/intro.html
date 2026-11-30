@@ -7,10 +7,28 @@
   <div class="hero-copy"><p class="kicker">Cancer bioinformatics</p>
     <h1>Qi Zhao</h1>
     <p class="affiliation">Professor, {{ $affiliation }}</p>
-    <p class="home-lead">I study why gastrointestinal tumors respond differently to treatment. My group uses genomics and single-cell data to understand how cancer cells and their neighbors shape that response.</p>
-    <div class="action-links"><a class="primary-action" href="/3d-preview/research/">Explore the research <span aria-hidden="true">↗</span></a><a href="/3d-preview/about/">About me</a></div>
   </div>
-  {{ partial "qipreview/cell-interactions.html" "home" }}
+  <div class="home-introduction">
+    <p class="home-lead">I study why gastrointestinal tumors respond differently to treatment. My group uses genomics and single-cell data to understand how cancer cells and their neighbors shape that response.</p>
+    <div class="action-links"><a class="primary-action" href="#research-directions">Explore the research <span aria-hidden="true">↓</span></a><a href="/3d-preview/about/">About me</a></div>
+  </div>
+</section>
+<section class="home-directions" id="research-directions" aria-labelledby="home-directions-heading">
+  <div class="list-heading"><h2 id="home-directions-heading">Research directions</h2><a href="/3d-preview/research/">Research overview <span aria-hidden="true">→</span></a></div>
+  <div class="home-direction-grid">
+    {{ range site.Data.qipreview.research.directions }}
+      <article class="home-direction" data-research-direction="{{ .illustration }}">
+        <h3>{{ .field }}</h3>
+        {{ $figureID := cond (eq .illustration "tumor-immune-suppression") "tissue-figure" (printf "%s-figure" .illustration) }}
+        {{ partial "qipreview/direction-figure.html" (dict "name" .illustration "id" $figureID "label" .field) }}
+        <p>{{ .example }}</p>
+        <div class="direction-links">
+          {{ if .example_link }}<a href="{{ .example_link }}">{{ .example_label }} <span aria-hidden="true">↗</span></a>{{ end }}
+          <a href="{{ .link }}">{{ .label }} <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    {{ end }}
+  </div>
 </section>
 <section class="feature-band">
   <div class="section-label"><span class="kicker">Featured study</span><p>Cancer Cell<br>2026</p></div>

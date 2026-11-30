@@ -10,7 +10,7 @@
   <div class="study-body">
     <div class="study-illustration">
       {{ if eq .kind "tissue" }}
-        {{ partial "qipreview/cell-interactions.html" "study" }}
+        {{ partial "qipreview/direction-figure.html" (dict "name" "tumor-immune-suppression" "id" "cell-interactions" "label" "Tumor and immune cell interaction") }}
       {{ else }}
         {{ partial "qipreview/figure.html" .kind }}
       {{ end }}

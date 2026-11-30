@@ -7,6 +7,13 @@ from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 
+DIRECTION_DIAGRAMS = (
+    "tumor-immune-suppression", "genomics-software", "targeted-therapy",
+    "machine-learning", "gut-microbiome",
+)
+SCHEMATIC_CLASSES = {"tumor-schematic", "direction-schematic"}
+
+
 class Page(HTMLParser):
     def __init__(self, file):
         super().__init__()
@@ -20,14 +27,15 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
-        if tag == "svg" and "tumor-schematic" in attrs.get("class", "").split():
+        if tag == "svg" and SCHEMATIC_CLASSES.intersection(attrs.get("class", "").split()):
             self.in_schematic = True
+            self.schematic_labels.append([])
         elif tag == "text" and self.in_schematic:
             self.label_parts = []
 
     def handle_endtag(self, tag):
         if tag == "text" and self.label_parts is not None:
-            self.schematic_labels.append(" ".join("".join(self.label_parts).split()))
+            self.schematic_labels[-1].append(" ".join("".join(self.label_parts).split()))
             self.label_parts = None
         elif tag == "svg":
             self.in_schematic = False
@@ -41,6 +49,24 @@ class Page(HTMLParser):
         return [attrs[key] for t, attrs in self.tags if t == tag and key in attrs]
 
 
+def check_diagram_assets(directory, name):
+    ns = "{http://www.w3.org/2000/svg}"
+    svg = ET.parse(directory / (name + ".svg")).getroot()
+    assert svg.tag == ns + "svg" and svg.get("role") == "img", name
+    description = (svg.findtext(ns + "desc") or "").strip()
+    assert (svg.findtext(ns + "title") or "").strip() and description, f"Missing SVG title or description: {name}"
+    labels = [" ".join("".join(node.itertext()).split()) for node in svg.iter(ns + "text")]
+    assert len(labels) == 2 and all(labels) and labels[0] != labels[1], f"Expected two visible labels: {name}, {labels}"
+    if name == "tumor-immune-suppression":
+        assert sorted(labels) == ["immune cell", "tumor cell"], labels
+        assert all(term in description.lower() for term in (*labels, "local immune suppression")), description
+    css = " ".join(node.text or "" for node in svg.iter(ns + "style"))
+    assert all(token in css for token in ("@keyframes", "infinite", "prefers-reduced-motion")), name
+    gif = (directory / (name + ".gif")).read_bytes()
+    assert gif.startswith(b"GIF89a") and b"NETSCAPE2.0\x03\x01\x00\x00\x00" in gif, f"Expected a looping GIF: {name}"
+    return labels
+
+
 def verify(build):
     base = "/3d-preview/"
     pages = {}
@@ -49,38 +75,30 @@ def verify(build):
         pages[route] = Page(file)
     assert base in pages, "Missing preview homepage"
     study = base + "research/treatment-response/"
-    diagram = base + "media/tumor-immune-suppression.svg"
-    animation = base + "media/tumor-immune-suppression.gif"
     study_anchor = study + "#cell-interactions"
-    expected_labels = ["immune cell", "tumor cell"]
     for route in (base, base + "research/"):
         assert study_anchor in pages[route].values("a", "href"), f"Missing diagram link at {route}"
-    for route, anchor in ((base, "tissue-figure"), (study, "cell-interactions")):
+    home = pages[base]
+    assert home.values("section", "id").count("research-directions") == 1, "Missing research directions section"
+    assert home.values("article", "data-research-direction") == list(DIRECTION_DIAGRAMS), "Expected all five research directions"
+    media = build / "3d-preview/media"
+    labels = {name: check_diagram_assets(media, name) for name in DIRECTION_DIAGRAMS}
+    for route, anchor, names in ((base, "tissue-figure", DIRECTION_DIAGRAMS), (study, "cell-interactions", DIRECTION_DIAGRAMS[:1])):
         page = pages[route]
-        assert sum(attrs.get("id") == anchor for _, attrs in page.tags) == 1, f"Missing or duplicate #{anchor} at {route}"
+        ids = [attrs["id"] for _, attrs in page.tags if "id" in attrs]
+        assert anchor in ids and len(ids) == len(set(ids)), f"Missing #{anchor} or duplicate IDs at {route}"
         drawings = [attrs for tag, attrs in page.tags if tag == "svg"
-                    and "tumor-schematic" in attrs.get("class", "").split()]
-        assert len(drawings) == 1 and drawings[0].get("role") == "img", f"Missing accessible inline diagram at {route}"
-        assert sorted(page.schematic_labels) == expected_labels, f"Unexpected diagram labels at {route}: {page.schematic_labels}"
+                    and SCHEMATIC_CLASSES.intersection(attrs.get("class", "").split())]
+        assert len(drawings) == len(names) and all(svg.get("role") == "img" for svg in drawings), route
+        assert page.schematic_labels == [labels[name] for name in names], f"Inline/download labels differ at {route}"
         controls = [attrs for tag, attrs in page.tags if tag == "button" and "data-motion-toggle" in attrs]
-        assert len(controls) == 1, f"Missing playback control at {route}"
+        assert len(controls) == len(names), f"Expected one playback control per diagram at {route}"
         downloads = [urlsplit(attrs["href"]).path for tag, attrs in page.tags if tag == "a" and "download" in attrs]
-        for asset in (diagram, animation):
-            assert downloads.count(asset) == 1, f"Missing or duplicate download for {asset} at {route}"
-    svg = ET.parse(build / diagram.lstrip("/")).getroot()
-    namespace = "{http://www.w3.org/2000/svg}"
-    assert svg.tag == namespace + "svg", "Expected a standalone SVG"
-    assert (svg.findtext(namespace + "title") or "").strip(), "Missing SVG title"
-    description = (svg.findtext(namespace + "desc") or "").lower()
-    assert all(term in description for term in (*expected_labels, "local immune suppression")), "Missing description of the interacting cells or outcome"
-    css = " ".join(node.text or "" for node in svg.iter(namespace + "style"))
-    assert "@keyframes" in css and "infinite" in css, "The SVG must keep animating after its first cycle"
-    assert "prefers-reduced-motion" in css, "Missing standalone SVG reduced-motion styling"
-    gif = (build / animation.lstrip("/")).read_bytes()
-    assert gif.startswith(b"GIF89a") and b"NETSCAPE2.0\x03\x01\x00\x00\x00" in gif, "Expected a looping GIF download"
-    labels = [" ".join("".join(node.itertext()).split()) for node in svg.iter(namespace + "text")]
-    assert sorted(labels) == expected_labels, f"Unexpected standalone diagram labels: {labels}"
-    assert not pages[base].values("figure", "data-science-model"), "Home should feature the tumor diagram"
+        for name in names:
+            for extension in ("svg", "gif"):
+                asset = f"{base}media/{name}.{extension}"
+                assert downloads.count(asset) == 1, f"Missing or duplicate download for {asset} at {route}"
+    assert not home.values("figure", "data-science-model"), "Home should feature the direction diagrams"
     illustrated = {
         "research/": ["tissue", "ecdna"],
         "research/treatment-response/": ["tissue"],

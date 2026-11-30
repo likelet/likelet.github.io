@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320"
+     class="direction-schematic" role="img" aria-labelledby="ml-title ml-description"
+     font-family="Arial, Helvetica, sans-serif">
+  <title id="ml-title">Classifying gastric cell lines by their Raman spectra</title>
+  <desc id="ml-description">Light scattered by a gastric cell gives a spectrum with a characteristic pattern of peaks. The model assigns the illustrated spectrum to the upper of two example cell lines, shown with a matching peak pattern. The curves are schematic.</desc>
+  <defs>
+    <linearGradient id="ml-area" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#82b9b8" stop-opacity=".66"/>
+      <stop offset="1" stop-color="#d6ebe7" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="ml-cytoplasm" x1="0" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e8f3ec"/>
+      <stop offset="1" stop-color="#a5cec0"/>
+    </linearGradient>
+    <linearGradient id="ml-second" x1="0" y1="0" x2=".9" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#eee4ee"/>
+      <stop offset="1" stop-color="#c4b3ce"/>
+    </linearGradient>
+    <path id="ml-input" d="M0 92 Q4 92 7 90 T15 90 Q19 90 22 85 L26 72
+      Q28 66 30 76 L33 86 Q36 92 39 84 L44 65 Q46 58 48 47 Q50 40 52 58
+      L55 75 Q58 87 61 82 L65 76 Q68 75 70 82 Q72 86 75 81
+      Q79 73 81 59 L85 28 Q88 2 91 9 Q93 12 95 44 L98 69 Q100 84 103 77
+      L107 61 Q109 55 111 63 L116 80 Q118 85 121 82 L125 77 Q129 69 132 58
+      Q136 45 139 52 Q141 55 144 70 Q147 83 150 79 L156 64 Q159 58 161 65
+      L165 79 Q168 85 171 82 L176 77 Q180 73 183 80 Q187 88 192 86
+      Q196 85 200 88 Q204 91 210 89"/>
+    <path id="ml-reference" d="M0 92 Q7 90 15 91 Q19 92 23 77 Q28 60 31 78
+      Q36 92 40 81 L47 61 Q49 51 52 65 L57 83 Q62 90 67 79 Q70 74 74 82
+      Q78 89 82 77 L87 59 Q90 49 94 65 L99 81 Q102 87 106 71 L110 54
+      Q112 47 115 65 Q119 86 123 80 L129 60 Q133 45 136 15 Q139 -1 142 19
+      L146 62 Q149 79 152 74 L157 52 Q159 43 162 57 L166 73 Q169 83 173 77
+      L180 68 Q184 65 187 77 Q191 88 196 83 Q203 92 210 88"/>
+    <clipPath id="ml-reveal">
+      <rect class="ml-motion ml-clip" x="59" y="98" width="224" height="154"/>
+    </clipPath>
+    <g id="ml-cell">
+      <path d="M-22 -3 C-23 -13 -16 -20 -8 -21 C-1 -22 4 -25 12 -20
+               C19 -16 19 -11 23 -4 C27 4 20 9 17 15 C13 21 4 18 -3 21
+               C-11 24 -17 19 -20 13 C-24 7 -20 5 -22 -3Z"
+            fill="url(#ml-cytoplasm)" stroke="#5e928a" stroke-width="2"/>
+      <path d="M-17 -7 Q-16 -17 -7 -17 M9 16 Q16 15 17 10"
+            fill="none" stroke="#eef8ee" stroke-width="1.7"/>
+      <path d="M-9 -6 C-4 -12 4 -12 9 -8 C15 -2 12 6 6 9 C-1 12 -9 8 -11 2 Q-12 -2 -9 -6Z"
+            fill="#83b5a9" stroke="#578e83" stroke-width="1.5"/>
+      <circle cx="2" cy="-1" r="3.4" fill="#548b80"/>
+      <circle cx="15" cy="3" r="1.6" fill="#93bfb4"/>
+    </g>
+    <g id="ml-other-cell">
+      <path d="M-23 -1 C-21 -11 -13 -18 -2 -19 C8 -23 16 -19 21 -13
+               C26 -7 23 -1 19 7 C15 14 12 19 1 20 C-8 21 -13 16 -19 12
+               C-24 8 -26 4 -23 -1Z" fill="url(#ml-second)" stroke="#93839e" stroke-width="2"/>
+      <path d="M-18 -5 Q-14 -13 -5 -15" fill="none" stroke="#faf1fa" stroke-width="1.8"/>
+      <ellipse cx="0" cy="0" rx="12" ry="9" transform="rotate(-28)"
+               fill="#b29cbc" stroke="#8a7798" stroke-width="1.5"/>
+      <circle cx="3" cy="-2" r="3.3" fill="#907a9d"/>
+    </g>
+    <style>
+      .direction-schematic .ml-motion { animation-duration: 6.4s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+      .direction-schematic .ml-clip { animation-name: ml-reveal-peaks; }
+      .direction-schematic .ml-scan { animation-name: ml-read-spectrum; }
+      .direction-schematic .ml-travel { animation-name: ml-follow-match; }
+      .direction-schematic .ml-match { animation-name: ml-mark-match; }
+      .direction-schematic[data-playback="paused"] .ml-motion { animation-play-state: paused; }
+      @media (prefers-reduced-motion: reduce) {
+        .direction-schematic:not([data-playback="playing"]):not([data-playback="paused"]) .ml-motion { animation: none; }
+      }
+      @keyframes ml-reveal-peaks {
+        0%, 4%, 100% { width: 0px; }
+        39%, 88% { width: 224px; }
+      }
+      @keyframes ml-read-spectrum {
+        0%, 4%, 100% { transform: translateX(0); opacity: 0; }
+        7% { opacity: .9; }
+        36% { opacity: .9; }
+        39%, 96% { transform: translateX(224px); opacity: 0; }
+      }
+      @keyframes ml-follow-match {
+        0%, 39%, 100% { transform: translate(0, 0); opacity: 0; }
+        44% { transform: translate(11px, 0); opacity: 1; }
+        53% { transform: translate(51px, -11px); opacity: 1; }
+        64%, 96% { transform: translate(107px, -44px); opacity: 0; }
+      }
+      @keyframes ml-mark-match {
+        0%, 49%, 100% { opacity: 0; }
+        65%, 87% { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect width="640" height="320" fill="#fff"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- One source cell and its spectral fingerprint. -->
+    <g transform="translate(86 81) rotate(-16) scale(.93)">
+      <use href="#ml-cell"/>
+    </g>
+    <path d="M123 82 Q139 83 149 96" fill="none" stroke="#a0bab1" stroke-width="1.8" stroke-dasharray="2 5"/>
+    <g fill="none" stroke="#dce7e2" stroke-width="1.6">
+      <path d="M57 129 H282 M57 177 H282 M57 224 H282" stroke-dasharray="2 7"/>
+      <path d="M57 113 V234 H284" stroke="#96aaa4" stroke-width="2.1"/>
+      <path d="M100 235 V240 M146 235 V240 M192 235 V240 M238 235 V240" stroke="#b6c8c0"/>
+    </g>
+    <g transform="translate(63 108) scale(1.035 1.22)">
+      <use href="#ml-input" fill="none" stroke="#a5bab5" stroke-width="2.6"/>
+    </g>
+    <g clip-path="url(#ml-reveal)">
+      <g transform="translate(63 108) scale(1.035 1.22)">
+        <use href="#ml-input" fill="url(#ml-area)" stroke="#387c79" stroke-width="3"/>
+      </g>
+    </g>
+    <g class="ml-motion ml-scan" opacity="0">
+      <path d="M59 109 V231" stroke="#66a49a" stroke-width="2.4"/>
+      <circle cx="59" cy="109" r="3.9" fill="#548d85"/>
+    </g>
+
+    <!-- The two colored reference profiles have the same peak positions and different peak heights. -->
+    <path d="M301 164 H309 C343 164 347 124 390 119 M301 164 H309 C343 164 348 201 390 205"
+          fill="none" stroke="#bdc9c5" stroke-width="2.2"/>
+    <path d="M384 115 L391 119 L385 124 M385 200 L391 205 L384 209"
+          fill="none" stroke="#a9b8b1" stroke-width="2"/>
+    <path class="ml-motion ml-match" d="M301 164 H309 C343 164 347 124 390 119 M384 115 L391 119 L385 124"
+          fill="none" stroke="#4e8c80" stroke-width="2.8"/>
+    <circle class="ml-motion ml-travel" cx="301" cy="164" r="5.2" fill="#458b80" opacity="0"/>
+    <rect x="401" y="73" width="191" height="81" rx="39" fill="#f3f7f3" stroke="#ccdad1" stroke-width="1.6"/>
+    <rect class="ml-motion ml-match" x="401" y="73" width="191" height="81" rx="39"
+          fill="#e5f2e9" stroke="#4e8e80" stroke-width="2.6"/>
+    <rect x="401" y="168" width="191" height="81" rx="39" fill="#f7f4f7" stroke="#dcd4df" stroke-width="1.6"/>
+    <g transform="translate(417 88) scale(.49 .49)">
+      <path d="M0 99 H210" stroke="#bbcfc5" stroke-width="2.8"/>
+      <use href="#ml-input" fill="none" stroke="#3e807b" stroke-width="5.6"/>
+    </g>
+    <g transform="translate(417 183) scale(.49 .49)">
+      <path d="M0 99 H210" stroke="#cec5d2" stroke-width="2.8"/>
+      <use href="#ml-reference" fill="none" stroke="#8f789b" stroke-width="5.6"/>
+    </g>
+    <use href="#ml-cell" transform="translate(555 114) rotate(13)"/>
+    <use href="#ml-other-cell" transform="translate(555 209) rotate(-10)"/>
+  </g>
+  <g text-anchor="middle" font-size="23" font-weight="600">
+    <text x="170" y="285" fill="#385f5a">light spectrum</text>
+    <text x="497" y="285" fill="#385f5a">cell line match</text>
+  </g>
+</svg>

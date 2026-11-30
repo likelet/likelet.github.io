@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="640" height="320" viewBox="0 0 640 320" class="direction-schematic tt-schematic"
+     role="img" aria-labelledby="tt-title tt-description" font-family="Arial, Helvetica, sans-serif">
+  <title id="tt-title">A Paneth-like tumor cell state during combined KRAS and EGFR inhibition</title>
+  <desc id="tt-description">Two therapy symbols approach a group of colorectal tumor cells. An arrow leads to another view where one tumor cell develops a Paneth-like appearance, with a basal nucleus and a cluster of apical secretory granules.</desc>
+  <defs>
+    <linearGradient id="tt-rose" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#f9d7cb"/><stop offset="1" stop-color="#edb3ad"/>
+    </linearGradient>
+    <linearGradient id="tt-side" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fae5da"/><stop offset="1" stop-color="#f3cfc4"/>
+    </linearGradient>
+    <linearGradient id="tt-paneth" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#ead3e2"/><stop offset="1" stop-color="#cbb6cf"/>
+    </linearGradient>
+    <g id="tt-neighbors">
+      <path d="M65 133 Q76 121 100 122 C110 122 121 120 127 127 L138 205
+               Q136 217 123 223 Q107 232 96 226 C84 218 81 196 77 178
+               C73 157 64 148 65 133 Z" fill="url(#tt-side)" stroke="#c89c94" stroke-width="2.2"/>
+      <path d="M191 125 C206 123 222 119 235 124 Q245 126 246 136
+               C240 152 230 170 225 189 Q218 216 207 225 Q200 231 185 226
+               Q169 222 167 209 Z" fill="url(#tt-side)" stroke="#c89c94" stroke-width="2.2"/>
+      <g stroke="#ba8c8d" stroke-width="1.4" fill="#d9a6a3">
+        <ellipse cx="106" cy="194" rx="11" ry="16" transform="rotate(-13 106 194)"/>
+        <ellipse cx="202" cy="194" rx="11" ry="16" transform="rotate(15 202 194)"/>
+      </g>
+      <g stroke="#fff2e9" stroke-width="2.6" fill="none">
+        <path d="M73 136 Q86 128 102 129 M205 131 Q226 126 236 131"/>
+        <path d="M88 181 Q91 198 96 207 M218 192 Q215 205 211 210"/>
+      </g>
+      <path d="M82 227 Q94 238 111 237 Q125 236 136 231
+               M175 233 Q192 240 205 236 Q216 232 222 224"
+            fill="none" stroke="#e8cfc3" stroke-width="3"/>
+    </g>
+    <path id="tt-cell-outline" d="M111 126 C113 116 125 112 138 113
+           C152 115 168 111 182 113 C195 114 204 119 204 131
+           C203 148 195 166 191 186 Q186 206 186 217 C184 226 170 232 156 231
+           C140 232 128 228 125 218 C123 198 120 181 116 162 C113 149 108 137 111 126 Z"/>
+    <g id="tt-nucleus">
+      <path d="M138 195 C136 181 142 170 153 167 C165 164 177 171 179 185
+               C182 198 176 209 163 212 C151 215 141 209 138 195 Z" stroke-width="1.8"/>
+      <path d="M143 185 Q145 173 157 172" stroke="#fff5eb" stroke-opacity=".55" fill="none" stroke-width="2.1"/>
+      <ellipse cx="162" cy="193" rx="5.2" ry="6.6" fill="currentColor" stroke="none" transform="rotate(-22 162 193)"/>
+    </g>
+    <path id="tt-rim" d="M117 129 Q123 120 138 120 Q153 123 167 120 M129 201 Q130 214 135 219"
+          fill="none" stroke="#fff4ec" stroke-width="2.7"/>
+    <style>
+      .tt-schematic .tt-motion { animation: 6.4s linear infinite; }
+      .tt-schematic .tt-antibody { animation-name: tt-bind; }
+      .tt-schematic .tt-inhibitor { animation-name: tt-block; }
+      .tt-schematic .tt-pathway { animation-name: tt-silence; }
+      .tt-schematic .tt-transition { animation-name: tt-transition; }
+      .tt-schematic .tt-state { animation-name: tt-state; }
+      .tt-schematic .tt-granules { transform-origin: 157px 156px; animation-name: tt-granules; }
+      .tt-schematic .tt-late { transform-origin: 169px 145px; animation-name: tt-late; }
+      .tt-schematic[data-playback="paused"] .tt-motion { animation-play-state: paused; }
+      @media (prefers-reduced-motion: reduce) {
+        .tt-schematic:not([data-playback="playing"]):not([data-playback="paused"]) .tt-motion { animation: none; }
+      }
+      @keyframes tt-bind {
+        0%, 100% { opacity: .65; transform: translate(-19px, -20px) rotate(-5deg); transform-origin: 151px 99px; }
+        25% { opacity: 1; transform: translate(-2px, -4px) rotate(-1deg); }
+        37%, 84% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+      }
+      @keyframes tt-block {
+        0%, 100% { opacity: .55; transform: translate(38px, -45px); }
+        17% { opacity: .90; transform: translate(28px, -38px); }
+        33% { opacity: 1; transform: translate(11px, -14px); }
+        41%, 85% { opacity: 1; transform: translate(0, 0); }
+      }
+      @keyframes tt-silence {
+        0%, 16%, 100% { opacity: .88; }
+        37%, 86% { opacity: .09; }
+      }
+      @keyframes tt-transition {
+        0%, 34%, 100% { opacity: 0; transform: translateX(0); }
+        39% { opacity: .95; transform: translateX(7px); }
+        55% { opacity: .95; transform: translateX(62px); }
+        61%, 88% { opacity: 0; transform: translateX(72px); }
+      }
+      @keyframes tt-state {
+        0%, 30%, 100% { opacity: .13; }
+        52% { opacity: .37; }
+        73%, 85% { opacity: 1; }
+      }
+      @keyframes tt-granules {
+        0%, 38%, 100% { opacity: .06; transform: translateY(10px) scale(.72); }
+        53% { opacity: .64; transform: translateY(5px) scale(.87); }
+        69%, 86% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      @keyframes tt-late {
+        0%, 49%, 100% { opacity: .04; transform: translateY(11px) scale(.60); }
+        63% { opacity: .65; transform: translateY(5px) scale(.85); }
+        77%, 87% { opacity: 1; transform: translateY(0) scale(1); }
+      }
+    </style>
+  </defs>
+  <rect width="640" height="320" fill="#fff"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#tt-neighbors"/>
+    <use xlink:href="#tt-cell-outline" fill="url(#tt-rose)" stroke="#b3787a" stroke-width="2.5"/>
+    <use xlink:href="#tt-rim"/>
+    <use xlink:href="#tt-nucleus" fill="#d49295" stroke="#b16f7b" color="#b76f7a"/>
+    <!-- Two different target compartments, shown within the same tissue. -->
+    <path d="M149 124 V108 Q149 103 142 99 M149 108 Q151 101 157 100"
+          fill="none" stroke="#8d6a7f" stroke-width="3.3"/>
+    <path class="tt-motion tt-pathway" d="M150 128 Q152 140 157 144 M160 151 L158 160"
+          stroke="#709c9b" stroke-width="3.2" stroke-dasharray="2 5" fill="none" opacity=".1"/>
+    <path d="M161 135 C164 130 174 130 177 136 L176 141 Q175 148 167 147
+             C161 147 158 142 161 135 Z" fill="#c3d7cb" stroke="#6b9790" stroke-width="1.7"/>
+    <g class="tt-motion tt-antibody">
+      <path d="M152 64 L151 81 M151 81 L138 93 M151 81 L157 97"
+            fill="none" stroke="#588790" stroke-width="8"/>
+      <path d="M152 64 L151 81 M151 81 L138 93 M151 81 L157 97"
+            fill="none" stroke="#9fc7c2" stroke-width="4.2"/>
+    </g>
+    <g class="tt-motion tt-inhibitor">
+      <path d="m180 126 7 4 0 8 -7 4 -7-4 0-8 Z" fill="#85aca8" stroke="#4c7e82" stroke-width="2.2"/>
+      <path d="m176 132 4-2" fill="none" stroke="#d9ebe1" stroke-width="1.6"/>
+    </g>
+
+    <path d="M272 159 H347 M339 152 L348 159 L339 166" fill="none" stroke="#ac97a4" stroke-width="2.5"/>
+    <circle class="tt-motion tt-transition" cx="273" cy="159" r="5" opacity="0" fill="#9d748b" stroke="#fff" stroke-width="1.2"/>
+
+    <g transform="translate(326 0)">
+      <use xlink:href="#tt-neighbors"/>
+      <use xlink:href="#tt-cell-outline" fill="url(#tt-rose)" stroke="#b3787a" stroke-width="2.5"/>
+      <use xlink:href="#tt-nucleus" fill="#d49295" stroke="#b16f7b" color="#b76f7a"/>
+      <g class="tt-motion tt-state">
+        <use xlink:href="#tt-cell-outline" fill="url(#tt-paneth)" stroke="#94778e" stroke-width="2.5"/>
+        <use xlink:href="#tt-nucleus" fill="#af90b3" stroke="#8c6b91" color="#8e6b95"/>
+      </g>
+      <use xlink:href="#tt-rim"/>
+      <g stroke="#a6687e" stroke-width="1.25">
+        <g class="tt-motion tt-granules" fill="#ce899b">
+          <ellipse cx="136" cy="137" rx="5.6" ry="5.1"/>
+          <circle cx="150" cy="133" r="5.9"/>
+          <ellipse cx="144" cy="149" rx="5" ry="4.6"/>
+          <circle cx="161" cy="145" r="5.2"/>
+        </g>
+        <g class="tt-motion tt-late" fill="#c68193">
+          <ellipse cx="165" cy="129" rx="4.4" ry="4"/>
+          <circle cx="179" cy="137" r="5.8"/>
+          <ellipse cx="174" cy="151" rx="3.8" ry="3.4"/>
+          <circle cx="154" cy="155" r="3.3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g text-anchor="middle" font-size="22" font-weight="600">
+    <text x="156" y="275" fill="#4e7077">dual inhibition</text>
+    <text x="484" y="275" fill="#745978">Paneth-like state</text>
+  </g>
+</svg>
