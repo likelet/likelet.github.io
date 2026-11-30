@@ -7,7 +7,7 @@
 {{- end -}}
 {{- $science := in (slice "research" "tissue" "ecdna" "publications") $kind -}}
 {{- $figure := in (slice "research" "tissue" "ecdna") $kind -}}
-{{- $nav := slice (dict "id" "about" "name" "About") (dict "id" "research" "name" "Research") (dict "id" "publications" "name" "Publications") (dict "id" "tools" "name" "Tools") (dict "id" "people" "name" "People") (dict "id" "news" "name" "News") (dict "id" "contact" "name" "Contact") -}}
+{{- $nav := slice (dict "id" "research" "name" "Research") (dict "id" "publications" "name" "Publications") (dict "id" "tools" "name" "Tools") (dict "id" "people" "name" "People") (dict "id" "about" "name" "Lab head") (dict "id" "news" "name" "News") (dict "id" "contact" "name" "Contact") -}}
 <!doctype html>
 <html lang="en">
 <head>
@@ -15,7 +15,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,follow">
   <meta name="color-scheme" content="light">
-  <title>{{ $title }} · Qi Lab</title>
+  <title>{{ $title }}{{ if ne $kind "home" }} · Qi Lab{{ end }}</title>
+  {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
   {{ with resources.Get "3d-preview/site.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
   {{ if in (slice "home" "tissue") $kind }}
     {{ with resources.Get "3d-preview/media/diagram-motion.js" | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}

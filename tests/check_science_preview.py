@@ -31,6 +31,11 @@ class Page(HTMLParser):
         super().__init__()
         self.tags = []
         self.text = []
+        self.h1 = []
+        self.in_h1 = False
+        self.hero_text = []
+        self.hero_links = []
+        self.in_home_hero = False
         self.directions = []
         self.direction = None
         self.schematic_labels = []
@@ -41,6 +46,12 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
+        if tag == "h1":
+            self.in_h1 = True
+        if tag == "section" and "home-hero" in attrs.get("class", "").split():
+            self.in_home_hero = True
+        if self.in_home_hero and tag == "a" and "href" in attrs:
+            self.hero_links.append(attrs["href"])
         if tag == "article" and ("data-research-direction" in attrs or "direction-row" in attrs.get("class", "").split()):
             self.direction = {"text": [], "links": set()}
             self.directions.append(self.direction)
@@ -53,6 +64,10 @@ class Page(HTMLParser):
             self.label_parts = []
 
     def handle_endtag(self, tag):
+        if tag == "h1":
+            self.in_h1 = False
+        if tag == "section":
+            self.in_home_hero = False
         if tag == "article":
             self.direction = None
         if tag == "text" and self.label_parts is not None:
@@ -63,6 +78,10 @@ class Page(HTMLParser):
 
     def handle_data(self, text):
         self.text.append(text)
+        if self.in_h1:
+            self.h1.append(text)
+        if self.in_home_hero:
+            self.hero_text.append(text)
         if self.direction is not None:
             self.direction["text"].append(text.strip())
         if self.label_parts is not None:
@@ -110,6 +129,13 @@ def verify(build):
             required = PRIORITY_SOURCES.get(name, set())
             assert required <= row["links"], (route, field, required - row["links"])
     home = pages[base]
+    home_title = "".join(home.h1).strip()
+    assert home_title == "Qi Lab", f"Expected homepage H1 'Qi Lab', found {home_title!r}"
+    introduction = " ".join(home.hero_text)
+    assert "Sun Yat-sen University Cancer Center" in introduction, "Missing lab affiliation in the homepage introduction"
+    assert base + "people/" in home.hero_links, "Missing team link in the homepage introduction"
+    assert not re.search(r"\b(I|my|me)\b", introduction, re.I), "The homepage introduction should speak for the lab"
+    assert "".join(pages[base + "about/"].h1).strip() == "Qi Zhao", "Expected the Qi Zhao profile at /about/"
     assert home.values("section", "id").count("research-directions") == 1, "Missing research directions section"
     assert home.values("article", "data-research-direction") == list(DIRECTIONS), "Expected five directions in priority order"
     media = build / "3d-preview/media"

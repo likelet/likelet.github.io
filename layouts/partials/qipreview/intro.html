@@ -5,12 +5,12 @@
 {{ if eq .kind "home" }}
 <section class="home-hero">
   <div class="hero-copy"><p class="kicker">Cancer bioinformatics</p>
-    <h1>Qi Zhao</h1>
-    <p class="affiliation">Professor, {{ $affiliation }}</p>
+    <h1>{{ .page.Title }}</h1>
+    <p class="affiliation">{{ $affiliation }}</p>
   </div>
   <div class="home-introduction">
-    <p class="home-lead">Why do two patients with the same cancer respond differently to the same targeted drug? My group looks for markers of treatment response in gastrointestinal cancers and uses gene expression to identify tumor subtypes across patient cohorts.</p>
-    <div class="action-links"><a class="primary-action" href="#research-directions">Explore the research <span aria-hidden="true">↓</span></a><a href="/3d-preview/about/">About me</a></div>
+    <p class="home-lead">{{ .page.Description }}</p>
+    <div class="action-links"><a class="primary-action" href="#research-directions">Explore the research <span aria-hidden="true">↓</span></a><a href="/3d-preview/people/">Meet the team</a></div>
   </div>
 </section>
 <section class="home-directions" id="research-directions" aria-labelledby="home-directions-heading">
