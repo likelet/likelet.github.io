@@ -16,7 +16,7 @@
   <div class="section-label"><span class="kicker">Featured study</span><p>Cancer Cell<br>2026</p></div>
   <div><h2><a href="{{ $study }}">Why do gastric tumors respond differently to treatment?</a></h2>
     <p>Across samples from 110 patients, five distinct tumor microenvironments were associated with differences in treatment response.</p>
-    <div class="action-links"><a href="{{ $study }}#cell-interactions">Watch the cell interactions <span aria-hidden="true">→</span></a><a href="{{ $study }}#tissue-figure">View the tissue in 3D</a></div></div>
+    <div class="action-links"><a href="{{ $study }}#cell-interactions">See how the cells interact <span aria-hidden="true">→</span></a><a href="{{ $study }}#tissue-figure">View the tissue in 3D</a></div></div>
 </section>
 <section class="home-news"><div class="list-heading"><h2>Latest research</h2><a href="/3d-preview/news/">All updates <span aria-hidden="true">→</span></a></div>
 {{ $updates := where (where site.RegularPages "Section" "post") "Params.tags" "intersect" (slice "research-updates") }}

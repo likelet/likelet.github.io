@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
+import xml.etree.ElementTree as ET
 
 
 class Page(HTMLParser):
@@ -31,23 +32,29 @@ def verify(build):
         pages[route] = Page(file)
     assert base in pages, "Missing preview homepage"
     study = base + "research/treatment-response/"
-    animation = base + "media/cell-interactions.gif"
-    poster = base + "media/cell-interactions-poster.png"
+    diagram = base + "media/tumor-immune-suppression.svg"
     study_anchor = study + "#cell-interactions"
-    assert any(attrs.get("id") == "cell-interactions" for _, attrs in pages[study].tags), study
     for route in (base, base + "research/"):
-        assert study_anchor in pages[route].values("a", "href"), f"Missing animation link at {route}"
-    for route in (base, study):
+        assert study_anchor in pages[route].values("a", "href"), f"Missing diagram link at {route}"
+    for route, anchor in ((base, "tissue-figure"), (study, "cell-interactions")):
         page = pages[route]
-        posters = [attrs for tag, attrs in page.tags if tag == "img" and attrs.get("src") == poster]
-        assert len(posters) == 1 and posters[0].get("alt", "").strip(), f"Missing accessible poster at {route}"
-        assert any(tag == "a" and attrs.get("href") == animation and "download" in attrs
-                   for tag, attrs in page.tags), f"Missing GIF download at {route}"
-    with (build / animation.lstrip("/")).open("rb") as file:
-        assert file.read(6) == b"GIF89a", "Expected an animated GIF file"
-    with (build / poster.lstrip("/")).open("rb") as file:
-        assert file.read(8) == b"\x89PNG\r\n\x1a\n", "Expected a PNG poster"
-    assert not pages[base].values("figure", "data-science-model"), "Home should feature the cell animation"
+        assert sum(attrs.get("id") == anchor for _, attrs in page.tags) == 1, f"Missing or duplicate #{anchor} at {route}"
+        images = [attrs for tag, attrs in page.tags if tag == "img" and attrs.get("src") == diagram]
+        assert len(images) == 1, f"Missing or duplicate SVG diagram at {route}"
+        alt = images[0].get("alt", "").lower()
+        assert "tumor" in alt and "macrophage" in alt, f"Missing description of the interacting cells at {route}"
+        assert any(tag == "a" and attrs.get("href") == diagram and "download" in attrs
+                   for tag, attrs in page.tags), f"Missing SVG download at {route}"
+        assert not any("cell-interactions." in src for src in page.values("script", "src")), f"GIF player at {route}"
+    svg = ET.parse(build / diagram.lstrip("/")).getroot()
+    namespace = "{http://www.w3.org/2000/svg}"
+    assert svg.tag == namespace + "svg", "Expected a standalone SVG"
+    assert svg.get("aria-label", "").strip() or (svg.findtext(namespace + "title") or "").strip(), "Missing SVG name"
+    label_text = " ".join("".join(node.itertext()) for node in svg.iter(namespace + "text")).lower()
+    for marker in ("APOA1", "TREM2"):
+        assert re.search(marker.lower() + r"\s*(?:[+⁺]|[- ]positive)", label_text), f"Missing {marker}-positive label"
+    assert "local" in label_text and "suppress" in label_text, "Missing local immune suppression outcome"
+    assert not pages[base].values("figure", "data-science-model"), "Home should feature the tumor diagram"
     illustrated = {
         "research/": ["tissue", "ecdna"],
         "research/treatment-response/": ["tissue"],
@@ -64,7 +71,7 @@ def verify(build):
         renderers = page.values("script", "data-renderer")
         assert len(renderers) == 1 and (build / renderers[0].lstrip("/")).is_file(), base + path
         preview_images = [src for src in page.values("img", "src") if src.startswith(base + "media/")]
-        assert preview_images == ([poster] if base + path == study else []), base + path
+        assert preview_images == ([diagram] if base + path == study else []), base + path
         assert not any("data-model-open" in attrs for _, attrs in page.tags), base + path
     content = Path(__file__).resolve().parents[1] / "content"
     lists = [("tool-db", "tools", "index.md"), ("post", "news", "index.md"), ("authors", "people", "_index.md")]

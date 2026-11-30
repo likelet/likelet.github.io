@@ -18,9 +18,6 @@
   <title>{{ $title }} · Qi Lab</title>
   {{ with resources.Get "3d-preview/site.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
   {{ if $science }}{{ with resources.Get "3d-preview/science.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}{{ end }}
-  {{ if in (slice "home" "tissue") $kind }}
-    {{ with resources.Get "3d-preview/media/cell-interactions.js" | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
-  {{ end }}
   {{ if $figure }}
     {{ with resources.Get "3d-preview/media/explore.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
     {{ $renderer := resources.Get "3d-preview/media/renderer.js" | js.Build (dict "format" "esm" "minify" true "targetPath" "3d-preview/media/model.js") | fingerprint }}
