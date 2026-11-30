@@ -9,7 +9,7 @@
     {{ $group := . }}
     {{ $members := where $profiles "Params.user_groups" "intersect" (slice $group) }}
     {{ with $members }}
-      <section class="people-group">
+      <section class="people-group" id="{{ $group | urlize }}">
         <h2>{{ $group }}</h2>
         <div class="people-grid">
           {{ range sort . "Params.weight" }}
@@ -18,7 +18,7 @@
             {{ if .Params.superuser }}{{ $link = "/3d-preview/about/" }}{{ end }}
             <article class="person-card">
               <a href="{{ $link }}">
-                {{ with .Resources.GetMatch "avatar.*" }}
+                {{ with and (ne $group "Alumni") (.Resources.GetMatch "avatar.*") }}
                   {{ $photo := .Fill "320x320 webp Center" }}
                   <img class="portrait" width="{{ $photo.Width }}" height="{{ $photo.Height }}" src="{{ $photo.RelPermalink }}" alt="" loading="lazy" decoding="async">
                 {{ end }}
