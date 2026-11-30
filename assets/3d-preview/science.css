@@ -31,6 +31,9 @@ a.science-link { text-decoration: underline; }
 }
 .direction-row .kicker { margin: .3rem 0 0; }
 .direction-row p:not(.kicker), .study-prose p { max-width: 65ch; line-height: 1.7; margin: .75rem 0 1rem; }
+.direction-studies { list-style: none; padding: 0; margin: 0; }
+.direction-studies li + li { margin-top: .85rem; }
+.direction-studies span:not([aria-hidden]) { display: block; max-width: 65ch; margin-top: .15rem; line-height: 1.55; }
 .science-story .page-head { max-width: 66rem; }
 .science-story .page-head h1 { max-width: 19ch; text-wrap: balance; }
 .science-story .page-head .kicker { color: var(--coral); }

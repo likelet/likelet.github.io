@@ -13,47 +13,67 @@ features:
     lead: Cancer cells can carry extra copies of genes on separate circles of DNA. We asked whether the traces of that amplification could be found in sequencing data that hospitals and research groups already had.
 
 directions:
-  - field: Biomarker discovery for targeted therapy
+  - field: Biomarker discovery
     illustration: targeted-therapy-biomarkers
-    example: We compare tumor samples with treatment histories to find molecular signs of sensitivity or resistance to targeted drugs.
-    question: Which molecular changes track response or resistance to a targeted drug?
-    text: In metastatic colorectal cancer, we compared tumor mutations with response to cetuximab. In a separate study, we found that some tumor cells take on features of intestinal Paneth cells as they become resistant to combined KRAS and EGFR inhibition.
-    example_link: https://pubmed.ncbi.nlm.nih.gov/27050078/
-    example_label: Cetuximab response study
-    link: https://pubmed.ncbi.nlm.nih.gov/41237766/
-    label: KRAS and EGFR resistance study
+    example: Why do some tumors respond to a drug while others resist it? We study markers of response to targeted drugs in colorectal cancer and investigate POLE and POLD1 mutations in patients receiving immunotherapy.
+    question: Which tumor features are associated with response or resistance to therapy?
+    text: We compare molecular profiles with patient outcomes and investigate what happens to tumor cells during treatment. Our studies span targeted drugs and immune checkpoint inhibitors.
+    links:
+      - label: Cetuximab response
+        url: https://pubmed.ncbi.nlm.nih.gov/27050078/
+        finding: In metastatic colorectal cancer, we compared mutations in a panel of 19 genes with response to the EGFR-targeted antibody cetuximab.
+      - label: KRAS and EGFR resistance
+        url: https://pubmed.ncbi.nlm.nih.gov/41237766/
+        finding: In colorectal cancer models, some tumor cells acquired features of intestinal Paneth cells as they became resistant to combined KRAS and EGFR inhibition.
+      - label: POLE and POLD1 mutations
+        url: https://doi.org/10.1001/jamaoncol.2019.2963
+        finding: In a retrospective study across cancer types, patients whose tumors carried a POLE or POLD1 mutation had longer overall survival after treatment with immune checkpoint inhibitors.
+      - label: POLE/POLD1 phase II trial
+        url: https://doi.org/10.1038/s41392-024-01939-5
+        finding: A small single-arm trial tested toripalimab in patients with POLE- or POLD1-mutant solid tumors without high microsatellite instability. Three of 14 evaluable patients had an objective response.
   - field: Molecular subtyping
     illustration: molecular-subtyping
-    example: CrossICC compares gene expression across patient cohorts to find tumor subtypes that recur even when different platforms are used.
-    question: Can we find the same tumor subtypes in independent cohorts?
-    text: Two tumors with the same diagnosis can express different sets of genes. We developed CrossICC to identify groups of tumors with recurring expression patterns across datasets and to find the genes that distinguish those groups.
-    example_link: https://pubmed.ncbi.nlm.nih.gov/32978617/
-    example_label: Read the CrossICC paper
-    link: /3d-preview/tools/crossicc/
-    label: Explore the CrossICC tool
-  - field: Immunotherapy biomarkers
+    example: ChangKang identified four genomic subtypes of colorectal cancer. EGIC grouped esophageal tumors by features linked to benefit from adding immunotherapy to chemotherapy. CrossICC finds shared subtypes across gene-expression datasets.
+    question: Can molecular subtypes explain why patients with the same diagnosis have different outcomes?
+    text: We use tumor DNA to identify clinically distinct groups and study how each group responds to treatment. We also develop methods for finding subtypes that recur across gene-expression datasets.
+    links:
+      - label: ChangKang colorectal cancer study
+        url: https://pubmed.ncbi.nlm.nih.gov/35487942/
+        finding: Tumor exomes from 1,015 patients revealed four colorectal cancer subtypes. Even among tumors with chromosomal instability, the study distinguished two groups with different survival outcomes.
+      - label: EGIC esophageal cancer study
+        url: https://pubmed.ncbi.nlm.nih.gov/37059106/
+        finding: In 486 patients with advanced esophageal squamous cell carcinoma in JUPITER-06, EGIC defined three genomic groups. Adding PD-1 blockade to chemotherapy improved survival significantly in two of the three groups.
+      - label: CrossICC methods paper
+        url: https://pubmed.ncbi.nlm.nih.gov/32978617/
+        finding: CrossICC groups tumors by recurring gene-expression patterns across studies, including datasets measured on different platforms.
+      - label: Explore the CrossICC tool
+        url: /3d-preview/tools/crossicc/
+  - field: Tumor–immune interactions
     illustration: tumor-immune-suppression
     example: In gastric cancer, signals between tumor cells and nearby immune cells can help explain resistance to immunotherapy.
-    question: Which tumors respond to immunotherapy?
-    text: We study how genetic alterations and the local immune environment relate to response in gastrointestinal cancers.
-    link: /3d-preview/research/treatment-response/
-    label: Explore the gastric cancer study
+    question: How do neighboring cells shape a tumor’s response to immunotherapy?
+    text: We study where tumor cells and immune cells meet. In gastric cancer, we traced how signals between tumor cells and nearby macrophages help create an environment that suppresses the immune response.
+    links:
+      - label: Explore the gastric cancer study
+        url: /3d-preview/research/treatment-response/
   - field: Cancer genomics software
     illustration: genomics-software
     example: Our GCAP software uses DNA copy-number patterns to flag genes that may be amplified on circles outside the chromosomes.
-    example_link: /3d-preview/research/extrachromosomal-dna/
-    example_label: Explore the GCAP study
     question: What else can we learn from existing sequencing data?
     text: We develop algorithms and curate resources for researchers studying tumor mutations, evolution, and gene amplification.
-    link: /3d-preview/tools/
-    label: Browse tools and databases
+    links:
+      - label: Explore the GCAP study
+        url: /3d-preview/research/extrachromosomal-dna/
+      - label: Browse tools and databases
+        url: /3d-preview/tools/
   - field: The gut microbiome
     illustration: gut-microbiome
     example: We compare how gut bacteria and viruses occur together in people with colorectal cancer and in controls.
     question: What changes in the gut microbial community accompany cancer?
     text: We study relationships among microbes and the tumor environment. In colorectal cancer cohorts, we examined how patterns involving both bacteria and viruses differed between patients and controls.
-    link: https://pubmed.ncbi.nlm.nih.gov/40462511/
-    label: Read the gut microbiome study
+    links:
+      - label: Read the gut microbiome study
+        url: https://pubmed.ncbi.nlm.nih.gov/40462511/
 
 # Keys are the publication numbers already used by the lab's bibliography.
 stories:

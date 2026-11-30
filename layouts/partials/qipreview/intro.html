@@ -23,8 +23,7 @@
         {{ partial "qipreview/direction-figure.html" (dict "name" .illustration "id" $figureID "label" .field) }}
         <p>{{ .example }}</p>
         <div class="direction-links">
-          {{ if .example_link }}<a href="{{ .example_link }}">{{ .example_label }} <span aria-hidden="true">↗</span></a>{{ end }}
-          <a href="{{ .link }}">{{ .label }} <span aria-hidden="true">↗</span></a>
+          {{ range .links }}<a href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}
         </div>
       </article>
     {{ end }}

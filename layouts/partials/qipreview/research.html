@@ -1,7 +1,7 @@
 {{ $research := .page.Site.Data.qipreview.research }}
 <header class="page-head">
   <h1>Research</h1>
-  <p class="lede">We look for molecular markers of response and resistance to targeted therapies in gastrointestinal cancers. Across independent patient cohorts, we ask which tumor subtypes recur and what they can tell us about the disease.</p>
+  <p class="lede">Which patients respond to a treatment, and what do their tumors have in common? We study biomarkers of response to targeted drugs and immunotherapy, and use molecular subtypes to understand differences in clinical outcomes.</p>
 </header>
 
 <section aria-labelledby="directions-heading">
@@ -13,10 +13,12 @@
         <div>
           <h3>{{ .question }}</h3>
           <p>{{ .text }}</p>
-          <div class="direction-links">
-            {{ if .example_link }}<a class="science-link" href="{{ .example_link }}">{{ .example_label }} <span aria-hidden="true">↗</span></a>{{ end }}
-            <a class="science-link" href="{{ .link }}">{{ .label }} <span aria-hidden="true">↗</span></a>
-          </div>
+          <ul class="direction-studies">
+            {{ range .links }}<li>
+              <a class="science-link" href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>
+              {{ with .finding }}<span>{{ . }}</span>{{ end }}
+            </li>{{ end }}
+          </ul>
         </div>
       </article>
     {{ end }}

@@ -8,15 +8,25 @@ import xml.etree.ElementTree as ET
 
 
 DIRECTIONS = {
-    "targeted-therapy-biomarkers": "Biomarker discovery for targeted therapy",
+    "targeted-therapy-biomarkers": "Biomarker discovery",
     "molecular-subtyping": "Molecular subtyping",
-    "tumor-immune-suppression": "Immunotherapy biomarkers",
+    "tumor-immune-suppression": "Tumor–immune interactions",
     "genomics-software": "Cancer genomics software",
     "gut-microbiome": "The gut microbiome",
 }
 PRIORITY_SOURCES = {
-    "targeted-therapy-biomarkers": {"https://pubmed.ncbi.nlm.nih.gov/41237766/", "https://pubmed.ncbi.nlm.nih.gov/27050078/"},
-    "molecular-subtyping": {"/3d-preview/tools/crossicc/", "https://pubmed.ncbi.nlm.nih.gov/32978617/"},
+    "targeted-therapy-biomarkers": {
+        "https://pubmed.ncbi.nlm.nih.gov/41237766/", "https://pubmed.ncbi.nlm.nih.gov/27050078/",
+        "https://doi.org/10.1001/jamaoncol.2019.2963", "https://doi.org/10.1038/s41392-024-01939-5",
+    },
+    "molecular-subtyping": {
+        "/3d-preview/tools/crossicc/", "https://pubmed.ncbi.nlm.nih.gov/32978617/",
+        "https://pubmed.ncbi.nlm.nih.gov/35487942/", "https://pubmed.ncbi.nlm.nih.gov/37059106/",
+    },
+}
+DIRECTION_EXAMPLES = {
+    "targeted-therapy-biomarkers": ("POLE", "POLD1"),
+    "molecular-subtyping": ("ChangKang", "EGIC"),
 }
 EXPECTED_LABELS = {
     "targeted-therapy-biomarkers": {"on-treatment tumor", "candidate marker"},
@@ -128,6 +138,8 @@ def verify(build):
             assert not {"Machine learning", "Targeted therapy"}.intersection(row["text"]), f"Obsolete direction at {route}"
             required = PRIORITY_SOURCES.get(name, set())
             assert required <= row["links"], (route, field, required - row["links"])
+            for example in DIRECTION_EXAMPLES.get(name, ()):
+                assert re.search(rf"\b{example}\b", " ".join(row["text"])), f"Missing {example} under {field} at {route}"
     home = pages[base]
     home_title = "".join(home.h1).strip()
     assert home_title == "Qi Lab", f"Expected homepage H1 'Qi Lab', found {home_title!r}"
