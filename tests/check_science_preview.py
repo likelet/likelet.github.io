@@ -39,6 +39,11 @@ def verify(build):
     for path, models in illustrated.items():
         page = pages[base + path]
         assert page.values("figure", "data-science-model") == models, path
+        assert page.values("button", "data-step") == ["0", "1", "2", "3"] * len(models), base + path
+        timelines = [attrs for tag, attrs in page.tags if tag == "input" and attrs.get("type") == "range"]
+        assert len(timelines) == len(models), f"Missing timeline at {base + path}"
+        for timeline in timelines:
+            assert timeline.get("min") == "0" and timeline.get("max") == "3", base + path
         renderers = page.values("script", "data-renderer")
         assert len(renderers) == 1 and (build / renderers[0].lstrip("/")).is_file(), base + path
         assert not any(src.startswith(base + "media/") for src in page.values("img", "src")), base + path

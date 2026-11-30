@@ -4,18 +4,35 @@
   (dict "color" "matrix" "label" "Extracellular matrix" "description" "Fibers run through the supporting tissue around the cell nests.")
 }}
 {{ $title := "The tumor microenvironment" }}
+{{ $steps := slice
+  (dict "stop" "Tissue" "title" "A section through the tumor" "text" "Pink tumor cells sit in nests. Smaller teal immune cells share the fibrous tissue around them.")
+  (dict "stop" "Cell nests" "title" "Inside the tumor nests" "text" "In this exploded view, the pink cell nests lift away from the matrix. The darker centers are individual nuclei.")
+  (dict "stop" "Neighbors" "title" "Immune cells between nests" "text" "Back in the tissue, smaller teal immune cells occupy narrow spaces along the edges of the tumor cell nests.")
+  (dict "stop" "Interface" "title" "At the edge of a nest" "text" "The close view brings a tumor cell and a neighboring immune cell into the same field of view.")
+}}
 {{ if eq . "ecdna" }}
   {{ $title = "Extrachromosomal DNA" }}
+  {{ $steps = slice
+    (dict "stop" "Overview" "title" "Two forms of DNA" "text" "A replicated chromosome appears in violet beside a separate amber circle of extrachromosomal DNA.")
+    (dict "stop" "Chromosome" "title" "The paired chromatids" "text" "Follow the two sister chromatids along the chromosome to the narrow region where they join.")
+    (dict "stop" "Circle" "title" "The separate DNA circle" "text" "Trace the loop of extrachromosomal DNA as it comes into view on its own.")
+    (dict "stop" "Strands" "title" "Along the double helix" "text" "A magnified arc reveals two twisting strands joined by base pairs. The helix is enlarged for visibility.")
+  }}
   {{ $features = slice
     (dict "color" "chromosome" "label" "Chromosome" "description" "The replicated chromosome has two chromatids joined at a centromere.")
     (dict "color" "ecdna" "label" "Circular ecDNA" "description" "A separate circle of DNA sits beside the chromosome. Its double helix is enlarged for visibility.")
   }}
 {{ end }}
-<figure class="model-figure" data-science-model="{{ . }}">
+<figure id="{{ . }}-figure" class="model-figure" data-science-model="{{ . }}">
   <div class="model-stage">
     <div class="model-pending" hidden>Loading 3D model…</div>
     <canvas class="model-canvas" tabindex="0" role="group" aria-label="Interactive 3D model of {{ lower $title }}. Use arrow keys to rotate, plus and minus to zoom, and Home to reset." hidden></canvas>
+    <span class="model-landmark" aria-hidden="true" hidden><span></span></span>
     <div class="model-fallback">
+      <p class="model-fallback-title">Explore the four views</p>
+      <ol class="model-steps-text">{{ range $steps }}
+        <li><strong>{{ .title }}</strong><p>{{ .text }}</p></li>
+      {{ end }}</ol>
       <p class="model-fallback-title">Structures in this illustration</p>
       <dl>{{ range $features }}
         <dt><i class="model-dot model-dot-{{ .color }}" aria-hidden="true"></i>{{ .label }}</dt>
@@ -24,6 +41,24 @@
     </div>
   </div>
   <div class="model-tools" hidden>
+    <div class="model-chapter">
+      <div class="model-chapter-heading">
+        <span class="model-chapter-count" aria-hidden="true">1 / {{ len $steps }}</span>
+        <p class="model-chapter-title" aria-live="polite" aria-atomic="true">{{ (index $steps 0).title }}</p>
+      </div>
+      <div class="model-transport" role="group" aria-label="Tour controls">
+        <button type="button" data-tour="previous" aria-label="Previous stage" title="Previous stage" disabled>‹</button>
+        <button type="button" data-tour="play" aria-label="Play tour"><span aria-hidden="true">▶</span><span class="model-play-label">Play</span></button>
+        <button type="button" data-tour="next" aria-label="Next stage" title="Next stage">›</button>
+      </div>
+    </div>
+    <p class="model-chapter-copy">{{ (index $steps 0).text }}</p>
+    <div class="model-timeline">
+      <input class="model-scrubber" type="range" min="0" max="{{ sub (len $steps) 1 }}" step=".01" value="0" aria-label="Explore the four model stages" aria-valuetext="Stage 1 of 4: {{ (index $steps 0).title }}">
+      <div class="model-stops" role="group" aria-label="Model stages">
+        {{ range $i,$step := $steps }}<button type="button" data-step="{{ $i }}" aria-label="Stage {{ add $i 1 }}: {{ $step.title }}" {{ if eq $i 0 }}aria-current="step"{{ end }}>{{ $step.stop }}</button>{{ end }}
+      </div>
+    </div>
     <div class="model-controls">
       <p class="model-instructions">Drag to rotate. Select a structure to explore it.</p>
       <div class="model-navigation" role="group" aria-label="Model view">
