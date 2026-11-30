@@ -7,10 +7,22 @@ from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 
-DIRECTION_DIAGRAMS = (
-    "tumor-immune-suppression", "genomics-software", "targeted-therapy",
-    "machine-learning", "gut-microbiome",
-)
+DIRECTIONS = {
+    "targeted-therapy-biomarkers": "Biomarker discovery for targeted therapy",
+    "molecular-subtyping": "Molecular subtyping",
+    "tumor-immune-suppression": "Immunotherapy biomarkers",
+    "genomics-software": "Cancer genomics software",
+    "gut-microbiome": "The gut microbiome",
+}
+PRIORITY_SOURCES = {
+    "targeted-therapy-biomarkers": {"https://pubmed.ncbi.nlm.nih.gov/41237766/", "https://pubmed.ncbi.nlm.nih.gov/27050078/"},
+    "molecular-subtyping": {"/3d-preview/tools/crossicc/", "https://pubmed.ncbi.nlm.nih.gov/32978617/"},
+}
+EXPECTED_LABELS = {
+    "targeted-therapy-biomarkers": {"on-treatment tumor", "candidate marker"},
+    "molecular-subtyping": {"patient cohorts", "shared subtypes"},
+    "tumor-immune-suppression": {"immune cell", "tumor cell"},
+}
 SCHEMATIC_CLASSES = {"tumor-schematic", "direction-schematic"}
 
 
@@ -19,6 +31,8 @@ class Page(HTMLParser):
         super().__init__()
         self.tags = []
         self.text = []
+        self.directions = []
+        self.direction = None
         self.schematic_labels = []
         self.in_schematic = False
         self.label_parts = None
@@ -27,6 +41,11 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append((tag, attrs))
+        if tag == "article" and ("data-research-direction" in attrs or "direction-row" in attrs.get("class", "").split()):
+            self.direction = {"text": [], "links": set()}
+            self.directions.append(self.direction)
+        if self.direction is not None and tag == "a" and "href" in attrs:
+            self.direction["links"].add(attrs["href"])
         if tag == "svg" and SCHEMATIC_CLASSES.intersection(attrs.get("class", "").split()):
             self.in_schematic = True
             self.schematic_labels.append([])
@@ -34,6 +53,8 @@ class Page(HTMLParser):
             self.label_parts = []
 
     def handle_endtag(self, tag):
+        if tag == "article":
+            self.direction = None
         if tag == "text" and self.label_parts is not None:
             self.schematic_labels[-1].append(" ".join("".join(self.label_parts).split()))
             self.label_parts = None
@@ -42,6 +63,8 @@ class Page(HTMLParser):
 
     def handle_data(self, text):
         self.text.append(text)
+        if self.direction is not None:
+            self.direction["text"].append(text.strip())
         if self.label_parts is not None:
             self.label_parts.append(text)
 
@@ -57,8 +80,9 @@ def check_diagram_assets(directory, name):
     assert (svg.findtext(ns + "title") or "").strip() and description, f"Missing SVG title or description: {name}"
     labels = [" ".join("".join(node.itertext()).split()) for node in svg.iter(ns + "text")]
     assert len(labels) == 2 and all(labels) and labels[0] != labels[1], f"Expected two visible labels: {name}, {labels}"
+    if name in EXPECTED_LABELS:
+        assert set(labels) == EXPECTED_LABELS[name], (name, labels)
     if name == "tumor-immune-suppression":
-        assert sorted(labels) == ["immune cell", "tumor cell"], labels
         assert all(term in description.lower() for term in (*labels, "local immune suppression")), description
     css = " ".join(node.text or "" for node in svg.iter(ns + "style"))
     assert all(token in css for token in ("@keyframes", "infinite", "prefers-reduced-motion")), name
@@ -77,13 +101,20 @@ def verify(build):
     study = base + "research/treatment-response/"
     study_anchor = study + "#cell-interactions"
     for route in (base, base + "research/"):
-        assert study_anchor in pages[route].values("a", "href"), f"Missing diagram link at {route}"
+        page = pages[route]
+        assert study_anchor in page.values("a", "href"), f"Missing diagram link at {route}"
+        assert len(page.directions) == len(DIRECTIONS), f"Expected five research directions at {route}"
+        for (name, field), row in zip(DIRECTIONS.items(), page.directions):
+            assert field in row["text"], f"Expected {field} at {route}"
+            assert not {"Machine learning", "Targeted therapy"}.intersection(row["text"]), f"Obsolete direction at {route}"
+            required = PRIORITY_SOURCES.get(name, set())
+            assert required <= row["links"], (route, field, required - row["links"])
     home = pages[base]
     assert home.values("section", "id").count("research-directions") == 1, "Missing research directions section"
-    assert home.values("article", "data-research-direction") == list(DIRECTION_DIAGRAMS), "Expected all five research directions"
+    assert home.values("article", "data-research-direction") == list(DIRECTIONS), "Expected five directions in priority order"
     media = build / "3d-preview/media"
-    labels = {name: check_diagram_assets(media, name) for name in DIRECTION_DIAGRAMS}
-    for route, anchor, names in ((base, "tissue-figure", DIRECTION_DIAGRAMS), (study, "cell-interactions", DIRECTION_DIAGRAMS[:1])):
+    labels = {name: check_diagram_assets(media, name) for name in DIRECTIONS}
+    for route, anchor, names in ((base, "tissue-figure", DIRECTIONS), (study, "cell-interactions", ("tumor-immune-suppression",))):
         page = pages[route]
         ids = [attrs["id"] for _, attrs in page.tags if "id" in attrs]
         assert anchor in ids and len(ids) == len(set(ids)), f"Missing #{anchor} or duplicate IDs at {route}"

@@ -1,8 +1,27 @@
 {{ $research := .page.Site.Data.qipreview.research }}
 <header class="page-head">
   <h1>Research</h1>
-  <p class="lede">We study why gastrointestinal tumors differ and how those differences shape treatment. Our work brings together sequencing data, patient cohorts, and computational methods.</p>
+  <p class="lede">We look for molecular markers of response and resistance to targeted therapies in gastrointestinal cancers. Across independent patient cohorts, we ask which tumor subtypes recur and what they can tell us about the disease.</p>
 </header>
+
+<section aria-labelledby="directions-heading">
+  <h2 class="science-section-heading" id="directions-heading">Research directions</h2>
+  <div class="research-directions-list">
+    {{ range $research.directions }}
+      <article class="direction-row">
+        <p class="kicker">{{ .field }}</p>
+        <div>
+          <h3>{{ .question }}</h3>
+          <p>{{ .text }}</p>
+          <div class="direction-links">
+            {{ if .example_link }}<a class="science-link" href="{{ .example_link }}">{{ .example_label }} <span aria-hidden="true">↗</span></a>{{ end }}
+            <a class="science-link" href="{{ .link }}">{{ .label }} <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    {{ end }}
+  </div>
+</section>
 
 <section class="science-features" aria-labelledby="study-heading">
   <h2 id="study-heading" class="science-section-heading">Inside two studies</h2>
@@ -18,22 +37,6 @@
         {{ else }}
           <a class="science-link" href="/3d-preview/research/{{ $study.slug }}/">Explore the study <span aria-hidden="true">→</span></a>
         {{ end }}
-      </article>
-    {{ end }}
-  </div>
-</section>
-
-<section aria-labelledby="directions-heading">
-  <h2 class="science-section-heading" id="directions-heading">Research directions</h2>
-  <div class="research-directions-list">
-    {{ range $research.directions }}
-      <article class="direction-row">
-        <p class="kicker">{{ .field }}</p>
-        <div>
-          <h3>{{ .question }}</h3>
-          <p>{{ .text }}</p>
-          <a class="science-link" href="{{ .link }}">{{ .label }} <span aria-hidden="true">↗</span></a>
-        </div>
       </article>
     {{ end }}
   </div>

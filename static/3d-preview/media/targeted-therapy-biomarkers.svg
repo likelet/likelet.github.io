@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="640" height="320" viewBox="0 0 640 320" class="direction-schematic tb-schematic"
+     role="img" aria-labelledby="tb-title tb-description" font-family="Arial, Helvetica, sans-serif">
+  <title id="tb-title">Finding candidate markers of resistance to targeted therapy</title>
+  <desc id="tb-description">In a schematic on-treatment tumor sample, a subset of cells develops a shared molecular signal. An enlarged view shows the signal in one cell. It represents a candidate marker of a treatment-associated cell state, inspired by preclinical studies of KRAS and EGFR inhibition in colorectal cancer.</desc>
+  <defs>
+    <linearGradient id="tb-tissue" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#fbefe5"/><stop offset="1" stop-color="#f4dcd4"/>
+    </linearGradient>
+    <linearGradient id="tb-cell-fill" x1="0" y1="0" x2=".45" y2="1">
+      <stop stop-color="#f9d4c9"/><stop offset="1" stop-color="#edb5ae"/>
+    </linearGradient>
+    <linearGradient id="tb-state-fill" x1="0" y1="0" x2=".4" y2="1">
+      <stop stop-color="#ead8e6"/><stop offset="1" stop-color="#cab4ce"/>
+    </linearGradient>
+    <path id="tb-cell-path" d="M-27 -7 C-29 -19 -21 -25 -9 -28 C2 -32 12 -29 22 -23
+          C30 -17 32 -5 30 6 C29 19 22 24 10 28 C-2 33 -15 29 -22 21 C-30 14 -32 3 -27 -7 Z"/>
+    <g id="tb-cell">
+      <use xlink:href="#tb-cell-path" fill="url(#tb-cell-fill)" stroke="#bd8988" stroke-width="1.7"/>
+      <path d="M-23 -11 Q-22 -22 -10 -24" fill="none" stroke="#fce6da" stroke-width="2"/>
+      <path d="M-11 2 C-7 -3 2 -4 8 0 C15 5 13 14 7 18 C0 23 -11 19 -13 12 Q-15 6 -11 2 Z"
+            fill="#d59195" stroke="#b3737b" stroke-width="1.3"/>
+      <ellipse cx="2" cy="9" rx="3.5" ry="3.2" fill="#b5747e"/>
+    </g>
+    <g id="tb-positive">
+      <use xlink:href="#tb-cell-path" fill="url(#tb-state-fill)" stroke="#927592" stroke-width="1.9"/>
+      <path d="M-23 -11 Q-22 -22 -10 -24" fill="none" stroke="#f7ebef" stroke-width="2"/>
+      <path d="M-11 2 C-7 -3 2 -4 8 0 C15 5 13 14 7 18 C0 23 -11 19 -13 12 Q-15 6 -11 2 Z"
+            fill="#b89abb" stroke="#926f94" stroke-width="1.3"/>
+      <ellipse cx="2" cy="9" rx="3.5" ry="3.2" fill="#947196"/>
+      <g fill="#94637f" stroke="#81556e" stroke-width=".8">
+        <circle cx="5" cy="-16" r="3.2"/><circle cx="14" cy="-12" r="3.7"/>
+        <circle cx="4" cy="-7" r="2.7"/><circle cx="-5" cy="-13" r="2"/>
+      </g>
+    </g>
+    <clipPath id="tb-lens-crop"><circle cx="480" cy="152" r="73"/></clipPath>
+    <style>
+      .tb-schematic .tb-motion { animation: 6.4s linear infinite; }
+      .tb-schematic .tb-treatment { transform-origin: 111px 101px; animation-name: tb-arrival; }
+      .tb-schematic .tb-early { animation-name: tb-first-state; }
+      .tb-schematic .tb-late { animation-name: tb-second-state; }
+      .tb-schematic .tb-leaders { animation-name: tb-focus; }
+      .tb-schematic .tb-lens { transform-origin: 480px 152px; animation-name: tb-magnify; }
+      .tb-schematic .tb-signal { transform-origin: 492px 137px; animation-name: tb-accumulate; }
+      .tb-schematic[data-playback="paused"] .tb-motion { animation-play-state: paused; }
+      @media (prefers-reduced-motion: reduce) {
+        .tb-schematic:not([data-playback="playing"]):not([data-playback="paused"]) .tb-motion { animation: none; }
+      }
+      @keyframes tb-arrival {
+        0%, 100% { opacity: .52; transform: translate(-15px,-16px) rotate(-12deg); }
+        24% { opacity: 1; transform: translate(-3px,-4px) rotate(-3deg); }
+        36%, 83% { opacity: 1; transform: translate(0,0) rotate(0deg); }
+      }
+      @keyframes tb-first-state {
+        0%, 10%, 100% { opacity: .08; }
+        40% { opacity: .72; }
+        56%, 85% { opacity: 1; }
+      }
+      @keyframes tb-second-state {
+        0%, 25%, 100% { opacity: 0; }
+        49% { opacity: .38; }
+        70%, 82% { opacity: 1; }
+      }
+      @keyframes tb-focus {
+        0%, 20%, 100% { opacity: .18; }
+        40% { opacity: .47; }
+        59%, 83% { opacity: 1; }
+      }
+      @keyframes tb-magnify {
+        0%, 16%, 100% { transform: scale(.86); }
+        38% { transform: scale(.91); }
+        65% { transform: scale(1.02); }
+        80% { transform: scale(1); }
+      }
+      @keyframes tb-accumulate {
+        0%, 23%, 100% { opacity: .12; transform: translate(-3px,10px) scale(.70); }
+        50% { opacity: .66; transform: translate(-1px,5px) scale(.87); }
+        72%, 84% { opacity: 1; transform: translate(0,0) scale(1); }
+      }
+    </style>
+  </defs>
+  <rect width="640" height="320" fill="#fff"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g class="tb-motion tb-leaders" fill="none" stroke="#ac96a6" stroke-width="1.8" stroke-dasharray="4 5">
+      <path d="M249 118 L422 104 M252 174 L418 196"/>
+    </g>
+    <path d="M77 149 C76 129 91 117 95 106 C98 86 115 73 136 74
+             C154 61 176 65 190 69 C205 71 224 72 236 83 C253 93 252 106 260 117
+             C275 128 278 146 274 162 C278 179 271 197 259 208 C247 225 234 231 214 230
+             C199 235 189 245 170 241 C147 244 134 234 121 232 C101 228 88 220 85 202
+             C81 187 71 177 75 162 Z" fill="url(#tb-tissue)" stroke="#d9b4a7" stroke-width="2"/>
+    <path d="M82 149 Q83 133 97 118 M193 75 Q219 75 231 87
+             M268 172 Q269 193 255 205 M100 215 Q111 225 126 225"
+          fill="none" stroke="#e9c8ba" stroke-width="1.9"/>
+    <g transform="translate(128 112) rotate(-13) scale(.91 .94)"><use xlink:href="#tb-cell"/></g>
+    <g transform="translate(181 103) rotate(-5) scale(.95)">
+      <use xlink:href="#tb-cell"/>
+      <g class="tb-motion tb-late"><use xlink:href="#tb-positive"/></g>
+    </g>
+    <g transform="translate(221 109) rotate(-12) scale(.65 .73)"><use xlink:href="#tb-cell"/></g>
+    <g transform="translate(104 161) rotate(-18) scale(.74 .91)"><use xlink:href="#tb-cell"/></g>
+    <g transform="translate(158 153) rotate(15) scale(.96)"><use xlink:href="#tb-cell"/></g>
+    <g transform="translate(221 148) rotate(-11)">
+      <use xlink:href="#tb-cell"/>
+      <g class="tb-motion tb-early"><use xlink:href="#tb-positive"/></g>
+    </g>
+    <g transform="translate(125 203) rotate(23) scale(.87 .79)">
+      <use xlink:href="#tb-cell"/>
+    </g>
+    <g transform="translate(179 207) rotate(10) scale(.93 .90)">
+      <use xlink:href="#tb-cell"/>
+      <g class="tb-motion tb-late"><use xlink:href="#tb-positive"/></g>
+    </g>
+    <g transform="translate(233 197) rotate(10) scale(.77 .87)"><use xlink:href="#tb-cell"/></g>
+    <g class="tb-motion tb-leaders" fill="none">
+      <circle cx="221" cy="148" r="37" stroke="#fff8f4" stroke-width="5.5"/>
+      <circle cx="221" cy="148" r="37" stroke="#8e788d" stroke-width="2.2" stroke-dasharray="5 5"/>
+    </g>
+    <!-- A blue-green antibody symbol marks treatment exposure at the edge of the sample. -->
+    <g class="tb-motion tb-treatment" fill="none">
+      <path d="M94 66 L103 83 M103 83 L99 98 M103 83 L117 90"
+            stroke="#609196" stroke-width="7.5"/>
+      <path d="M94 66 L103 83 M103 83 L99 98 M103 83 L117 90"
+            stroke="#a2cac2" stroke-width="3.9"/>
+    </g>
+    <g class="tb-motion tb-lens">
+      <circle cx="480" cy="152" r="78" fill="#fbf7f3" stroke="#b7a8af" stroke-width="2"/>
+      <g clip-path="url(#tb-lens-crop)">
+        <rect x="405" y="77" width="151" height="151" fill="#faeae1"/>
+        <g transform="translate(467 161) rotate(-11) scale(2.42)">
+          <use xlink:href="#tb-cell"/>
+          <g class="tb-motion tb-early">
+            <use xlink:href="#tb-cell-path" fill="url(#tb-state-fill)" stroke="#927592" stroke-width="1.6"/>
+            <path d="M-11 2 C-7 -3 2 -4 8 0 C15 5 13 14 7 18 C0 23 -11 19 -13 12 Q-15 6 -11 2 Z"
+                  fill="#b89abb" stroke="#926f94" stroke-width="1.2"/>
+            <ellipse cx="2" cy="9" rx="3.5" ry="3.2" fill="#947196"/>
+          </g>
+        </g>
+        <g class="tb-motion tb-signal" fill="#94637f" stroke="#81556e" stroke-width="1.6">
+          <circle cx="473" cy="121" r="7.5"/><circle cx="495" cy="126" r="8.5"/>
+          <circle cx="474" cy="143" r="6.5"/><circle cx="451" cy="133" r="4.8"/>
+          <g fill="#d9adbf" stroke="none">
+            <circle cx="470.8" cy="118.5" r="2.1"/><circle cx="492.5" cy="123.5" r="2.6"/>
+            <circle cx="472.5" cy="141" r="1.9"/>
+          </g>
+        </g>
+      </g>
+      <circle cx="480" cy="152" r="73" fill="none" stroke="#e5d7d5" stroke-width="1.5"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-size="22" font-weight="600">
+    <text x="174" y="275" fill="#79565d">on-treatment tumor</text>
+    <text x="480" y="275" fill="#745978">candidate marker</text>
+  </g>
+</svg>

@@ -9,7 +9,7 @@
     <p class="affiliation">Professor, {{ $affiliation }}</p>
   </div>
   <div class="home-introduction">
-    <p class="home-lead">I study why gastrointestinal tumors respond differently to treatment. My group uses genomics and single-cell data to understand how cancer cells and their neighbors shape that response.</p>
+    <p class="home-lead">Why do two patients with the same cancer respond differently to the same targeted drug? My group looks for markers of treatment response in gastrointestinal cancers and uses gene expression to identify tumor subtypes across patient cohorts.</p>
     <div class="action-links"><a class="primary-action" href="#research-directions">Explore the research <span aria-hidden="true">↓</span></a><a href="/3d-preview/about/">About me</a></div>
   </div>
 </section>
@@ -52,7 +52,7 @@
 {{ with $pi.Resources.GetMatch "avatar*" }}<figure class="pi-photo"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Qi Zhao"></figure>{{ end }}</section>
 <section class="reading-row"><h2>How I work</h2><div class="prose">
   <p>Two patients with the same diagnosis can have very different responses to therapy. I work with clinical and experimental colleagues to study those differences in patient cohorts, tumor tissue, and individual cells.</p>
-  <p>We bring sequencing data together with clinical observations to study tumor evolution, immune cells, and the microbiome. I also develop computational methods and open-source tools so other groups can ask related questions in their own data.</p>
+  <p>We pair molecular profiles with treatment histories to look for signs of drug sensitivity or resistance. We also compare gene expression across patient cohorts to find recurring tumor subtypes and develop open-source tools so other groups can test those patterns in their own data.</p>
   <a href="/3d-preview/research/">Research directions →</a>
 </div></section>
 <section class="reading-row"><h2>Academic background</h2><div>{{ range $pi.Params.education.courses }}<p class="cv-row"><time>{{ .year }}</time><span>{{ .course }}</span></p>{{ end }}</div></section>

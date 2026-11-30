@@ -7,8 +7,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.5rem, 5vw, 5rem);
-  margin-bottom: clamp(4rem, 8vw, 7rem);
 }
+.science-features { margin-top: clamp(3rem, 6vw, 6rem); }
 .study-tile { min-width: 0; }
 .study-tile > .kicker { margin: 1.15rem 0 .65rem; color: var(--coral); }
 .study-tile h3, .direction-row h3, .study-prose h2 {

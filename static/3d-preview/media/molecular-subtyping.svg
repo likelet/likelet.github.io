@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320"
+     class="direction-schematic" role="img" aria-labelledby="ms-title ms-description"
+     font-family="Arial, Helvetica, sans-serif">
+  <title id="ms-title">CrossICC identifies shared molecular subtypes across patient cohorts</title>
+  <desc id="ms-description">Each small heatmap shows expression levels for individual patients in one cohort. Columns reorder to group similar profiles within each cohort. The two larger groups on the right show two example subtypes, each with a similar expression pattern in all three cohorts. Circle, triangle and diamond symbols identify the cohorts throughout. The data and number of subtypes are illustrative.</desc>
+  <defs>
+    <!-- A column is one molecular profile. The variants preserve within-subtype differences. -->
+    <g id="ms-warm-a">
+      <rect width="21" height="11" rx="1.6" fill="#bc7777"/>
+      <rect y="13" width="21" height="11" rx="1.6" fill="#d99688"/>
+      <rect y="26" width="21" height="11" rx="1.6" fill="#c0d4c5"/>
+      <rect y="39" width="21" height="11" rx="1.6" fill="#77a596"/>
+    </g>
+    <g id="ms-warm-b">
+      <rect width="21" height="11" rx="1.6" fill="#d59083"/>
+      <rect y="13" width="21" height="11" rx="1.6" fill="#e3ada0"/>
+      <rect y="26" width="21" height="11" rx="1.6" fill="#a3c1b1"/>
+      <rect y="39" width="21" height="11" rx="1.6" fill="#649788"/>
+    </g>
+    <g id="ms-warm-c">
+      <rect width="21" height="11" rx="1.6" fill="#b96f70"/>
+      <rect y="13" width="21" height="11" rx="1.6" fill="#d69e91"/>
+      <rect y="26" width="21" height="11" rx="1.6" fill="#b2d0bf"/>
+      <rect y="39" width="21" height="11" rx="1.6" fill="#7da699"/>
+    </g>
+    <g id="ms-cool-a">
+      <rect width="21" height="11" rx="1.6" fill="#65998c"/>
+      <rect y="13" width="21" height="11" rx="1.6" fill="#a4c4b5"/>
+      <rect y="26" width="21" height="11" rx="1.6" fill="#e0b1a0"/>
+      <rect y="39" width="21" height="11" rx="1.6" fill="#be7b7a"/>
+    </g>
+    <g id="ms-cool-b">
+      <rect width="21" height="11" rx="1.6" fill="#7aa598"/>
+      <rect y="13" width="21" height="11" rx="1.6" fill="#b5d0bd"/>
+      <rect y="26" width="21" height="11" rx="1.6" fill="#dba395"/>
+      <rect y="39" width="21" height="11" rx="1.6" fill="#ae696d"/>
+    </g>
+    <g id="ms-cool-c">
+      <rect width="21" height="11" rx="1.6" fill="#578f85"/>
+      <rect y="13" width="21" height="11" rx="1.6" fill="#a0c0ad"/>
+      <rect y="26" width="21" height="11" rx="1.6" fill="#dbac98"/>
+      <rect y="39" width="21" height="11" rx="1.6" fill="#ca8f85"/>
+    </g>
+    <circle id="ms-circle" r="6.6" fill="#8b9bb8" stroke="#667692" stroke-width="1.5"/>
+    <path id="ms-triangle" d="M0 -7.3 L7.4 5.7 H-7.4Z" fill="#beab86" stroke="#938367" stroke-width="1.5" stroke-linejoin="round"/>
+    <path id="ms-diamond" d="M0 -7.3 L7.1 0 0 7.3 -7.1 0Z" fill="#b49db6" stroke="#8d7891" stroke-width="1.5" stroke-linejoin="round"/>
+    <style>
+      .direction-schematic .ms-motion { animation-duration: 6.4s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+      .direction-schematic .ms-sort { animation-name: ms-sort; }
+      .direction-schematic .ms-links { animation-name: ms-link; stroke-dasharray: 1; }
+      .direction-schematic .ms-result { animation-name: ms-result; }
+      .direction-schematic .ms-bracket { animation-name: ms-bracket; }
+      .direction-schematic[data-playback="paused"] .ms-motion { animation-play-state: paused; }
+      @media (prefers-reduced-motion: reduce) {
+        .direction-schematic:not([data-playback="playing"]):not([data-playback="paused"]) .ms-motion { animation: none; }
+      }
+      @keyframes ms-sort {
+        0%, 5%, 100% { transform: translateX(var(--ms-from)); }
+        39%, 85% { transform: translateX(0); }
+      }
+      @keyframes ms-link {
+        0%, 30%, 100% { opacity: 0; stroke-dashoffset: 1; }
+        38% { opacity: .6; }
+        58%, 86% { opacity: 1; stroke-dashoffset: 0; }
+      }
+      @keyframes ms-result {
+        0%, 39%, 100% { opacity: .30; transform: translate(var(--ms-inset), 0); }
+        65%, 87% { opacity: 1; transform: translate(0, 0); }
+      }
+      @keyframes ms-bracket {
+        0%, 44%, 100% { opacity: .2; }
+        65%, 87% { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect width="640" height="320" fill="#fff"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Three separate expression matrices use the same gene rows. -->
+    <g stroke="#dddcd3" stroke-width="1.5">
+      <path d="M80 44 H76 V96 H80 M80 119 H76 V171 H80 M80 194 H76 V246 H80"/>
+    </g>
+    <use href="#ms-circle" x="59" y="70"/>
+    <use href="#ms-triangle" x="59" y="145"/>
+    <use href="#ms-diamond" x="59" y="220"/>
+    <g transform="translate(85 45)">
+      <use class="ms-motion ms-sort" href="#ms-warm-b" x="0" style="--ms-from:25px"/>
+      <use class="ms-motion ms-sort" href="#ms-warm-a" x="25" style="--ms-from:50px"/>
+      <use class="ms-motion ms-sort" href="#ms-warm-c" x="50" style="--ms-from:75px"/>
+      <use class="ms-motion ms-sort" href="#ms-cool-b" x="75" style="--ms-from:-75px"/>
+      <use class="ms-motion ms-sort" href="#ms-cool-a" x="100" style="--ms-from:-50px"/>
+      <use class="ms-motion ms-sort" href="#ms-cool-c" x="125" style="--ms-from:-25px"/>
+    </g>
+    <g transform="translate(85 120)">
+      <use class="ms-motion ms-sort" href="#ms-warm-c" x="0" style="--ms-from:50px"/>
+      <use class="ms-motion ms-sort" href="#ms-warm-b" x="25" style="--ms-from:75px"/>
+      <use class="ms-motion ms-sort" href="#ms-cool-b" x="50" style="--ms-from:-50px"/>
+      <use class="ms-motion ms-sort" href="#ms-cool-a" x="75" style="--ms-from:-50px"/>
+      <use href="#ms-cool-c" x="125"/>
+      <use class="ms-motion ms-sort" href="#ms-cool-b" x="100" style="--ms-from:-25px"/>
+    </g>
+    <g transform="translate(85 195)">
+      <use href="#ms-warm-a" x="0"/>
+      <use class="ms-motion ms-sort" href="#ms-warm-c" x="25" style="--ms-from:25px"/>
+      <use class="ms-motion ms-sort" href="#ms-warm-b" x="50" style="--ms-from:25px"/>
+      <use class="ms-motion ms-sort" href="#ms-warm-a" x="75" style="--ms-from:50px"/>
+      <use class="ms-motion ms-sort" href="#ms-cool-c" x="100" style="--ms-from:-75px"/>
+      <use class="ms-motion ms-sort" href="#ms-cool-b" x="125" style="--ms-from:-25px"/>
+    </g>
+
+    <!-- Corresponding patient groups can be recognized in each cohort. -->
+    <g stroke="#dfdfd6" stroke-width="1.7">
+      <path d="M247 70 C295 70 275 145 322 145 M247 145 H322 M247 220 C295 220 275 145 322 145"/>
+      <path d="M322 145 H361 M355 139 L361 145 L355 151"/>
+    </g>
+    <g stroke="#88a399" stroke-width="2.7">
+      <path class="ms-motion ms-links" pathLength="1" d="M247 70 C295 70 275 145 322 145 H361"/>
+      <path class="ms-motion ms-links" pathLength="1" d="M247 145 H361"/>
+      <path class="ms-motion ms-links" pathLength="1" d="M247 220 C295 220 275 145 322 145 H361"/>
+      <path class="ms-motion ms-bracket" d="M355 139 L361 145 L355 151"/>
+    </g>
+
+    <g transform="translate(383 0)">
+      <path class="ms-motion ms-bracket" d="M12 104 V90 H40 V104 M26 90 V78 H68 V104"
+            stroke="#9b7676" stroke-width="2.3"/>
+      <g class="ms-motion ms-result" style="--ms-inset:-16px">
+        <g transform="translate(0 113) scale(1.13 1.72)">
+          <use href="#ms-warm-a"/><use href="#ms-warm-b" x="25"/><use href="#ms-warm-c" x="50"/>
+        </g>
+        <use href="#ms-circle" x="12" y="216"/>
+        <use href="#ms-triangle" x="40" y="216"/>
+        <use href="#ms-diamond" x="68" y="216"/>
+      </g>
+    </g>
+    <g transform="translate(503 0)">
+      <path class="ms-motion ms-bracket" d="M12 104 V78 H54 V90 M40 104 V90 H68 V104"
+            stroke="#688f84" stroke-width="2.3"/>
+      <g class="ms-motion ms-result" style="--ms-inset:16px">
+        <g transform="translate(0 113) scale(1.13 1.72)">
+          <use href="#ms-cool-a"/><use href="#ms-cool-b" x="25"/><use href="#ms-cool-c" x="50"/>
+        </g>
+        <use href="#ms-circle" x="12" y="216"/>
+        <use href="#ms-triangle" x="40" y="216"/>
+        <use href="#ms-diamond" x="68" y="216"/>
+      </g>
+    </g>
+  </g>
+  <g text-anchor="middle" font-size="23" font-weight="600" fill="#485c54">
+    <text x="145" y="285">patient cohorts</text>
+    <text x="484" y="285">shared subtypes</text>
+  </g>
+</svg>

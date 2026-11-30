@@ -13,6 +13,24 @@ features:
     lead: Cancer cells can carry extra copies of genes on separate circles of DNA. We asked whether the traces of that amplification could be found in sequencing data that hospitals and research groups already had.
 
 directions:
+  - field: Biomarker discovery for targeted therapy
+    illustration: targeted-therapy-biomarkers
+    example: We compare tumor samples with treatment histories to find molecular signs of sensitivity or resistance to targeted drugs.
+    question: Which molecular changes track response or resistance to a targeted drug?
+    text: In metastatic colorectal cancer, we compared tumor mutations with response to cetuximab. In a separate study, we found that some tumor cells take on features of intestinal Paneth cells as they become resistant to combined KRAS and EGFR inhibition.
+    example_link: https://pubmed.ncbi.nlm.nih.gov/27050078/
+    example_label: Cetuximab response study
+    link: https://pubmed.ncbi.nlm.nih.gov/41237766/
+    label: KRAS and EGFR resistance study
+  - field: Molecular subtyping
+    illustration: molecular-subtyping
+    example: CrossICC compares gene expression across patient cohorts to find tumor subtypes that recur even when different platforms are used.
+    question: Can we find the same tumor subtypes in independent cohorts?
+    text: Two tumors with the same diagnosis can express different sets of genes. We developed CrossICC to identify groups of tumors with recurring expression patterns across datasets and to find the genes that distinguish those groups.
+    example_link: https://pubmed.ncbi.nlm.nih.gov/32978617/
+    example_label: Read the CrossICC paper
+    link: /3d-preview/tools/crossicc/
+    label: Explore the CrossICC tool
   - field: Immunotherapy biomarkers
     illustration: tumor-immune-suppression
     example: In gastric cancer, signals between tumor cells and nearby immune cells can help explain resistance to immunotherapy.
@@ -29,20 +47,6 @@ directions:
     text: We develop algorithms and curate resources for researchers studying tumor mutations, evolution, and gene amplification.
     link: /3d-preview/tools/
     label: Browse tools and databases
-  - field: Targeted therapy
-    illustration: targeted-therapy
-    example: Under combined KRAS and EGFR inhibition, some colorectal tumor cells acquire features of intestinal Paneth cells.
-    question: How do tumors adapt to targeted drugs?
-    text: We trace changes in cancer cells during treatment to investigate resistance. In colorectal cancer, one study examined how cells adopted features of intestinal Paneth cells during KRAS and EGFR inhibition.
-    link: https://pubmed.ncbi.nlm.nih.gov/41237766/
-    label: Read the KRAS and EGFR study
-  - field: Machine learning
-    illustration: machine-learning
-    example: A model learns differences in Raman spectra to distinguish gastric cancer cell lines.
-    question: Which measurements help us recognize cancer or estimate prognosis?
-    text: We develop models that connect measurable features of tumors to clinical questions. One investigation used light-scattering spectra to distinguish gastric cell lines.
-    link: https://doi.org/10.1016/j.csbj.2022.12.050
-    label: Read the Raman spectroscopy study
   - field: The gut microbiome
     illustration: gut-microbiome
     example: We compare how gut bacteria and viruses occur together in people with colorectal cancer and in controls.
