@@ -59,12 +59,17 @@ a.primary-action:hover { background: var(--teal-dark); }
 .model-figure figcaption { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; column-gap: .8rem; border-top: 1px solid var(--rule); padding-top: .65rem; font-size: .9rem; }
 .model-figure figcaption small { color: var(--muted); }
 .cell-diagram { min-width: 0; scroll-margin-top: 1rem; }
-.cell-diagram img { width: 100%; }
+.cell-diagram > svg { display: block; width: 100%; height: auto; }
 .cell-diagram figcaption {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
   gap: 0 1rem; border-top: 1px solid var(--rule); padding-block: .35rem; font-size: .9rem;
 }
-.cell-diagram a { display: inline-flex; align-items: center; min-height: 44px; }
+.diagram-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.diagram-actions a, .diagram-actions button { display: inline-flex; align-items: center; min-height: 44px; }
+.diagram-actions button {
+  padding: 0; border: 0; background: transparent; color: var(--teal);
+  text-decoration: underline; text-underline-offset: .23em;
+}
 .feature-band, .reading-row { display: grid; grid-template-columns: minmax(160px,.54fr) minmax(0,1.45fr); gap: 5%; padding-block: clamp(2rem,4vw,4.3rem); border-top: 1px solid var(--ink); }
 .section-label p { margin-top: 1rem; }
 .section-label .kicker { color: var(--coral); }

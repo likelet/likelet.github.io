@@ -17,6 +17,9 @@
   <meta name="color-scheme" content="light">
   <title>{{ $title }} · Qi Lab</title>
   {{ with resources.Get "3d-preview/site.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ if in (slice "home" "tissue") $kind }}
+    {{ with resources.Get "3d-preview/media/tumor-motion.js" | fingerprint }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+  {{ end }}
   {{ if $science }}{{ with resources.Get "3d-preview/science.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}{{ end }}
   {{ if $figure }}
     {{ with resources.Get "3d-preview/media/explore.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}

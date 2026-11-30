@@ -1,8 +1,13 @@
 {{ $diagram := "/3d-preview/media/tumor-immune-suppression.svg" }}
+{{ $artwork := readFile (printf "static%s" $diagram) }}
 <figure class="cell-diagram" id="{{ if eq . "home" }}tissue-figure{{ else }}cell-interactions{{ end }}">
-  <img src="{{ $diagram }}" width="640" height="400" alt="Inside a gastric tumor, an APOA1-positive tumor cell interacts with a TREM2-positive macrophage, promoting local immune suppression.">
+  {{ $artwork | safeHTML }}
   <figcaption>
     <span>Immune suppression in gastric cancer</span>
-    <a href="{{ $diagram }}" download>Download SVG</a>
+    <div class="diagram-actions">
+      <button type="button" data-motion-toggle hidden>Pause animation</button>
+      <a href="{{ $diagram }}?v={{ substr (sha256 $artwork) 0 12 }}" download>Download SVG</a>
+      <a href="/3d-preview/media/tumor-immune-suppression.gif" download>Download GIF</a>
+    </div>
   </figcaption>
 </figure>

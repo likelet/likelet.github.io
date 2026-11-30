@@ -33,23 +33,32 @@ def verify(build):
     assert base in pages, "Missing preview homepage"
     study = base + "research/treatment-response/"
     diagram = base + "media/tumor-immune-suppression.svg"
+    animation = base + "media/tumor-immune-suppression.gif"
     study_anchor = study + "#cell-interactions"
     for route in (base, base + "research/"):
         assert study_anchor in pages[route].values("a", "href"), f"Missing diagram link at {route}"
     for route, anchor in ((base, "tissue-figure"), (study, "cell-interactions")):
         page = pages[route]
         assert sum(attrs.get("id") == anchor for _, attrs in page.tags) == 1, f"Missing or duplicate #{anchor} at {route}"
-        images = [attrs for tag, attrs in page.tags if tag == "img" and attrs.get("src") == diagram]
-        assert len(images) == 1, f"Missing or duplicate SVG diagram at {route}"
-        alt = images[0].get("alt", "").lower()
-        assert "tumor" in alt and "macrophage" in alt, f"Missing description of the interacting cells at {route}"
-        assert any(tag == "a" and attrs.get("href") == diagram and "download" in attrs
-                   for tag, attrs in page.tags), f"Missing SVG download at {route}"
-        assert not any("cell-interactions." in src for src in page.values("script", "src")), f"GIF player at {route}"
+        drawings = [attrs for tag, attrs in page.tags if tag == "svg"
+                    and "tumor-schematic" in attrs.get("class", "").split()]
+        assert len(drawings) == 1 and drawings[0].get("role") == "img", f"Missing accessible inline diagram at {route}"
+        controls = [attrs for tag, attrs in page.tags if tag == "button" and "data-motion-toggle" in attrs]
+        assert len(controls) == 1, f"Missing playback control at {route}"
+        downloads = [urlsplit(attrs["href"]).path for tag, attrs in page.tags if tag == "a" and "download" in attrs]
+        for asset in (diagram, animation):
+            assert downloads.count(asset) == 1, f"Missing or duplicate download for {asset} at {route}"
     svg = ET.parse(build / diagram.lstrip("/")).getroot()
     namespace = "{http://www.w3.org/2000/svg}"
     assert svg.tag == namespace + "svg", "Expected a standalone SVG"
-    assert svg.get("aria-label", "").strip() or (svg.findtext(namespace + "title") or "").strip(), "Missing SVG name"
+    assert (svg.findtext(namespace + "title") or "").strip(), "Missing SVG title"
+    description = (svg.findtext(namespace + "desc") or "").lower()
+    assert "tumor" in description and "macrophage" in description, "Missing description of the interacting cells"
+    css = " ".join(node.text or "" for node in svg.iter(namespace + "style"))
+    assert "@keyframes" in css and "infinite" in css, "The SVG must keep animating after its first cycle"
+    assert "prefers-reduced-motion" in css, "Missing standalone SVG reduced-motion styling"
+    gif = (build / animation.lstrip("/")).read_bytes()
+    assert gif.startswith(b"GIF89a") and b"NETSCAPE2.0\x03\x01\x00\x00\x00" in gif, "Expected a looping GIF download"
     label_text = " ".join("".join(node.itertext()) for node in svg.iter(namespace + "text")).lower()
     for marker in ("APOA1", "TREM2"):
         assert re.search(marker.lower() + r"\s*(?:[+⁺]|[- ]positive)", label_text), f"Missing {marker}-positive label"
@@ -71,7 +80,7 @@ def verify(build):
         renderers = page.values("script", "data-renderer")
         assert len(renderers) == 1 and (build / renderers[0].lstrip("/")).is_file(), base + path
         preview_images = [src for src in page.values("img", "src") if src.startswith(base + "media/")]
-        assert preview_images == ([diagram] if base + path == study else []), base + path
+        assert not preview_images, f"Unexpected external preview image at {base + path}"
         assert not any("data-model-open" in attrs for _, attrs in page.tags), base + path
     content = Path(__file__).resolve().parents[1] / "content"
     lists = [("tool-db", "tools", "index.md"), ("post", "news", "index.md"), ("authors", "people", "_index.md")]

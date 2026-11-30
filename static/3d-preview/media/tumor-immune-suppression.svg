@@ -1,29 +1,96 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"
-     role="img" aria-labelledby="figure-title figure-description" font-family="Arial, Helvetica, sans-serif">
-  <title id="figure-title">Cell interaction and local immune suppression in a gastric tumor</title>
-  <desc id="figure-description">Inside a single gastric tumor, a rose APOA1-positive tumor cell interacts with a purple TREM2-positive macrophage. An arrow leads from the space between the cells to local immune suppression.</desc>
+     class="tumor-schematic" role="img" aria-labelledby="tis-title tis-description" font-family="Arial, Helvetica, sans-serif">
+  <title id="tis-title">Cell interaction and local immune suppression in a gastric tumor</title>
+  <desc id="tis-description">A rose APOA1-positive tumor cell and a purple TREM2-positive macrophage move closer inside a gastric tumor. Traveling signals depict communication between them. A shaded region expands around both cells and an arrow identifies the outcome as local immune suppression.</desc>
   <defs>
-    <linearGradient id="tissue" x1="0" y1="0" x2=".75" y2="1" gradientUnits="objectBoundingBox">
+    <linearGradient id="tis-tissue" x1="0" y1="0" x2=".75" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#fcf5ef"/>
       <stop offset=".53" stop-color="#fbf1ec"/>
       <stop offset="1" stop-color="#f9eae5"/>
     </linearGradient>
-    <linearGradient id="tumor-cell" x1="0" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+    <linearGradient id="tis-cell" x1="0" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#f8c8bf"/>
       <stop offset="1" stop-color="#e99b96"/>
     </linearGradient>
-    <linearGradient id="macrophage" x1="0" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+    <linearGradient id="tis-macrophage" x1="0" y1="0" x2=".85" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#dbcde2"/>
       <stop offset="1" stop-color="#b6a0c7"/>
     </linearGradient>
+    <radialGradient id="tis-field">
+      <stop stop-color="#a87d9e" stop-opacity=".42"/>
+      <stop offset=".8" stop-color="#b895ad" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#c4a1b7" stop-opacity=".16"/>
+    </radialGradient>
     <style>
-      .interface { opacity: .9; }
-      @media (prefers-reduced-motion: no-preference) {
-        .interface { animation: exchange 1.6s ease-in-out 2; }
-        @keyframes exchange {
-          0%, 100% { opacity: .9; }
-          50% { opacity: .5; }
-        }
+      .tumor-schematic .motion {
+        animation-duration: 6.4s;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      .tumor-schematic .tis-cell { animation-name: tis-cell-approach; }
+      .tumor-schematic .tis-macrophage { animation-name: tis-macrophage-approach; }
+      .tumor-schematic .tis-lanes { animation-name: tis-lanes; }
+      .tumor-schematic .tis-outward { animation-name: tis-outward; }
+      .tumor-schematic .tis-return { animation-name: tis-return; }
+      .tumor-schematic .tis-field {
+        animation-name: tis-expand;
+        transform-origin: 322px 167px;
+        transform-box: view-box;
+      }
+      .tumor-schematic .tis-leader { animation-name: tis-draw; }
+      .tumor-schematic .tis-arrowhead { animation-name: tis-arrowhead; }
+      .tumor-schematic .tis-result { animation-name: tis-result; }
+      .tumor-schematic[data-playback="paused"] .motion { animation-play-state: paused; }
+      @media (prefers-reduced-motion: reduce) {
+        .tumor-schematic:not([data-playback="playing"]):not([data-playback="paused"]) .motion { animation: none; }
+      }
+      @keyframes tis-cell-approach {
+        0%, 100% { transform: translate(-62px, 13px); }
+        14% { transform: translate(-28px, 3px); }
+        25%, 83% { transform: translate(-12px, 0); }
+        92% { transform: translate(-32px, 4px); }
+      }
+      @keyframes tis-macrophage-approach {
+        0%, 100% { transform: translate(60px, 11px); }
+        14% { transform: translate(29px, 4px); }
+        25%, 83% { transform: translate(12px, 0); }
+        92% { transform: translate(32px, 5px); }
+      }
+      @keyframes tis-lanes {
+        0%, 19%, 94%, 100% { opacity: 0; }
+        27%, 85% { opacity: 1; }
+      }
+      @keyframes tis-outward {
+        0%, 23%, 43% { opacity: 0; transform: translate(0, 0); }
+        26%, 46% { opacity: 1; transform: translate(10px, -3px); }
+        34%, 54% { opacity: 1; transform: translate(46px, -5px); }
+        38%, 58%, 100% { opacity: 0; transform: translate(58px, 0); }
+      }
+      @keyframes tis-return {
+        0%, 29%, 49% { opacity: 0; transform: translate(0, 0); }
+        32%, 52% { opacity: 1; transform: translate(-10px, 3px); }
+        40%, 60% { opacity: 1; transform: translate(-46px, 5px); }
+        44%, 64%, 100% { opacity: 0; transform: translate(-58px, 0); }
+      }
+      @keyframes tis-expand {
+        0%, 46% { opacity: 0; transform: scale(.1); }
+        51% { opacity: .8; transform: scale(.30); }
+        68%, 85% { opacity: 1; transform: scale(1); }
+        97%, 100% { opacity: 0; transform: scale(1); }
+      }
+      @keyframes tis-draw {
+        0%, 57% { stroke-dashoffset: 160; opacity: 0; }
+        59% { stroke-dashoffset: 160; opacity: 1; }
+        72%, 87% { stroke-dashoffset: 0; opacity: 1; }
+        96%, 100% { stroke-dashoffset: 0; opacity: 0; }
+      }
+      @keyframes tis-arrowhead {
+        0%, 69%, 96%, 100% { opacity: 0; }
+        74%, 87% { opacity: 1; }
+      }
+      @keyframes tis-result {
+        0%, 65%, 99%, 100% { opacity: .68; transform: translateY(3px); }
+        75%, 88% { opacity: 1; transform: translateY(0); }
       }
     </style>
   </defs>
@@ -43,7 +110,7 @@
              C264 296 243 306 220 300 C202 295 195 288 175 288
              C149 291 127 280 114 269 C99 258 75 259 65 241
              C59 227 62 218 52 206 C36 189 29 167 38 150 Z"
-          fill="url(#tissue)" stroke="#d8b9ad" stroke-width="2"/>
+          fill="url(#tis-tissue)" stroke="#d8b9ad" stroke-width="2"/>
     <g fill="none" stroke="#e8cec4" stroke-width="1.6">
       <path d="M45 146 Q51 128 65 114 Q70 85 96 77 M109 72 Q128 67 139 58 Q154 47 173 48"/>
       <path d="M319 35 Q342 26 360 28 Q382 30 394 37"/>
@@ -58,13 +125,18 @@
       <path d="M179 252 Q189 244 201 245"/>
     </g>
 
-    <g aria-hidden="true">
+    <g class="motion tis-field" aria-hidden="true">
+      <ellipse cx="322" cy="167" rx="209" ry="86" fill="url(#tis-field)"
+               stroke="#b393a8" stroke-width="1.8" stroke-dasharray="5 6"/>
+    </g>
+
+    <g class="motion tis-cell" transform="translate(-12 0)" aria-hidden="true">
       <path d="M165 158 C168 140 179 135 188 122 C197 107 216 104 233 107
                C250 111 266 105 280 114 C292 121 294 136 301 148
                C307 157 307 164 301 174 C295 186 298 200 287 211
                C275 221 260 219 248 227 C231 237 209 233 196 224
                C181 216 172 205 169 191 C165 178 160 171 165 158 Z"
-            fill="url(#tumor-cell)" stroke="#b16b70" stroke-width="2.6"/>
+            fill="url(#tis-cell)" stroke="#b16b70" stroke-width="2.6"/>
       <g fill="none" stroke="#fae0d8" stroke-width="2.2">
         <path d="M173 158 Q178 146 186 138 Q194 130 198 121 Q207 111 220 112"/>
         <path d="M174 183 Q176 199 188 209 M274 214 Q284 210 288 202"/>
@@ -82,7 +154,7 @@
       </g>
     </g>
 
-    <g aria-hidden="true">
+    <g class="motion tis-macrophage" transform="translate(12 0)" aria-hidden="true">
       <path d="M345 148 C350 139 359 136 367 129 C376 122 372 113 367 103
                C365 98 369 98 374 102 C383 109 390 117 400 115
                C412 112 415 101 422 94 C425 90 428 91 427 98
@@ -97,7 +169,7 @@
                C362 202 348 207 335 206 C327 206 327 203 335 200
                C349 193 359 188 357 178 C355 171 347 170 341 167
                C332 162 341 157 345 148 Z"
-            fill="url(#macrophage)" stroke="#897296" stroke-width="2.5"/>
+            fill="url(#tis-macrophage)" stroke="#897296" stroke-width="2.5"/>
       <g fill="none" stroke="#e8daea" stroke-width="2.1">
         <path d="M346 157 Q351 146 362 141 Q374 134 380 125"/>
         <path d="M407 124 Q416 121 420 114 M458 157 Q469 164 484 156"/>
@@ -116,13 +188,17 @@
     </g>
 
     <!-- Paired cues in the intercellular space indicate communication at cell scale. -->
-    <g class="interface" fill="none" stroke="#805d70" stroke-width="2.4">
-      <path d="M310 154 Q319 147 332 151 L328 146 M332 151 L326 154"/>
-      <path d="M333 166 Q322 173 311 169 L316 173 M311 169 L316 165"/>
+    <g class="motion tis-lanes" fill="none" stroke-width="2">
+      <path d="M292 154 Q319 139 350 154 M344 147 L350 154 L341 155" stroke="#a25d70"/>
+      <path d="M350 168 Q323 183 292 168 M298 175 L292 168 L301 167" stroke="#82688e"/>
+    </g>
+    <g aria-hidden="true" stroke="#fff" stroke-width="1.2">
+      <circle class="motion tis-outward" cx="292" cy="154" r="5" fill="#b85970" opacity="0"/>
+      <circle class="motion tis-return" cx="350" cy="168" r="5" fill="#806092" opacity="0"/>
     </g>
     <g fill="none" stroke="#8d7079" stroke-width="2.3">
-      <path d="M322 181 V332"/>
-      <path d="M316 325 L322 332 L328 325"/>
+      <path class="motion tis-leader" d="M322 183 V332" stroke-dasharray="160"/>
+      <path class="motion tis-arrowhead" d="M316 325 L322 332 L328 325"/>
     </g>
   </g>
 
@@ -134,5 +210,5 @@
     <path d="M63 289 L77 274 L97 260"/>
   </g>
   <text x="39" y="313" font-size="20" fill="#6e5b55">Gastric tumor</text>
-  <text x="322" y="374" text-anchor="middle" font-size="31" font-weight="600" fill="#473b49">Local immune suppression</text>
+  <text class="motion tis-result" x="322" y="374" text-anchor="middle" font-size="31" font-weight="600" fill="#473b49">Local immune suppression</text>
 </svg>
