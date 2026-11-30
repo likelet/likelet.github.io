@@ -1,0 +1,7 @@
+{{ if eq .kind "research" }}
+  {{ partial "qipreview/research.html" . }}
+{{ else if eq .kind "publications" }}
+  {{ partial "qipreview/publications.html" . }}
+{{ else }}
+  {{ partial "qipreview/study.html" . }}
+{{ end }}

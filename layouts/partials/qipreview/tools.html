@@ -1,0 +1,51 @@
+{{ if eq .kind "tools" }}
+  <header class="page-head">
+    <h1>Tools &amp; Databases</h1>
+    <p class="lede">Software for studying cancer genomes, comparing patient cohorts, and finding molecular biomarkers.</p>
+  </header>
+  <div class="card-grid tool-grid">
+    {{ range $index, $tool := (site.GetPage "/tool-db").RegularPages.ByTitle }}
+      {{ $slug := urlize .File.ContentBaseName }}
+      {{ $extra := index site.Data.qipreview.tools $slug | default dict }}
+      {{ $name := $extra.name | default .Title }}
+      <article class="item-card">
+        <a href="{{ printf "/3d-preview/tools/%s/" $slug }}">
+          {{ with .Resources.GetMatch "featured.*" }}
+            {{ $cover := .Fit "720x480 webp" }}
+            <img class="card-image" src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $name }} cover" loading="{{ if lt $index 3 }}eager{{ else }}lazy{{ end }}" decoding="async">
+          {{ end }}
+          {{ with $extra.type }}<span class="meta">{{ . }}</span>{{ end }}
+          <h2>{{ $name }}</h2>
+        </a>
+        <p>{{ $extra.purpose | default .Params.summary }}</p>
+      </article>
+    {{ end }}
+  </div>
+{{ else }}
+  {{ $source := site.GetPage (printf "/tool-db/%s" .key) }}
+  {{ with $source }}
+    {{ $extra := index site.Data.qipreview.tools (urlize .File.ContentBaseName) | default dict }}
+    {{ $name := $extra.name | default .Title }}
+    <header class="page-head">
+      <a class="back-link" href="/3d-preview/tools/">← Tools &amp; Databases</a>
+      <h1>{{ $name }}</h1>
+      <p class="lede">{{ $extra.purpose | default .Params.summary }}</p>
+    </header>
+    <div class="detail-layout">
+      <div class="prose">
+        {{ with $extra.input }}<h2>What goes in?</h2><p>{{ . }}</p>{{ end }}
+        {{ with $extra.output }}<h2>What comes out?</h2><p>{{ . }}</p>{{ end }}
+        {{ with $extra.links }}
+          <h2>Resources</h2>
+          <nav class="action-links" aria-label="{{ $name }} resources">
+            {{ range . }}<a href="{{ .url }}">{{ .label }} ↗</a>{{ end }}
+          </nav>
+        {{ end }}
+      </div>
+      {{ with .Resources.GetMatch "featured.*" }}
+        {{ $cover := .Fit "1000x720 webp" }}
+        <figure class="detail-aside"><img class="card-image" src="{{ $cover.RelPermalink }}" alt="{{ $name }} cover" width="{{ $cover.Width }}" height="{{ $cover.Height }}"></figure>
+      {{ end }}
+    </div>
+  {{ end }}
+{{ end }}

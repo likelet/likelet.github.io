@@ -1,0 +1,77 @@
+{{ if eq .kind "people" }}
+  <header class="page-head">
+    <h1>People</h1>
+    <p class="lede">Meet the people behind the lab's work in cancer bioinformatics.</p>
+  </header>
+  {{ $profiles := where site.Pages "Section" "authors" }}
+  {{ $groupOrder := (index (site.GetPage "/people").Params.sections 0).content.user_groups }}
+  {{ range $groupOrder }}
+    {{ $group := . }}
+    {{ $members := where $profiles "Params.user_groups" "intersect" (slice $group) }}
+    {{ with $members }}
+      <section class="people-group">
+        <h2>{{ $group }}</h2>
+        <div class="people-grid">
+          {{ range sort . "Params.weight" }}
+            {{ $name := trim (replaceRE "[（(].*$" "" .Title) " \n\r\t" }}
+            {{ $link := printf "/3d-preview/people/%s/" (urlize .File.ContentBaseName) }}
+            {{ if .Params.superuser }}{{ $link = "/3d-preview/about/" }}{{ end }}
+            <article class="person-card">
+              <a href="{{ $link }}">
+                {{ with .Resources.GetMatch "avatar.*" }}
+                  {{ $photo := .Fill "320x320 webp Center" }}
+                  <img class="portrait" width="{{ $photo.Width }}" height="{{ $photo.Height }}" src="{{ $photo.RelPermalink }}" alt="" loading="lazy" decoding="async">
+                {{ end }}
+                <h3>{{ $name }}</h3>
+              </a>
+              {{ with .Params.role }}<p class="meta">{{ . | strings.FirstUpper }}</p>{{ end }}
+            </article>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+  {{ end }}
+{{ else }}
+  {{ with site.GetPage (printf "/authors/%s" .key) }}
+    {{ $name := trim (replaceRE "[（(].*$" "" .Title) " \n\r\t" }}
+    <header class="page-head">
+      <a class="back-link" href="/3d-preview/people/">← People</a>
+      <h1>{{ $name }}</h1>
+      <p class="lede">{{ .Params.role | strings.FirstUpper }}{{ with .Params.user_groups }} · {{ delimit . ", " }}{{ end }}</p>
+    </header>
+    <div class="detail-layout">
+      <div class="prose">
+        {{ with .Content }}{{ . }}{{ else }}
+          {{ if and .Params.bio (ne (lower .Params.bio) (lower .Params.role)) }}
+            <p>{{ .Params.bio }}</p>
+          {{ end }}
+        {{ end }}
+        {{ with .Params.organizations }}
+          <h2>Affiliation</h2>{{ range . }}<p>{{ .name }}</p>{{ end }}
+        {{ end }}
+        {{/* Several migrated profiles still carry the same sample interests from the theme. */}}
+        {{ $interests := .Params.interests | default slice }}
+        {{ if and $interests (ne (delimit $interests "|") "Artificial Intelligence|Computational Linguistics|Information Retrieval") }}
+          <h2>Research interests</h2>
+          <ul>{{ range $interests }}<li>{{ . }}</li>{{ end }}</ul>
+        {{ end }}
+        {{ with .Params.education.courses }}
+          {{ $courses := where . "course" "ne" nil }}
+          {{ with $courses }}
+            <h2>Education</h2>
+            <ul>{{ range . }}<li>{{ .course }}{{ if and .institution (not (in .course .institution)) }} · {{ .institution }}{{ end }}{{ with .year }} · {{ . }}{{ end }}</li>{{ end }}</ul>
+          {{ end }}
+        {{ end }}
+        {{ partial "qipreview/member-papers.html" $name }}
+        {{ with .Params.social }}
+          <h2>Links</h2>
+          <nav class="action-links" aria-label="Profile links">{{ range . }}<a href="{{ .link }}">{{ .label | default .icon | humanize }} ↗</a>{{ end }}</nav>
+        {{ end }}
+      </div>
+      {{ with .Resources.GetMatch "avatar.*" }}
+        {{ $photo := .Fit "560x640 webp" }}
+        <figure class="detail-aside"><img class="portrait" src="{{ $photo.RelPermalink }}" alt="{{ $name }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}"></figure>
+      {{ end }}
+    </div>
+  {{ end }}
+{{ end }}

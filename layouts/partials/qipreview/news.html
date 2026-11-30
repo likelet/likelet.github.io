@@ -1,0 +1,46 @@
+{{ if eq .kind "news" }}
+  <header class="page-head">
+    <h1>News &amp; Research Updates</h1>
+    <p class="lede">Findings, publications, and software releases from the lab.</p>
+  </header>
+  <div class="news-list">
+    {{ range (site.GetPage "/post").RegularPages.ByDate.Reverse }}
+      <article class="news-row">
+        <time class="meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+        <div>
+          <h2><a href="{{ printf "/3d-preview/news/%s/" (urlize .File.ContentBaseName) }}">{{ .Title | markdownify }}</a></h2>
+          {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+        </div>
+      </article>
+    {{ end }}
+  </div>
+{{ else }}
+  {{ with site.GetPage (printf "/post/%s" .key) }}
+    <article>
+      <header class="page-head">
+        <a class="back-link" href="/3d-preview/news/">← News &amp; Research Updates</a>
+        <h1>{{ .Title | markdownify }}</h1>
+        <time class="meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 January 2006" }}</time>
+      </header>
+      <div class="detail-layout">
+        <div class="prose">
+          {{/* The archived AACR announcement used a retired project URL. */}}
+          {{ replace .Content "https://seqworld.com/CaMutQC/" "/3d-preview/tools/camutqc/" | safeHTML }}
+          {{ $related := dict
+            "26-04-26-cancer-cell" (dict "path" "research/treatment-response" "label" "Explore the gastric tumor study")
+            "24-02-19-gcap" (dict "path" "research/extrachromosomal-dna" "label" "Explore the ecDNA study")
+            "23-12-20" (dict "path" "tools/biotreasury" "label" "Explore BioTreasury")
+            "23-03-01" (dict "path" "tools/vsolassobag" "label" "Explore VSOLassoBag")
+            "22-05-24" (dict "path" "tools/mptevol" "label" "Explore MPTevol")
+          }}
+          {{ with index $related $.key }}<p><a href="{{ printf "/3d-preview/%s/" .path }}">{{ .label }} →</a></p>{{ end }}
+        </div>
+        {{ $title := .Title | plainify }}
+        {{ with .Resources.GetMatch "featured.*" }}
+          {{ $cover := .Fit "900x650 webp" }}
+          <figure class="detail-aside"><img class="card-image" width="{{ $cover.Width }}" height="{{ $cover.Height }}" src="{{ $cover.RelPermalink }}" alt="Illustration accompanying {{ $title }}" decoding="async"></figure>
+        {{ end }}
+      </div>
+    </article>
+  {{ end }}
+{{ end }}

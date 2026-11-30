@@ -1,0 +1,6 @@
+{{ $dna := eq . "ecdna" }}
+<figure class="model-figure" data-science-model="{{ . }}">
+  <img data-model-poster src="/3d-preview/media/{{ . }}.webp" width="1200" height="800" alt="{{ if $dna }}A chromosome and a separate ring of extrachromosomal DNA.{{ else }}Oblique cutaway of gastric tumor tissue showing clusters of tumor cells, smaller immune cells, and surrounding fibers.{{ end }}">
+  <div class="figure-action"><button type="button" data-model-open hidden>Explore in 3D</button></div>
+  <figcaption><span>{{ if $dna }}Extrachromosomal DNA{{ else }}The tumor microenvironment{{ end }}</span><small>Illustrative model</small></figcaption>
+</figure>

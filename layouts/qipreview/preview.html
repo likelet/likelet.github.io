@@ -1,0 +1,40 @@
+{{- $kind := .Params.previewkind -}}
+{{- $key := .Params.sourcekey | default "" -}}
+{{- $section := index (dict "member" "people" "tool" "tools" "article" "news" "tissue" "research" "ecdna" "research") $kind | default $kind -}}
+{{- $title := .Title -}}
+{{- with index (dict "member" "authors" "article" "post" "tool" "tool-db") $kind -}}
+  {{- with site.GetPage (printf "/%s/%s" . $key) -}}{{- $title = trim (replaceRE "[（(].*$" "" .Title) " " -}}{{- end -}}
+{{- end -}}
+{{- $science := in (slice "research" "tissue" "ecdna" "publications") $kind -}}
+{{- $figure := in (slice "home" "tissue" "ecdna") $kind -}}
+{{- $nav := slice (dict "id" "about" "name" "About") (dict "id" "research" "name" "Research") (dict "id" "publications" "name" "Publications") (dict "id" "tools" "name" "Tools") (dict "id" "people" "name" "People") (dict "id" "news" "name" "News") (dict "id" "contact" "name" "Contact") -}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="color-scheme" content="light">
+  <title>{{ $title }} · Qi Lab</title>
+  <link rel="stylesheet" href="/3d-preview/site.css">
+  {{ if $science }}<link rel="stylesheet" href="/3d-preview/science.css">{{ end }}
+  {{ if $figure }}<link rel="stylesheet" href="/3d-preview/media/explore.css">
+  <script defer src="/3d-preview/media/explore.js"></script>{{ end }}
+  <script defer src="/3d-preview/nav.js"></script>
+</head>
+<body class="kind-{{ $kind }}">
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar"><div class="shell nav-wrap">
+  <a class="brand" href="/3d-preview/" aria-label="Qi Lab home">Qi Lab<span class="brand-dot">.</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
+  <nav id="primary-nav" aria-label="Main navigation">
+    {{ range $nav }}<a href="/3d-preview/{{ .id }}/" {{ if eq $section .id }}aria-current="{{ if eq $kind $section }}page{{ else }}location{{ end }}"{{ end }}>{{ .name }}</a>{{ end }}
+  </nav></div></header>
+<main class="shell" id="content" tabindex="-1">
+{{ $ctx := dict "page" . "kind" $kind "key" $key }}
+{{ if $science }}{{ partial "qipreview/science.html" $ctx }}
+{{ else if in (slice "tools" "tool" "people" "member" "news" "article") $kind }}{{ partial "qipreview/collections.html" $ctx }}
+{{ else }}{{ partial "qipreview/intro.html" $ctx }}{{ end }}
+</main>
+<footer class="site-foot"><div class="shell foot-row"><a class="brand" href="/3d-preview/">Qi Lab.</a><span>Sun Yat-sen University Cancer Center<br>Guangzhou, China</span><a href="/3d-preview/contact/">Contact the lab <span aria-hidden="true">↗</span></a></div></footer>
+</body></html>

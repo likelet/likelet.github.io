@@ -56,8 +56,10 @@ jobs:
           hugo \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
-      - name: Check tool preview images
-        run: python3 tests/check_tool_images.py public
+      - name: Check tool images and English preview
+        run: |
+          python3 tests/check_tool_images.py public
+          python3 tests/check_science_preview.py public
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

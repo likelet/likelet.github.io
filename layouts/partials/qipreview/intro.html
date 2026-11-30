@@ -1,0 +1,47 @@
+{{ $pi := site.GetPage "/authors/admin" }}
+{{ $contact := (index (site.GetPage "/contact").Params.sections 0).content }}
+{{ $affiliation := (index $pi.Params.organizations 0).name }}
+{{ $study := "/3d-preview/research/treatment-response/" }}
+{{ if eq .kind "home" }}
+<section class="home-hero">
+  <div class="hero-copy"><p class="kicker">Cancer bioinformatics</p>
+    <h1>Qi Zhao</h1>
+    <p class="affiliation">Professor, {{ $affiliation }}</p>
+    <p class="home-lead">I study why gastrointestinal tumors respond differently to treatment. My group uses genomics and single-cell data to understand how cancer cells and their neighbors shape that response.</p>
+    <div class="action-links"><a class="primary-action" href="/3d-preview/research/">Explore the research <span aria-hidden="true">↗</span></a><a href="/3d-preview/about/">About me</a></div>
+  </div>
+  {{ partial "qipreview/figure.html" "tissue" }}
+</section>
+<section class="feature-band">
+  <div class="section-label"><span class="kicker">Featured study</span><p>Cancer Cell<br>2026</p></div>
+  <div><h2><a href="{{ $study }}">Why do gastric tumors respond differently to treatment?</a></h2>
+    <p>Across samples from 110 patients, five distinct tumor microenvironments were associated with differences in treatment response.</p>
+    <a class="inline-link" href="{{ $study }}">Read the study story <span aria-hidden="true">→</span></a></div>
+</section>
+<section class="home-news"><div class="list-heading"><h2>Latest research</h2><a href="/3d-preview/news/">All updates <span aria-hidden="true">→</span></a></div>
+{{ $updates := where (where site.RegularPages "Section" "post") "Params.tags" "intersect" (slice "research-updates") }}
+{{ range first 3 $updates.ByDate.Reverse }}
+  <a class="update-line" href="/3d-preview/news/{{ urlize (path.Base (path.Dir .File.Path)) }}/"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time><span>{{ .Title }}</span><b aria-hidden="true">↗</b></a>
+{{ end }}
+</section>
+{{ else if eq .kind "about" }}
+<section class="profile-hero"><div class="profile-lead">
+  <p class="kicker">Principal investigator</p><h1>Qi Zhao</h1>
+  <p class="affiliation">Professor, {{ $affiliation }}</p>
+  <p class="lede">I study what makes one gastrointestinal tumor different from another, and why those differences matter for treatment.</p>
+  <div class="action-links"><a href="mailto:{{ $contact.email }}">Email me</a><a href="https://scholar.google.com/citations?user=j7LCthMAAAAJ&amp;hl=en">Google Scholar ↗</a></div>
+</div>
+{{ with $pi.Resources.GetMatch "avatar*" }}<figure class="pi-photo"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Qi Zhao"></figure>{{ end }}</section>
+<section class="reading-row"><h2>How I work</h2><div class="prose">
+  <p>Two patients with the same diagnosis can have very different responses to therapy. I work with clinical and experimental colleagues to study those differences in patient cohorts, tumor tissue, and individual cells.</p>
+  <p>We bring sequencing data together with clinical observations to study tumor evolution, immune cells, and the microbiome. I also develop computational methods and open-source tools so other groups can ask related questions in their own data.</p>
+  <a href="/3d-preview/research/">Research directions →</a>
+</div></section>
+<section class="reading-row"><h2>Academic background</h2><div>{{ range $pi.Params.education.courses }}<p class="cv-row"><time>{{ .year }}</time><span>{{ .course }}</span></p>{{ end }}</div></section>
+{{ else }}
+<header class="page-head"><p class="kicker">Qi Lab</p><h1>Contact</h1>
+<p class="lede">Get in touch about research collaborations or opportunities to join the group.</p></header>
+<section class="contact-grid"><div><h2>Email the lab</h2><a class="contact-email" href="mailto:{{ $contact.email }}">{{ $contact.email }}</a>
+<p>Tell us your name, affiliation, and a little about the research question or opportunity you have in mind.</p></div>
+<div><h2>Visit</h2><address>{{ $affiliation }}<br>{{ with $contact.address }}{{ .street }}<br>{{ .city }}, {{ .region }} {{ .postcode }}<br>{{ .country }}{{ end }}</address></div></section>
+{{ end }}

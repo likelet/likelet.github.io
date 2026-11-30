@@ -40,7 +40,7 @@
 - title: "Dissecting genetic and immune drivers of heterogeneous responses to neoadjuvant immunochemotherapy in gastric cancer."
   number: 51
   image: cc2026.jpg
-  authors: <strong>Qi Zhao<sup>†</sup></strong>, Runjie Huang<sup>†</sup>, Chaoye Wang<sup>†</sup>, Jiajia Hu<sup>†</sup>, Runcong Nie<sup>†</sup>, Rui Jian, Yanan Wang, Deshen Wang, Chuman Liang, Yuxiong Chen, Yuxin Chen, Chuanli Wu, Jianhua Zhang, Junying Chen, Na An, Ying Jin, Wenlong Guan, Zhiwei Wang, Yuanfeng Li, Xiaowei Sun, Yongming Chen, Wei Wang, Haibo Qiu, Zhiwei Zhou, Feng Wang, Rui-Hua Xu*, Shuqiang Yuan*
+  authors: <strong>Qi Zhao<sup>†</sup></strong>, Runjie Huang<sup>†</sup>, Chaoye Wang<sup>†</sup>, Jiajia Hu<sup>†</sup>, Runcong Nie<sup>†</sup>, Rui Jian, Yingnan Wang, Dongfang Wang, Chengcai Liang, Yanxing Chen, Yukun Chen, Chenyi Wu, Jinling Zhang, Jiaying Chen, Nan An, Ying Jin, Wenlong Guan, Zixian Wang, Yuanfang Li, Xiaowei Sun, Yingbo Chen, Wei Wang, Haibo Qiu, Zhiwei Zhou, Feng Wang, Rui-Hua Xu*, Shuqiang Yuan*
   description: >
     🎉 **Featured as Cancer Cell Cover Article** 🎉
 
@@ -179,7 +179,7 @@
 
 - title: "TCCIA: a comprehensive resource for exploring CircRNA in cancer immunotherapy."
   number: 39
-  authors: <strong>Qi Zhao<sup>†</sup></strong>, Xin Zhou<sup>†</sup>, Jingxing Wu<sup>†</sup>, Jieyi Cai, Xiaoqiong Bao, Lin Tang, Chaoye Wang, Chunlei Liu, Yukai Wang, Yuyan Teng, Mohan Zheng, Weiping Mu, Zhixiang Zuo, Yubin Xie, Xiaotong Luo & Jian Ren 
+  authors: Shixiang Wang, Yi Xiong, Yihao Zhang, Haitao Wang, Minjun Chen, Jianfeng Li, Peng Luo, Yung-Hung Luo, Markus Hecht, Benjamin Frey, Udo Gaipl, Xuejun Li, <strong>Qi Zhao</strong>, Hu Ma, Jian-Guo Zhou
   link:
     url: https://jitc.bmj.com/content/12/1/e008040
     display: Journal for ImmunoTherapy of Cancer. 2024
@@ -209,7 +209,7 @@
 
 - title: "Dynamic single-cell mapping unveils Epstein‒Barr virus-imprinted T-cell exhaustion and on-treatment response"
   number: 36
-  authors: Miao-Zhen Qiug<sup>†</sup>, Chaoye Wangg<sup>†</sup>, Zhiying Wug<sup>†</sup>,  <strong>Qi Zhao<sup>†</sup></strong>, Zhibin Zhaog<sup>†</sup>, Chun-Yu Huang, Wenwei Wu, Li-Qiong Yang, Zhi-Wei Zhou, Yu Zheng, Hong-Ming Pan, Zexian Liu, Zhao-Lei Zeng, Hui-Yan Luo, Feng Wang, Feng-Hua Wang, Si-Yu Yang, Meng-Xing Huang, Zhexiong Lian, Haiyan Zhang & Rui-Hua Xu.
+  authors: Miao-Zhen Qiu<sup>†</sup>, Chaoye Wang<sup>†</sup>, Zhiying Wu<sup>†</sup>, <strong>Qi Zhao<sup>†</sup></strong>, Zhibin Zhao<sup>†</sup>, Chun-Yu Huang, Wenwei Wu, Li-Qiong Yang, Zhi-Wei Zhou, Yu Zheng, Hong-Ming Pan, Zexian Liu, Zhao-Lei Zeng, Hui-Yan Luo, Feng Wang, Feng-Hua Wang, Si-Yu Yang, Meng-Xing Huang, Zhexiong Lian, Haiyan Zhang & Rui-Hua Xu.
   link:
     url:  https://www.nature.com/articles/s41392-023-01622-1
     display: Signal Transduction and Targeted Therapy. 2023.
@@ -250,7 +250,7 @@
   number: 32
   authors: Kunxiang Liu, Bo Liu, Yuhong Zhang, Qinian Wu, Ming Zhong, Lindong Shang, Yu Wang, Peng Liang, Weiguo Wang,   <strong>Qi Zhao*</strong>, Bei Li\*.
   link:
-    url: https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2799351
+    url: https://doi.org/10.1016/j.csbj.2022.12.050
     display: Computational and Structural Biotechnology Journal, 2022, 21, 802-811.
   highlight: 0
   year: 2023
@@ -408,7 +408,7 @@
   number: 17
   authors: <strong>Qi Zhao</strong>, Yan-Xing Chen<sup>†</sup>, Qi-Nian Wu<sup>†</sup>, Chao Zhang, Min Liu Ying-Nan Wang, Yan-Fen Feng, Jia-Jia Hu, Jian-Hua Fu, Hong Yang, Jing-Jing Qi, Zi-Xian Wang, Yun-Xin Lu, Hui Sheng, Ze-Xian Liu, Zhi-Xiang Zuo, Jian Zheng, Jing-Ping Yun, Jin-Xin Bei, Wei-Hua Jia, Dong-Xin Lin, Rui-hua Xu, Feng Wang*.	
   link:
-    url: https://doi.org/10.1002/cti2.1173. 	
+    url: https://doi.org/10.1002/cti2.1173
     display: Clinical & Translational Immunology, 2020 Oct 5;9(10):e1173	
   highlight: 1
   year: 2020

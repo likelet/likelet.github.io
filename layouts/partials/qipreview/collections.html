@@ -1,0 +1,8 @@
+{{/* All list and detail pages read the existing Hugo page bundles and images. */}}
+{{ if in (slice "tools" "tool") .kind }}
+  {{ partial "qipreview/tools.html" . }}
+{{ else if in (slice "news" "article") .kind }}
+  {{ partial "qipreview/news.html" . }}
+{{ else }}
+  {{ partial "qipreview/people.html" . }}
+{{ end }}

@@ -1,0 +1,56 @@
+features:
+  tissue:
+    title: Why do gastric tumors respond differently to treatment?
+    slug: treatment-response
+    journal: Cancer Cell
+    year: 2026
+    lead: Tumor cells share their surroundings with immune cells, blood vessels, and connective tissue. Can the makeup of that neighborhood help explain why a treatment works for one patient and falls short for another?
+  ecdna:
+    title: How can sequencing reveal extrachromosomal DNA?
+    slug: extrachromosomal-dna
+    journal: Nature Communications
+    year: 2024
+    lead: Cancer cells can carry extra copies of genes on separate circles of DNA. We asked whether the traces of that amplification could be found in sequencing data that hospitals and research groups already had.
+
+directions:
+  - field: Immunotherapy biomarkers
+    question: Which tumors respond to immunotherapy?
+    text: We study how genetic alterations and the local immune environment relate to response in gastrointestinal cancers.
+    link: /3d-preview/research/treatment-response/
+    label: Explore the gastric cancer study
+  - field: Cancer genomics software
+    question: What else can we learn from existing sequencing data?
+    text: We develop algorithms and curate resources for researchers studying tumor mutations, evolution, and gene amplification.
+    link: /3d-preview/tools/
+    label: Browse tools and databases
+  - field: Targeted therapy
+    question: How do tumors adapt to targeted drugs?
+    text: We trace changes in cancer cells during treatment to investigate resistance. In colorectal cancer, one study examined how cells adopted features of intestinal Paneth cells during KRAS and EGFR inhibition.
+    link: https://pubmed.ncbi.nlm.nih.gov/41237766/
+    label: Read the KRAS and EGFR study
+  - field: Machine learning
+    question: Which measurements help us recognize cancer or estimate prognosis?
+    text: We develop models that connect measurable features of tumors to clinical questions. One investigation used light-scattering spectra to distinguish gastric cell lines.
+    link: https://doi.org/10.1016/j.csbj.2022.12.050
+    label: Read the Raman spectroscopy study
+  - field: The gut microbiome
+    question: What changes in the gut microbial community accompany cancer?
+    text: We study relationships among microbes and the tumor environment. In colorectal cancer cohorts, we examined how patterns involving both bacteria and viruses differed between patients and controls.
+    link: https://pubmed.ncbi.nlm.nih.gov/40462511/
+    label: Read the gut microbiome study
+
+# Keys are the publication numbers already used by the lab's bibliography.
+stories:
+  "54": news/26-09-18-advantig-203
+  "53": news/26-08-05-vitamin-b5
+  "52": news/26-06-03-senescence-circadian
+  "51": research/treatment-response
+  "40": research/extrachromosomal-dna
+  "38": news/23-12-20
+  "36": news/23-09-21
+  "35": news/23-06-06
+  "34": news/23-05-22
+  "30": news/23-03-01
+  "29": news/22-05-24
+  "28": news/22-04-29
+  "27": news/22-03-15

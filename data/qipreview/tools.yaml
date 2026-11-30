@@ -1,0 +1,72 @@
+autorpa:
+  type: Web application
+  purpose: Build and compare research staging models from clinical follow-up data.
+  input: A patient table with candidate staging variables, survival times, and follow-up status.
+  output: A decision tree, patient groups, and survival curves for the proposed stages.
+  links:
+    - {label: Read the methods paper, url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7688999/"}
+biotreasury:
+  type: Database
+  purpose: Discover bioinformatics software and compare tools using community reviews.
+  input: A tool name, keyword, or research category.
+  output: Indexed tool profiles, community ratings, and links to software resources.
+  links:
+    - {label: Browse BioTreasury, url: "https://www.biotreasury.cn/"}
+    - {label: Read the paper, url: "https://pubmed.ncbi.nlm.nih.gov/38157107/"}
+camutqc:
+  type: R package
+  purpose: Flag and filter somatic mutation calls for downstream cancer genomics analysis.
+  input: Cancer somatic mutation calls and their sequencing or annotation fields.
+  output: Flagged variants, a filtered mutation set, and a quality-control report.
+  links:
+    - {label: Package documentation, url: "https://www.bioconductor.org/packages/release/bioc/html/CaMutQC.html"}
+    - {label: Source code, url: "https://github.com/likelet/CaMutQC"}
+crossicc:
+  type: R package
+  purpose: Identify molecular subtypes shared across gene-expression datasets from different platforms.
+  input: Gene-expression matrices from two or more datasets.
+  output: Sample clusters and the features that distinguish the resulting subtypes.
+  links:
+    - {label: Archived source code, url: "https://github.com/bioinformatist/CrossICC"}
+    - {label: Read the paper, url: "https://pubmed.ncbi.nlm.nih.gov/32978617/"}
+gps-sumo:
+  type: Sequence prediction
+  purpose: Locate candidate SUMO modification sites and SUMO-interacting motifs in proteins.
+  input: Protein amino acid sequences.
+  output: Candidate lysine modification sites and sequence segments that may interact with SUMO.
+  links:
+    - {label: Read the original paper, url: "https://pubmed.ncbi.nlm.nih.gov/24880689/"}
+    - {label: Open the GPS-SUMO 2.0 server, url: "https://sumo.biocuckoo.cn/"}
+lncpipe:
+  type: Nextflow pipeline
+  purpose: Identify and quantify long non-coding RNAs in RNA sequencing data.
+  input: RNA sequencing reads, a reference genome, and transcript annotations.
+  output: Candidate long non-coding transcripts, expression estimates, and an analysis report.
+  links:
+    - {label: Source code and guide, url: "https://github.com/likelet/LncPipe"}
+meskit:
+  name: MesKit
+  type: R package
+  purpose: Compare tumor regions and reconstruct their evolutionary relationships.
+  input: Somatic alterations from several biopsies of a tumor, with sample and region identifiers.
+  output: Measures of genetic heterogeneity, mutation profiles, and phylogenetic trees.
+  links:
+    - {label: Source code, url: "https://github.com/Niinleslie/MesKit"}
+    - {label: Read the paper, url: "https://pubmed.ncbi.nlm.nih.gov/34018555/"}
+mptevol:
+  type: R package
+  purpose: Trace how multiple primary tumors and their metastases are related.
+  input: Multi-region sequencing data from primary tumors and metastatic samples.
+  output: Inferred clonal relationships and candidate routes of metastatic spread.
+  links:
+    - {label: Source code, url: "https://github.com/qingjian1991/MPTevol"}
+    - {label: Read the paper, url: "https://pubmed.ncbi.nlm.nih.gov/35598328/"}
+vsolassobag:
+  name: VSOLassoBag
+  type: R package
+  purpose: Identify molecular features repeatedly selected across resampled LASSO models.
+  input: A matrix of molecular features and an outcome for each sample.
+  output: Selection frequencies and a set of candidate features for follow-up.
+  links:
+    - {label: Source code, url: "https://github.com/likelet/VSOLassoBag"}
+    - {label: Read the paper, url: "https://pubmed.ncbi.nlm.nih.gov/36608930/"}

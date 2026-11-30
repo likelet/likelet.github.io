@@ -1,0 +1,41 @@
+{{ $source := .page.Site.GetPage "/publications" }}
+{{ $records := ($source.Resources.GetMatch "publications.yaml").Content | transform.Unmarshal }}
+{{ $years := slice }}
+{{ range $records }}
+  {{ $years = $years | append .year }}
+{{ end }}
+{{ $years = sort ($years | uniq) "value" "desc" }}
+{{ $stories := .page.Site.Data.qipreview.research.stories }}
+
+<header class="page-head">
+  <h1>Publications</h1>
+  <p class="lede">Papers by Qi Zhao and colleagues, from molecular studies of gastrointestinal cancers to methods for analyzing tumor genomes.</p>
+</header>
+<div class="pub-tools" data-search-control hidden>
+  <label for="paper-search">Search publications</label>
+  <input type="search" id="paper-search" placeholder="Title, author, journal, or year" autocomplete="off">
+  <p class="pub-status" id="paper-count" role="status">{{ len $records }} publications</p>
+</div>
+<div class="bibliography">
+  <nav class="pub-years" aria-label="Jump to a publication year">
+    {{ range $years }}<a href="#year-{{ . }}">{{ . }}</a>{{ end }}
+  </nav>
+  <div>
+    {{ range $year := $years }}
+      <section id="year-{{ $year }}" class="year-group">
+        <h2>{{ $year }}</h2>
+        {{ range sort (where $records "year" $year) "number" "desc" }}
+          <article class="pub-entry" id="paper-{{ .number }}">
+            <p class="pub-cite">{{ replaceRE "(?i)\\s*(?:DOI:\\s*)?https?://\\S+\\s*$" "" .link.display }}</p>
+            <h3><a href="{{ .link.url }}">{{ trim .title " \n\t" }}</a></h3>
+            {{ partial "publication_authors.html" .authors }}
+            {{ with index $stories (string .number) }}
+              <a class="science-link" href="/3d-preview/{{ . }}/">Read the research story <span aria-hidden="true">↗</span></a>
+            {{ end }}
+          </article>
+        {{ end }}
+      </section>
+    {{ end }}
+  </div>
+</div>
+<script src="/3d-preview/publications.js" defer></script>

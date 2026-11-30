@@ -1,0 +1,36 @@
+{{/* Generate independently addressable English preview pages from the existing collections. */}}
+{{ $routes := slice
+  (dict "path" "about" "kind" "about" "title" "About Qi Zhao")
+  (dict "path" "research" "kind" "research" "title" "Research")
+  (dict "path" "research/treatment-response" "kind" "tissue" "title" "Why do gastric tumors respond differently to treatment?")
+  (dict "path" "research/extrachromosomal-dna" "kind" "ecdna" "title" "How can sequencing reveal extrachromosomal DNA?")
+  (dict "path" "publications" "kind" "publications" "title" "Publications")
+  (dict "path" "tools" "kind" "tools" "title" "Tools & Databases")
+  (dict "path" "people" "kind" "people" "title" "People")
+  (dict "path" "news" "kind" "news" "title" "News & Research Updates")
+  (dict "path" "contact" "kind" "contact" "title" "Contact")
+}}
+{{ range slice
+  (dict "folder" "authors" "parent" "people" "kind" "member" "index" "_index.md")
+  (dict "folder" "post" "parent" "news" "kind" "article" "index" "index.md")
+  (dict "folder" "tool-db" "parent" "tools" "kind" "tool" "index" "index.md")
+}}
+  {{ $source := . }}
+  {{ range readDir (path.Join "content" .folder) }}
+    {{ $file := path.Join "content" $source.folder .Name $source.index }}
+    {{ if and .IsDir (ne .Name "admin") (fileExists $file) }}
+      {{/* Read the same YAML draft flag as the source record before Hugo assembles its page collection. */}}
+      {{ $draft := false }}
+      {{ with findRESubmatch `(?s)^---[^\S\r\n]*\r?\n(.*?)\r?\n---(?:\r?\n|$)` (readFile $file) 1 }}
+        {{ $front := index (index . 0) 1 | transform.Unmarshal }}
+        {{ $draft = $front.draft | default false }}
+      {{ end }}
+      {{ $routes = $routes | append (dict "path" (path.Join $source.parent (urlize .Name)) "key" .Name "kind" $source.kind "title" .Name "draft" $draft) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ range $routes }}
+  {{ $.AddPage (dict "path" .path "type" "qipreview" "layout" "preview" "title" .title
+    "draft" (.draft | default false) "build" (dict "list" "never" "render" "always") "sitemap" (dict "disable" true)
+    "params" (dict "previewkind" .kind "sourcekey" (.key | default ""))) }}
+{{ end }}

@@ -1,0 +1,54 @@
+{{ $study := index .page.Site.Data.qipreview.research.features .kind }}
+<article class="science-story">
+  <header class="page-head">
+    <a class="science-back" href="/3d-preview/research/">← Research</a>
+    <p class="kicker">{{ $study.journal }} · {{ $study.year }}</p>
+    <h1>{{ $study.title }}</h1>
+    <p class="lede">{{ $study.lead }}</p>
+  </header>
+
+  <div class="study-body">
+    <div class="study-illustration">
+      {{ partial "qipreview/figure.html" .kind }}
+    </div>
+    <div class="study-prose">
+      {{ if eq .kind "tissue" }}
+        <section>
+          <h2>Following tumors through treatment</h2>
+          <p>Qi Zhao and colleagues analyzed tissue from 110 patients with gastric cancer in the NEOSUMMIT-01 trial. Patients received chemotherapy, either alone or together with immunotherapy, before surgery. Samples collected before and after treatment allowed the team to study changes in tumor and immune cells.</p>
+        </section>
+        <section>
+          <h2>Five tissue environments</h2>
+          <p>The team identified five recurring cellular environments, called ecotypes. Responses to the combined treatment were seen in the three associated with active T cells, organized clusters of immune cells, or changes in blood vessels. The two resistant ecotypes showed remodeling of the extracellular matrix or an abundance of immune-suppressing macrophages.</p>
+        </section>
+        <section>
+          <h2>A closer look at resistance</h2>
+          <p>In the macrophage-rich ecotype, the study traced resistance to an interaction between tumor cells expressing APOA1 and macrophages expressing TREM2. The finding gives researchers a specific pair of cell types to investigate when studying resistance.</p>
+        </section>
+        <div class="study-links">
+          <a class="science-link" href="https://pubmed.ncbi.nlm.nih.gov/41720086/">Read the paper in Cancer Cell <span aria-hidden="true">↗</span></a>
+          <a class="science-link" href="/3d-preview/news/26-04-26-cancer-cell/">Read the lab update</a>
+        </div>
+      {{ else }}
+        <section>
+          <h2>A circle apart</h2>
+          <p>Some tumor cells carry circular fragments of DNA outside their chromosomes. These fragments, called extrachromosomal DNA or ecDNA, can hold extra copies of genes that support tumor growth.</p>
+        </section>
+        <section>
+          <h2>Reading the signal in exome data</h2>
+          <p>Whole-exome sequencing captures the protein-coding portions of the genome. Shixiang Wang, Qi Zhao, and colleagues developed GCAP to use patterns in gene copy numbers to estimate which amplifications are likely to come from ecDNA.</p>
+          <p>The sequence-based prediction let the team revisit existing tumor cohorts. Across several cancer types, ecDNA amplification and a form of genetic instability called microsatellite instability rarely occurred together.</p>
+        </section>
+        <section>
+          <h2>Working with GCAP</h2>
+          <p>The software accepts paired tumor and normal exome data or copy-number profiles. It returns gene-level predictions and classifies the amplification pattern in each tumor sample.</p>
+        </section>
+        <div class="study-links">
+          <a class="science-link" href="https://doi.org/10.1038/s41467-024-45479-6">Read the paper in Nature Communications <span aria-hidden="true">↗</span></a>
+          <a class="science-link" href="https://shixiangwang.github.io/gcap/">GCAP documentation <span aria-hidden="true">↗</span></a>
+          <a class="science-link" href="https://github.com/ShixiangWang/gcap">GCAP software <span aria-hidden="true">↗</span></a>
+        </div>
+      {{ end }}
+    </div>
+  </div>
+</article>

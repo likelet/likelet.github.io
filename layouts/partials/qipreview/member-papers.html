@@ -1,0 +1,27 @@
+{{/* Match complete names in the lab bibliography in either recorded name order. */}}
+{{ $parts := split (lower .) " " }}
+{{ $names := slice (lower .) }}
+{{ if eq (len $parts) 2 }}
+  {{ $names = $names | append (printf "%s %s" (index $parts 1) (index $parts 0)) }}
+{{ end }}
+{{ $papers := slice }}
+{{ $urls := slice }}
+{{ with (site.GetPage "/publications").Resources.GetMatch "publications.yaml" }}
+  {{ range transform.Unmarshal .Content }}
+    {{ $authors := replaceRE "<sup[^>]*>[^<]*</sup>" "" .authors | plainify | lower }}
+    {{ $authors = replaceRE "( and | &amp; | & )" "," $authors }}
+    {{ $include := false }}
+    {{ range split $authors "," }}
+      {{ $candidate := replaceRE "[-*†‡.\\\\]" "" . }}
+      {{ if in $names (trim $candidate " \n\r\t") }}{{ $include = true }}{{ end }}
+    {{ end }}
+    {{ if and $include .link.url (not (in $urls .link.url)) }}
+      {{ $papers = $papers | append . }}
+      {{ $urls = $urls | append .link.url }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with $papers }}
+  <h2>Selected publications</h2>
+  <ul>{{ range first 3 . }}<li><a href="{{ .link.url }}">{{ .title | plainify }}</a> · {{ .year }}</li>{{ end }}</ul>
+{{ end }}
