@@ -12,13 +12,30 @@ class Page(HTMLParser):
         super().__init__()
         self.tags = []
         self.text = []
+        self.schematic_labels = []
+        self.in_schematic = False
+        self.label_parts = None
         self.feed(file.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attrs):
-        self.tags.append((tag, dict(attrs)))
+        attrs = dict(attrs)
+        self.tags.append((tag, attrs))
+        if tag == "svg" and "tumor-schematic" in attrs.get("class", "").split():
+            self.in_schematic = True
+        elif tag == "text" and self.in_schematic:
+            self.label_parts = []
+
+    def handle_endtag(self, tag):
+        if tag == "text" and self.label_parts is not None:
+            self.schematic_labels.append(" ".join("".join(self.label_parts).split()))
+            self.label_parts = None
+        elif tag == "svg":
+            self.in_schematic = False
 
     def handle_data(self, text):
         self.text.append(text)
+        if self.label_parts is not None:
+            self.label_parts.append(text)
 
     def values(self, tag, key):
         return [attrs[key] for t, attrs in self.tags if t == tag and key in attrs]
@@ -35,6 +52,7 @@ def verify(build):
     diagram = base + "media/tumor-immune-suppression.svg"
     animation = base + "media/tumor-immune-suppression.gif"
     study_anchor = study + "#cell-interactions"
+    expected_labels = ["immune cell", "tumor cell"]
     for route in (base, base + "research/"):
         assert study_anchor in pages[route].values("a", "href"), f"Missing diagram link at {route}"
     for route, anchor in ((base, "tissue-figure"), (study, "cell-interactions")):
@@ -43,6 +61,7 @@ def verify(build):
         drawings = [attrs for tag, attrs in page.tags if tag == "svg"
                     and "tumor-schematic" in attrs.get("class", "").split()]
         assert len(drawings) == 1 and drawings[0].get("role") == "img", f"Missing accessible inline diagram at {route}"
+        assert sorted(page.schematic_labels) == expected_labels, f"Unexpected diagram labels at {route}: {page.schematic_labels}"
         controls = [attrs for tag, attrs in page.tags if tag == "button" and "data-motion-toggle" in attrs]
         assert len(controls) == 1, f"Missing playback control at {route}"
         downloads = [urlsplit(attrs["href"]).path for tag, attrs in page.tags if tag == "a" and "download" in attrs]
@@ -53,16 +72,14 @@ def verify(build):
     assert svg.tag == namespace + "svg", "Expected a standalone SVG"
     assert (svg.findtext(namespace + "title") or "").strip(), "Missing SVG title"
     description = (svg.findtext(namespace + "desc") or "").lower()
-    assert "tumor" in description and "macrophage" in description, "Missing description of the interacting cells"
+    assert all(term in description for term in (*expected_labels, "local immune suppression")), "Missing description of the interacting cells or outcome"
     css = " ".join(node.text or "" for node in svg.iter(namespace + "style"))
     assert "@keyframes" in css and "infinite" in css, "The SVG must keep animating after its first cycle"
     assert "prefers-reduced-motion" in css, "Missing standalone SVG reduced-motion styling"
     gif = (build / animation.lstrip("/")).read_bytes()
     assert gif.startswith(b"GIF89a") and b"NETSCAPE2.0\x03\x01\x00\x00\x00" in gif, "Expected a looping GIF download"
-    label_text = " ".join("".join(node.itertext()) for node in svg.iter(namespace + "text")).lower()
-    for marker in ("APOA1", "TREM2"):
-        assert re.search(marker.lower() + r"\s*(?:[+⁺]|[- ]positive)", label_text), f"Missing {marker}-positive label"
-    assert "local" in label_text and "suppress" in label_text, "Missing local immune suppression outcome"
+    labels = [" ".join("".join(node.itertext()).split()) for node in svg.iter(namespace + "text")]
+    assert sorted(labels) == expected_labels, f"Unexpected standalone diagram labels: {labels}"
     assert not pages[base].values("figure", "data-science-model"), "Home should feature the tumor diagram"
     illustrated = {
         "research/": ["tissue", "ecdna"],

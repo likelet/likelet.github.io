@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400"
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320"
      class="tumor-schematic" role="img" aria-labelledby="tis-title tis-description" font-family="Arial, Helvetica, sans-serif">
   <title id="tis-title">Cell interaction and local immune suppression in a gastric tumor</title>
-  <desc id="tis-description">A rose APOA1-positive tumor cell and a purple TREM2-positive macrophage move closer inside a gastric tumor. Traveling signals depict communication between them. A shaded region expands around both cells and an arrow identifies the outcome as local immune suppression.</desc>
+  <desc id="tis-description">A pink tumor cell and a purple immune cell approach each other inside a tumor. Signals pass between them, and a shaded region expands to show local immune suppression.</desc>
   <defs>
     <linearGradient id="tis-tissue" x1="0" y1="0" x2=".75" y2="1" gradientUnits="objectBoundingBox">
       <stop stop-color="#fcf5ef"/>
@@ -37,9 +37,6 @@
         transform-origin: 322px 167px;
         transform-box: view-box;
       }
-      .tumor-schematic .tis-leader { animation-name: tis-draw; }
-      .tumor-schematic .tis-arrowhead { animation-name: tis-arrowhead; }
-      .tumor-schematic .tis-result { animation-name: tis-result; }
       .tumor-schematic[data-playback="paused"] .motion { animation-play-state: paused; }
       @media (prefers-reduced-motion: reduce) {
         .tumor-schematic:not([data-playback="playing"]):not([data-playback="paused"]) .motion { animation: none; }
@@ -78,24 +75,10 @@
         68%, 85% { opacity: 1; transform: scale(1); }
         97%, 100% { opacity: 0; transform: scale(1); }
       }
-      @keyframes tis-draw {
-        0%, 57% { stroke-dashoffset: 160; opacity: 0; }
-        59% { stroke-dashoffset: 160; opacity: 1; }
-        72%, 87% { stroke-dashoffset: 0; opacity: 1; }
-        96%, 100% { stroke-dashoffset: 0; opacity: 0; }
-      }
-      @keyframes tis-arrowhead {
-        0%, 69%, 96%, 100% { opacity: 0; }
-        74%, 87% { opacity: 1; }
-      }
-      @keyframes tis-result {
-        0%, 65%, 99%, 100% { opacity: .68; transform: translateY(3px); }
-        75%, 88% { opacity: 1; transform: translateY(0); }
-      }
     </style>
   </defs>
 
-  <rect width="640" height="400" fill="#fff"/>
+  <rect width="640" height="320" fill="#fff"/>
   <g stroke-linejoin="round" stroke-linecap="round">
     <!-- The pale rim and interrupted folds describe one continuous section of tissue. -->
     <path d="M38 150 C37 126 51 113 60 101 C62 77 83 62 110 61
@@ -196,19 +179,10 @@
       <circle class="motion tis-outward" cx="292" cy="154" r="5" fill="#b85970" opacity="0"/>
       <circle class="motion tis-return" cx="350" cy="168" r="5" fill="#806092" opacity="0"/>
     </g>
-    <g fill="none" stroke="#8d7079" stroke-width="2.3">
-      <path class="motion tis-leader" d="M322 183 V332" stroke-dasharray="160"/>
-      <path class="motion tis-arrowhead" d="M316 325 L322 332 L328 325"/>
-    </g>
   </g>
 
   <g text-anchor="middle" font-size="22" font-weight="600">
-    <text x="210" y="87" fill="#844954">APOA1<tspan dy="-7" font-size="15">+</tspan><tspan dy="7"> tumor cell</tspan></text>
-    <text x="439" y="83" fill="#665276">TREM2<tspan dy="-7" font-size="15">+</tspan><tspan dy="7"> macrophage</tspan></text>
+    <text x="210" y="83" fill="#844954">tumor cell</text>
+    <text x="439" y="83" fill="#665276">immune cell</text>
   </g>
-  <g fill="none" stroke="#b8988b" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M63 289 L77 274 L97 260"/>
-  </g>
-  <text x="39" y="313" font-size="20" fill="#6e5b55">Gastric tumor</text>
-  <text class="motion tis-result" x="322" y="374" text-anchor="middle" font-size="31" font-weight="600" fill="#473b49">Local immune suppression</text>
 </svg>
