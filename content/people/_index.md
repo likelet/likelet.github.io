@@ -2,7 +2,11 @@
 title: People
 date: 2022-10-24
 
-type: landing
+type: qipreview
+layout: preview
+previewkind: people
+aliases: [/3d-preview/people/]
+outputs: [HTML]
 
 sections:
   - block: people

@@ -13,7 +13,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" title="Qi Lab news" href="{{ "index.xml" | absURL }}">
   <meta name="color-scheme" content="light">
   <title>{{ $title }}{{ if ne $kind "home" }} · Qi Lab{{ end }}</title>
   {{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
@@ -32,10 +33,10 @@
 <body class="kind-{{ $kind }}">
 <a class="skip" href="#content">Skip to content</a>
 <header class="topbar"><div class="shell nav-wrap">
-  <a class="brand" href="/3d-preview/" aria-label="Qi Lab home">Qi Lab<span class="brand-dot">.</span></a>
+  <a class="brand" href="/" aria-label="Qi Lab home">Qi Lab<span class="brand-dot">.</span></a>
   <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>Menu</button>
   <nav id="primary-nav" aria-label="Main navigation">
-    {{ range $nav }}<a href="/3d-preview/{{ .id }}/" {{ if eq $section .id }}aria-current="{{ if eq $kind $section }}page{{ else }}location{{ end }}"{{ end }}>{{ .name }}</a>{{ end }}
+    {{ range $nav }}<a href="/{{ .id }}/" {{ if eq $section .id }}aria-current="{{ if eq $kind $section }}page{{ else }}location{{ end }}"{{ end }}>{{ .name }}</a>{{ end }}
   </nav></div></header>
 <main class="shell" id="content" tabindex="-1">
 {{ $ctx := dict "page" . "kind" $kind "key" $key }}
@@ -43,5 +44,5 @@
 {{ else if in (slice "tools" "tool" "people" "member" "news" "article") $kind }}{{ partial "qipreview/collections.html" $ctx }}
 {{ else }}{{ partial "qipreview/intro.html" $ctx }}{{ end }}
 </main>
-<footer class="site-foot"><div class="shell foot-row"><a class="brand" href="/3d-preview/">Qi Lab.</a><span>Sun Yat-sen University Cancer Center<br>Guangzhou, China</span><a href="/3d-preview/contact/">Contact the lab <span aria-hidden="true">↗</span></a></div></footer>
+<footer class="site-foot"><div class="shell foot-row"><a class="brand" href="/">Qi Lab.</a><span>Sun Yat-sen University Cancer Center<br>Guangzhou, China</span><a href="/contact/">Contact the lab <span aria-hidden="true">↗</span></a></div></footer>
 </body></html>

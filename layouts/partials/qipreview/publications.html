@@ -30,7 +30,7 @@
             <h3><a href="{{ .link.url }}">{{ trim .title " \n\t" }}</a></h3>
             {{ partial "publication_authors.html" .authors }}
             {{ with index $stories (string .number) }}
-              <a class="science-link" href="/3d-preview/{{ . }}/">Read the research story <span aria-hidden="true">↗</span></a>
+              <a class="science-link" href="/{{ . }}/">Read the research story <span aria-hidden="true">↗</span></a>
             {{ end }}
           </article>
         {{ end }}

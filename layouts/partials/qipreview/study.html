@@ -1,7 +1,7 @@
 {{ $study := index .page.Site.Data.qipreview.research.features .kind }}
 <article class="science-story">
   <header class="page-head">
-    <a class="science-back" href="/3d-preview/research/">← Research</a>
+    <a class="science-back" href="/research/">← Research</a>
     <p class="kicker">{{ $study.journal }} · {{ $study.year }}</p>
     <h1>{{ $study.title }}</h1>
     <p class="lede">{{ $study.lead }}</p>
@@ -31,7 +31,7 @@
         </section>
         <div class="study-links">
           <a class="science-link" href="https://pubmed.ncbi.nlm.nih.gov/41720086/">Read the paper in Cancer Cell <span aria-hidden="true">↗</span></a>
-          <a class="science-link" href="/3d-preview/news/26-04-26-cancer-cell/">Read the lab update</a>
+          <a class="science-link" href="/news/26-04-26-cancer-cell/">Read the lab update</a>
         </div>
       {{ else }}
         <section>

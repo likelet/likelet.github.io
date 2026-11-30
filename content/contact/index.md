@@ -2,7 +2,10 @@
 title: Contact
 date: 2022-10-24
 
-type: landing
+type: qipreview
+layout: preview
+previewkind: contact
+aliases: [/3d-preview/contact/]
 
 sections:
   - block: contact

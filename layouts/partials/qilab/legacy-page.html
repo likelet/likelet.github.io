@@ -1,0 +1,28 @@
+{{- $section := .Section -}}
+{{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) -}}
+{{- $target := index (dict "post" "/news/" "tool-db" "/tools/" "authors" "/people/"
+                          "tags" "/research/" "categories" "/research/" "publication_types" "/publications/") $section | default "/" -}}
+{{- if and (eq .Kind "page") (in (slice "post" "tool-db") $section) -}}
+  {{- $target = printf "%s%s/" $target (urlize .File.ContentBaseName) -}}
+  {{/* Keep image links already published by the old article headers, listings and tool cards. */}}
+  {{- with .Resources.GetMatch "featured.*" -}}
+    {{- range (slice (.Fit "720x2500") (.Resize "150x")) -}}
+      {{- $image := . -}}
+      {{- if ne .MediaType.SubType "gif" }}{{ $image = .Process "webp" }}{{ end -}}
+      {{- $published := $image.RelPermalink -}}
+    {{- end -}}
+    {{- if eq $section "tool-db" }}{{ $published := (.Fit "640x400 webp").RelPermalink }}{{ end -}}
+  {{- end -}}
+{{- else if and (eq .Kind "term") (eq $section "authors") -}}
+  {{- with .File -}}
+    {{- $target = cond (eq .ContentBaseName "admin") "/about/" (printf "/people/%s/" (urlize .ContentBaseName)) -}}
+  {{- end -}}
+  {{- with .Resources.GetMatch "avatar.*" }}{{ $published := (.Fill "270x270 Center").RelPermalink }}{{ end -}}
+{{- else if and (eq .Kind "term") (eq $section "tags") -}}
+  {{- $target = index (dict "db" "/tools/" "tools" "/tools/" "research-updates" "/news/") $slug | default "/research/" -}}
+{{- end -}}
+{{/* Retain the numbered archive URLs that the former directory templates published. */}}
+{{- if or (eq .Kind "taxonomy") (and (eq .Kind "section") (eq $section "post")) (and (eq .Kind "term") (ne $section "authors")) -}}
+  {{- $paginator := .Paginate .Pages -}}
+{{- end -}}
+{{- partial "qilab/redirect.html" ($target | absURL) -}}

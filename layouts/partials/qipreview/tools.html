@@ -9,7 +9,7 @@
       {{ $extra := index site.Data.qipreview.tools $slug | default dict }}
       {{ $name := $extra.name | default .Title }}
       <article class="item-card">
-        <a href="{{ printf "/3d-preview/tools/%s/" $slug }}">
+        <a href="{{ printf "/tools/%s/" $slug }}">
           {{ with .Resources.GetMatch "featured.*" }}
             {{ $cover := .Fit "720x480 webp" }}
             <img class="card-image" src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $name }} cover" loading="{{ if lt $index 3 }}eager{{ else }}lazy{{ end }}" decoding="async">
@@ -27,7 +27,7 @@
     {{ $extra := index site.Data.qipreview.tools (urlize .File.ContentBaseName) | default dict }}
     {{ $name := $extra.name | default .Title }}
     <header class="page-head">
-      <a class="back-link" href="/3d-preview/tools/">← Tools &amp; Databases</a>
+      <a class="back-link" href="/tools/">← Tools &amp; Databases</a>
       <h1>{{ $name }}</h1>
       <p class="lede">{{ $extra.purpose | default .Params.summary }}</p>
     </header>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found · Qi Lab</title>
+  {{ with resources.Get "3d-preview/site.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar"><div class="shell nav-wrap">
+  <a class="brand" href="/" aria-label="Qi Lab home">Qi Lab<span class="brand-dot">.</span></a>
+</div></header>
+<main class="shell" id="content" tabindex="-1">
+  <div class="page-head">
+    <p class="kicker">404</p>
+    <h1>Page not found</h1>
+    <p class="lede">The page you were looking for may have moved.</p>
+    <div class="action-links"><a class="primary-action" href="/">Go to the lab homepage</a><a href="/research/">Explore our research</a></div>
+  </div>
+</main>
+</body>
+</html>

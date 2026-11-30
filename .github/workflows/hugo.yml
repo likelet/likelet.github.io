@@ -56,7 +56,7 @@ jobs:
           hugo \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
-      - name: Check tool images and English preview
+      - name: Check the public site, tool images and legacy URLs
         run: |
           python3 tests/check_tool_images.py public
           python3 tests/check_science_preview.py public

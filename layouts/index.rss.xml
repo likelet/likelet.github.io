@@ -1,0 +1,1 @@
+{{ partial "qipreview/news-feed.xml" . }}

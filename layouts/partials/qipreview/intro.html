@@ -1,20 +1,20 @@
 {{ $pi := site.GetPage "/authors/admin" }}
 {{ $contact := (index (site.GetPage "/contact").Params.sections 0).content }}
 {{ $affiliation := (index $pi.Params.organizations 0).name }}
-{{ $study := "/3d-preview/research/treatment-response/" }}
+{{ $study := "/research/treatment-response/" }}
 {{ if eq .kind "home" }}
-<section class="home-hero">
+<section class="home-hero" id="lab-feature">
   <div class="hero-copy"><p class="kicker">Cancer bioinformatics</p>
     <h1>{{ .page.Title }}</h1>
     <p class="affiliation">{{ $affiliation }}</p>
   </div>
   <div class="home-introduction">
     <p class="home-lead">{{ .page.Description }}</p>
-    <div class="action-links"><a class="primary-action" href="#research-directions">Explore the research <span aria-hidden="true">↓</span></a><a href="/3d-preview/people/">Meet the team</a></div>
+    <div class="action-links"><a class="primary-action" href="#research-directions">Explore the research <span aria-hidden="true">↓</span></a><a href="/people/">Meet the team</a></div>
   </div>
 </section>
 <section class="home-directions" id="research-directions" aria-labelledby="home-directions-heading">
-  <div class="list-heading"><h2 id="home-directions-heading">Research directions</h2><a href="/3d-preview/research/">Research overview <span aria-hidden="true">→</span></a></div>
+  <div class="list-heading" id="research"><h2 id="home-directions-heading">Research directions</h2><a href="/research/">Research overview <span aria-hidden="true">→</span></a></div>
   <div class="home-direction-grid">
     {{ range site.Data.qipreview.research.directions }}
       <article class="home-direction" data-research-direction="{{ .illustration }}">
@@ -29,16 +29,16 @@
     {{ end }}
   </div>
 </section>
-<section class="feature-band">
+<section class="feature-band" id="selected-research">
   <div class="section-label"><span class="kicker">Featured study</span><p>Cancer Cell<br>2026</p></div>
   <div><h2><a href="{{ $study }}">Why do gastric tumors respond differently to treatment?</a></h2>
     <p>Across samples from 110 patients, five distinct tumor microenvironments were associated with differences in treatment response.</p>
     <div class="action-links"><a href="{{ $study }}#cell-interactions">See how the cells interact <span aria-hidden="true">→</span></a><a href="{{ $study }}#tissue-figure">View the tissue in 3D</a></div></div>
 </section>
-<section class="home-news"><div class="list-heading"><h2>Latest research</h2><a href="/3d-preview/news/">All updates <span aria-hidden="true">→</span></a></div>
+<section class="home-news" id="research-updates"><div class="list-heading"><h2>Latest research</h2><a href="/news/">All updates <span aria-hidden="true">→</span></a></div>
 {{ $updates := where (where site.RegularPages "Section" "post") "Params.tags" "intersect" (slice "research-updates") }}
 {{ range first 3 $updates.ByDate.Reverse }}
-  <a class="update-line" href="/3d-preview/news/{{ urlize (path.Base (path.Dir .File.Path)) }}/"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time><span>{{ .Title }}</span><b aria-hidden="true">↗</b></a>
+  <a class="update-line" href="/news/{{ urlize (path.Base (path.Dir .File.Path)) }}/"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time><span>{{ .Title }}</span><b aria-hidden="true">↗</b></a>
 {{ end }}
 </section>
 {{ else if eq .kind "about" }}
@@ -52,7 +52,7 @@
 <section class="reading-row"><h2>How I work</h2><div class="prose">
   <p>Two patients with the same diagnosis can have very different responses to therapy. I work with clinical and experimental colleagues to study those differences in patient cohorts, tumor tissue, and individual cells.</p>
   <p>We pair molecular profiles with treatment histories to look for signs of drug sensitivity or resistance. We also compare gene expression across patient cohorts to find recurring tumor subtypes and develop open-source tools so other groups can test those patterns in their own data.</p>
-  <a href="/3d-preview/research/">Research directions →</a>
+  <a href="/research/">Research directions →</a>
 </div></section>
 <section class="reading-row"><h2>Academic background</h2><div>{{ range $pi.Params.education.courses }}<p class="cv-row"><time>{{ .year }}</time><span>{{ .course }}</span></p>{{ end }}</div></section>
 {{ else }}

@@ -1,9 +1,10 @@
-"""Check the generated English preview and its links against the site's source records."""
+"""Check the production Qi Lab pages, media, links and redirects against the source records."""
 from html.parser import HTMLParser
 from pathlib import Path
 import re
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 import xml.etree.ElementTree as ET
 
 
@@ -20,7 +21,7 @@ PRIORITY_SOURCES = {
         "https://doi.org/10.1001/jamaoncol.2019.2963", "https://doi.org/10.1038/s41392-024-01939-5",
     },
     "molecular-subtyping": {
-        "/3d-preview/tools/crossicc/", "https://pubmed.ncbi.nlm.nih.gov/32978617/",
+        "/tools/crossicc/", "https://pubmed.ncbi.nlm.nih.gov/32978617/",
         "https://pubmed.ncbi.nlm.nih.gov/35487942/", "https://pubmed.ncbi.nlm.nih.gov/37059106/",
     },
 }
@@ -34,6 +35,8 @@ EXPECTED_LABELS = {
     "tumor-immune-suppression": {"immune cell", "tumor cell"},
 }
 SCHEMATIC_CLASSES = {"tumor-schematic", "direction-schematic"}
+ORIGIN = "https://seqworld.com"
+MEDIA = "/3d-preview/media/"
 
 
 class Page(HTMLParser):
@@ -100,6 +103,39 @@ class Page(HTMLParser):
     def values(self, tag, key):
         return [attrs[key] for t, attrs in self.tags if t == tag and key in attrs]
 
+    def canonical(self):
+        return [attrs.get("href") for tag, attrs in self.tags
+                if tag == "link" and "canonical" in attrs.get("rel", "").lower().split()]
+
+    def noindex(self):
+        return any(re.search(r"\b(noindex|none)\b", attrs.get("content", ""), re.I)
+                   for tag, attrs in self.tags if tag == "meta" and attrs.get("name", "").lower() == "robots")
+
+
+def source_records(directory, filename):
+    for record in directory.glob("*/" + filename):
+        key = record.parent.name.lower().replace(" ", "-")
+        front = re.match(r"^---[ \t]*\n(.*?)\n---(?:\n|$)", record.read_text(encoding="utf-8-sig"), re.S)
+        fields = front[1] if front else ""
+        draft = re.search(r"^draft:[ \t]*true[ \t]*(?:#.*)?$", fields, re.I | re.M)
+        slug = re.search(r"^slug:[ \t]*['\"]?([\w-]+)['\"]?[ \t]*$", fields, re.M)
+        yield key, slug[1] if slug else key, bool(draft)
+
+
+def check_redirect(build, alias, destination):
+    file = build / alias.lstrip("/") / "index.html"
+    assert file.is_file(), f"Missing redirect {alias}"
+    page = Page(file)
+    expected = ORIGIN + destination
+    assert page.canonical() == [expected] and page.noindex(), f"Incorrect redirect metadata at {alias}"
+    refresh = [attrs.get("content", "") for tag, attrs in page.tags if tag == "meta"
+               and attrs.get("http-equiv", "").lower() == "refresh"]
+    match = re.fullmatch(r"0\s*;\s*url\s*=\s*(.+)", refresh[0], re.I) if len(refresh) == 1 else None
+    assert match and urljoin(ORIGIN + alias, match[1].strip("'\" ")) == expected, f"Wrong redirect target at {alias}"
+    assert expected in [urljoin(ORIGIN + alias, ref) for ref in page.values("a", "href")], f"Missing fallback link at {alias}"
+    code = " ".join(page.text)
+    assert all(word in code for word in ("replace", "search", "hash")), f"Missing query/fragment forwarding at {alias}"
+
 
 def check_diagram_assets(directory, name):
     ns = "{http://www.w3.org/2000/svg}"
@@ -121,15 +157,44 @@ def check_diagram_assets(directory, name):
 
 
 def verify(build):
-    base = "/3d-preview/"
+    content = Path(__file__).resolve().parents[1] / "content"
+    canonical_routes = {"/", "/about/", "/research/", "/research/treatment-response/",
+                        "/research/extrachromosomal-dna/", "/publications/", "/contact/"}
+    collections = {}
+    aliases = {"/tool-db/": "/tools/", "/post/": "/news/"}
+    for source, listing, filename in (("tool-db", "tools", "index.md"), ("post", "news", "index.md"),
+                                      ("authors", "people", "_index.md")):
+        routes = set()
+        for key, slug, draft in source_records(content / source, filename):
+            route = "/about/" if source == "authors" and key == "admin" else f"/{listing}/{key}/"
+            if draft:
+                assert not (build / route.lstrip("/") / "index.html").exists(), f"Draft published at {route}"
+                continue
+            routes.add(route)
+            legacy = "author" if source == "authors" else source
+            aliases[f"/{legacy}/{slug}/"] = route
+        collections[listing] = routes
+        canonical_routes.update(routes)
+        canonical_routes.add(f"/{listing}/")
     pages = {}
-    for file in (build / "3d-preview").rglob("index.html"):
-        route = "/" + file.parent.relative_to(build).as_posix() + "/"
+    for route in sorted(canonical_routes):
+        file = build / route.lstrip("/") / "index.html"
+        assert file.is_file(), f"Missing production page at {route}"
         pages[route] = Page(file)
-    assert base in pages, "Missing preview homepage"
-    study = base + "research/treatment-response/"
+        aliases["/3d-preview" + route] = route
+    sitemap = ET.parse(build / "sitemap.xml")
+    locations = [node.text for node in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+    assert sorted(locations) == sorted(ORIGIN + route for route in canonical_routes), "Sitemap differs from canonical routes"
+    robots = RobotFileParser()
+    robots.parse((build / "robots.txt").read_text(encoding="utf-8").splitlines())
+    for route, page in pages.items():
+        assert page.canonical() == [ORIGIN + route], f"Wrong canonical URL at {route}: {page.canonical()}"
+        assert not page.noindex() and robots.can_fetch("*", ORIGIN + route), f"Indexing blocked at {route}"
+    for alias, destination in aliases.items():
+        check_redirect(build, alias, destination)
+    study = "/research/treatment-response/"
     study_anchor = study + "#cell-interactions"
-    for route in (base, base + "research/"):
+    for route in ("/", "/research/"):
         page = pages[route]
         assert study_anchor in page.values("a", "href"), f"Missing diagram link at {route}"
         assert len(page.directions) == len(DIRECTIONS), f"Expected five research directions at {route}"
@@ -140,19 +205,19 @@ def verify(build):
             assert required <= row["links"], (route, field, required - row["links"])
             for example in DIRECTION_EXAMPLES.get(name, ()):
                 assert re.search(rf"\b{example}\b", " ".join(row["text"])), f"Missing {example} under {field} at {route}"
-    home = pages[base]
+    home = pages["/"]
     home_title = "".join(home.h1).strip()
     assert home_title == "Qi Lab", f"Expected homepage H1 'Qi Lab', found {home_title!r}"
     introduction = " ".join(home.hero_text)
     assert "Sun Yat-sen University Cancer Center" in introduction, "Missing lab affiliation in the homepage introduction"
-    assert base + "people/" in home.hero_links, "Missing team link in the homepage introduction"
+    assert "/people/" in home.hero_links, "Missing team link in the homepage introduction"
     assert not re.search(r"\b(I|my|me)\b", introduction, re.I), "The homepage introduction should speak for the lab"
-    assert "".join(pages[base + "about/"].h1).strip() == "Qi Zhao", "Expected the Qi Zhao profile at /about/"
+    assert "".join(pages["/about/"].h1).strip() == "Qi Zhao", "Expected the Qi Zhao profile at /about/"
     assert home.values("section", "id").count("research-directions") == 1, "Missing research directions section"
     assert home.values("article", "data-research-direction") == list(DIRECTIONS), "Expected five directions in priority order"
-    media = build / "3d-preview/media"
+    media = build / MEDIA.lstrip("/")
     labels = {name: check_diagram_assets(media, name) for name in DIRECTIONS}
-    for route, anchor, names in ((base, "tissue-figure", DIRECTIONS), (study, "cell-interactions", ("tumor-immune-suppression",))):
+    for route, anchor, names in (("/", "tissue-figure", DIRECTIONS), (study, "cell-interactions", ("tumor-immune-suppression",))):
         page = pages[route]
         ids = [attrs["id"] for _, attrs in page.tags if "id" in attrs]
         assert anchor in ids and len(ids) == len(set(ids)), f"Missing #{anchor} or duplicate IDs at {route}"
@@ -165,49 +230,38 @@ def verify(build):
         downloads = [urlsplit(attrs["href"]).path for tag, attrs in page.tags if tag == "a" and "download" in attrs]
         for name in names:
             for extension in ("svg", "gif"):
-                asset = f"{base}media/{name}.{extension}"
+                asset = f"{MEDIA}{name}.{extension}"
                 assert downloads.count(asset) == 1, f"Missing or duplicate download for {asset} at {route}"
     assert not home.values("figure", "data-science-model"), "Home should feature the direction diagrams"
     illustrated = {
-        "research/": ["tissue", "ecdna"],
-        "research/treatment-response/": ["tissue"],
-        "research/extrachromosomal-dna/": ["ecdna"],
+        "/research/": ["tissue", "ecdna"],
+        "/research/treatment-response/": ["tissue"],
+        "/research/extrachromosomal-dna/": ["ecdna"],
     }
     for path, models in illustrated.items():
-        page = pages[base + path]
+        page = pages[path]
         assert page.values("figure", "data-science-model") == models, path
-        assert page.values("button", "data-step") == ["0", "1", "2", "3"] * len(models), base + path
+        assert page.values("button", "data-step") == ["0", "1", "2", "3"] * len(models), path
         timelines = [attrs for tag, attrs in page.tags if tag == "input" and attrs.get("type") == "range"]
-        assert len(timelines) == len(models), f"Missing timeline at {base + path}"
+        assert len(timelines) == len(models), f"Missing timeline at {path}"
         for timeline in timelines:
-            assert timeline.get("min") == "0" and timeline.get("max") == "3", base + path
+            assert timeline.get("min") == "0" and timeline.get("max") == "3", path
         renderers = page.values("script", "data-renderer")
-        assert len(renderers) == 1 and (build / renderers[0].lstrip("/")).is_file(), base + path
-        preview_images = [src for src in page.values("img", "src") if src.startswith(base + "media/")]
-        assert not preview_images, f"Unexpected external preview image at {base + path}"
-        assert not any("data-model-open" in attrs for _, attrs in page.tags), base + path
-    content = Path(__file__).resolve().parents[1] / "content"
-    lists = [("tool-db", "tools", "index.md"), ("post", "news", "index.md"), ("authors", "people", "_index.md")]
-    for source, listing, filename in lists:
-        routes = set()
-        for record in (content / source).glob("*/" + filename):
-            key = record.parent.name.lower().replace(" ", "-")
-            route = base + ("about" if source == "authors" and key == "admin" else f"{listing}/{key}") + "/"
-            front = re.match(r"^---[ \t]*\n(.*?)\n---(?:\n|$)", record.read_text(encoding="utf-8-sig"), re.S)
-            if front and re.search(r"^draft:[ \t]*true[ \t]*(?:#.*)?$", front[1], re.I | re.M):
-                assert route not in pages, f"Draft published at {route}"
-                continue
-            routes.add(route)
-        assert routes <= pages.keys(), (listing, routes - pages.keys())
-        listing_links = pages[base + listing + "/"].values("a", "href")
+        assert len(renderers) == 1 and (build / renderers[0].lstrip("/")).is_file(), path
+        preview_images = [src for src in page.values("img", "src") if src.startswith(MEDIA)]
+        assert not preview_images, f"Unexpected external preview image at {path}"
+        assert not any("data-model-open" in attrs for _, attrs in page.tags), path
+    for listing, routes in collections.items():
+        listing_page = pages[f"/{listing}/"]
+        listing_links = listing_page.values("a", "href")
         assert routes <= set(listing_links), (listing, routes - set(listing_links))
         if listing == "tools":
             for route in routes:
                 assert pages[route].values("img", "src"), f"No tool detail image at {route}"
-            assert len(pages[base + listing + "/"].values("img", "src")) == len(routes)
+            assert len(listing_page.values("img", "src")) == len(routes)
     publication_source = (content / "publications/publications.yaml").read_text(encoding="utf-8")
     expected = len(re.findall(r"^- title:", publication_source, re.M))
-    assert len(pages[base + "publications/"].values("article", "id")) == expected
+    assert len(pages["/publications/"].values("article", "id")) == expected
     for route, page in pages.items():
         assert page.values("html", "lang") == ["en"], route
         assert sum(tag == "h1" for tag, _ in page.tags) == 1, f"Missing or duplicate H1 at {route}"
@@ -218,15 +272,17 @@ def verify(build):
             ref = attrs.get("src") if tag in ("img", "script") else attrs.get("href") if tag in ("a", "link") else None
             if not ref:
                 continue
-            url = urlsplit(urljoin("https://seqworld.com" + route, ref))
+            url = urlsplit(urljoin(ORIGIN + route, ref))
             if url.netloc != "seqworld.com" or url.scheme not in ("https", "http"):
                 continue
             target = build / unquote(url.path).lstrip("/")
             assert target.exists(), f"{route} links to missing {ref}"
+            if tag == "a":
+                assert url.path.rstrip("/") + "/" not in aliases, f"{route} still links through legacy URL {ref}"
             if url.fragment and url.path in pages:
                 ids = {a["id"] for _, a in pages[url.path].tags if "id" in a}
                 assert unquote(url.fragment) in ids, f"{route} links to missing anchor {ref}"
-    print(f"Verified {len(pages)} English pages and {expected} publications, plus generated links and images.")
+    print(f"Verified {len(pages)} canonical English pages, {len(aliases)} redirects and {expected} publications, plus links and media.")
 
 
 if __name__ == "__main__":

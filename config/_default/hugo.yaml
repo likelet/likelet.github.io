@@ -4,7 +4,7 @@
 # This file is formatted using YAML syntax - learn more at https://learnxinyminutes.com/docs/yaml/
 
 title: Qi Lab # Website name
-baseURL: 'https://likelet.github.io/' # Website URL
+baseURL: 'https://seqworld.com/' # Website URL
 
 ############################
 ## LANGUAGE
@@ -32,7 +32,7 @@ permalinks:
   tags: '/tag/:slug/'
   categories: '/category/:slug/'
   publication_types: '/publication-type/:slug/'
-disableAliases: true
+disableAliases: false
 outputs:
   home: [HTML, RSS, JSON, WebAppManifest, headers, redirects]
   section: [HTML, RSS]

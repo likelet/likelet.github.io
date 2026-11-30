@@ -1,14 +1,11 @@
-{{/* Generate independently addressable English preview pages from the existing collections. */}}
+{{/* Build the public research pages using the existing lab records. */}}
 {{ $routes := slice
   (dict "path" "about" "kind" "about" "title" "About Qi Zhao")
   (dict "path" "research" "kind" "research" "title" "Research")
   (dict "path" "research/treatment-response" "kind" "tissue" "title" "Why do gastric tumors respond differently to treatment?")
   (dict "path" "research/extrachromosomal-dna" "kind" "ecdna" "title" "How can sequencing reveal extrachromosomal DNA?")
-  (dict "path" "publications" "kind" "publications" "title" "Publications")
   (dict "path" "tools" "kind" "tools" "title" "Tools & Databases")
-  (dict "path" "people" "kind" "people" "title" "People")
   (dict "path" "news" "kind" "news" "title" "News & Research Updates")
-  (dict "path" "contact" "kind" "contact" "title" "Contact")
 }}
 {{ range slice
   (dict "folder" "authors" "parent" "people" "kind" "member" "index" "_index.md")
@@ -30,7 +27,9 @@
   {{ end }}
 {{ end }}
 {{ range $routes }}
-  {{ $.AddPage (dict "path" .path "type" "qipreview" "layout" "preview" "title" .title
-    "draft" (.draft | default false) "build" (dict "list" "never" "render" "always") "sitemap" (dict "disable" true)
+  {{ $section := in (slice "research" "tools" "news") .kind }}
+  {{ $.AddPage (dict "path" .path "kind" (cond $section "section" "page") "type" "qipreview" "layout" "preview" "title" .title
+    "draft" (.draft | default false) "aliases" (slice (printf "/3d-preview/%s/" .path))
+    "outputs" (cond (eq .kind "news") (slice "HTML" "RSS") (slice "HTML"))
     "params" (dict "previewkind" .kind "sourcekey" (.key | default ""))) }}
 {{ end }}

@@ -14,8 +14,8 @@
         <div class="people-grid">
           {{ range sort . "Params.weight" }}
             {{ $name := trim (replaceRE "[（(].*$" "" .Title) " \n\r\t" }}
-            {{ $link := printf "/3d-preview/people/%s/" (urlize .File.ContentBaseName) }}
-            {{ if .Params.superuser }}{{ $link = "/3d-preview/about/" }}{{ end }}
+            {{ $link := printf "/people/%s/" (urlize .File.ContentBaseName) }}
+            {{ if .Params.superuser }}{{ $link = "/about/" }}{{ end }}
             <article class="person-card">
               <a href="{{ $link }}">
                 {{ with and (ne $group "Alumni") (.Resources.GetMatch "avatar.*") }}
@@ -35,7 +35,7 @@
   {{ with site.GetPage (printf "/authors/%s" .key) }}
     {{ $name := trim (replaceRE "[（(].*$" "" .Title) " \n\r\t" }}
     <header class="page-head">
-      <a class="back-link" href="/3d-preview/people/">← People</a>
+      <a class="back-link" href="/people/">← People</a>
       <h1>{{ $name }}</h1>
       <p class="lede">{{ .Params.role | strings.FirstUpper }}{{ with .Params.user_groups }} · {{ delimit . ", " }}{{ end }}</p>
     </header>

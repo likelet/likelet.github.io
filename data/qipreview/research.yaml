@@ -47,7 +47,7 @@ directions:
         url: https://pubmed.ncbi.nlm.nih.gov/32978617/
         finding: CrossICC groups tumors by recurring gene-expression patterns across studies, including datasets measured on different platforms.
       - label: Explore the CrossICC tool
-        url: /3d-preview/tools/crossicc/
+        url: /tools/crossicc/
   - field: Tumor–immune interactions
     illustration: tumor-immune-suppression
     example: In gastric cancer, signals between tumor cells and nearby immune cells can help explain resistance to immunotherapy.
@@ -55,7 +55,7 @@ directions:
     text: We study where tumor cells and immune cells meet. In gastric cancer, we traced how signals between tumor cells and nearby macrophages help create an environment that suppresses the immune response.
     links:
       - label: Explore the gastric cancer study
-        url: /3d-preview/research/treatment-response/
+        url: /research/treatment-response/
   - field: Cancer genomics software
     illustration: genomics-software
     example: Our GCAP software uses DNA copy-number patterns to flag genes that may be amplified on circles outside the chromosomes.
@@ -63,9 +63,9 @@ directions:
     text: We develop algorithms and curate resources for researchers studying tumor mutations, evolution, and gene amplification.
     links:
       - label: Explore the GCAP study
-        url: /3d-preview/research/extrachromosomal-dna/
+        url: /research/extrachromosomal-dna/
       - label: Browse tools and databases
-        url: /3d-preview/tools/
+        url: /tools/
   - field: The gut microbiome
     illustration: gut-microbiome
     example: We compare how gut bacteria and viruses occur together in people with colorectal cancer and in controls.

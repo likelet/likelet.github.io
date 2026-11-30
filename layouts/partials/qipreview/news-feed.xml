@@ -1,0 +1,24 @@
+{{- $posts := (site.GetPage "/post").RegularPages.ByDate.Reverse -}}
+{{- $newsURL := "news/" | absURL -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Qi Lab · News and research updates</title>
+    <link>{{ $newsURL }}</link>
+    <description>Research findings, publications and news from Qi Lab at Sun Yat-sen University Cancer Center.</description>
+    <language>{{ site.Language.Lang }}</language>
+    {{ with .OutputFormats.Get "RSS" }}<atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />{{ end }}
+    {{ range first 1 $posts }}<lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>{{ end }}
+    {{ range $posts }}
+      {{- $slug := urlize .File.ContentBaseName -}}
+      <item>
+        <title>{{ .Title | plainify | htmlUnescape | transform.XMLEscape }}</title>
+        <link>{{ printf "%s%s/" $newsURL $slug }}</link>
+        {{/* Existing subscribers identify each item by its original post permalink. */}}
+        <guid isPermaLink="false">{{ printf "post/%s/" $slug | absURL }}</guid>
+        <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+        <description>{{ .Params.summary | default .Summary | plainify | htmlUnescape | transform.XMLEscape }}</description>
+      </item>
+    {{ end }}
+  </channel>
+</rss>

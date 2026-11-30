@@ -4,6 +4,11 @@ active: true
 weight: 20
 
 title: "Publications"
+type: qipreview
+layout: preview
+previewkind: publications
+aliases: [/3d-preview/publications/]
+outputs: [HTML]
 subtitle: ""
 
 design:
