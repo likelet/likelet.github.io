@@ -12,9 +12,17 @@ function cross(a, b) {
   return [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
 }
 class Mesh {
-  constructor() { this.vertices = []; }
+  constructor() {
+    this.vertices = [];
+    this.indices = [];
+  }
+  buffers() {
+    // Each surface's adjacent triangles share their positions and normals.
+    if (this.vertices.length / 8 > 65536) throw new Error("Mesh exceeds 16-bit index capacity");
+    return {vertices:new Float32Array(this.vertices), indices:new Uint16Array(this.indices)};
+  }
   surface(rows, cols, sample, shade, group) {
-    const pts = [], normals = [];
+    const start = this.vertices.length / 8;
     const width = cols + 1;
     for (let j=0;j<=rows;j++) {
       for (let i=0;i<=cols;i++) {
@@ -22,12 +30,12 @@ class Mesh {
         const point=sample(u,v);
         const du=sample(u+.0002,v), dv=sample(u,v+.0002);
         const normal=unit(cross(du.map((x,k)=>x-point[k]),dv.map((x,k)=>x-point[k])));
-        pts.push(point); normals.push(normal);
+        this.vertices.push(...point, ...normal, shade, group);
       }
     }
     for (let j=0;j<rows;j++) for(let i=0;i<cols;i++) {
-      const a=j*width+i, b=a+width;
-      for (const idx of [a,a+1,b,b,a+1,b+1]) this.vertices.push(...pts[idx], ...normals[idx], shade, group);
+      const a=start+j*width+i, b=a+width;
+      this.indices.push(a,a+1,b,b,a+1,b+1);
     }
   }
   blob(p,r,shade,group,seed=0,rough=.055,rows=9,cols=15) {
@@ -42,19 +50,19 @@ class Mesh {
     const ridge=a=>1+.075*cos(4*a+seed)+.035*sin(3*a-seed);
     const rim=(a,k)=>[x+r*k*ridge(a)*cos(a),z+r*k*.83*ridge(a)*sin(a)];
     const cut=.97;
-    this.surface(8,20,(u,v)=>{
+    this.surface(5,14,(u,v)=>{
       const a=TAU*u,b=cut+(Math.PI-.001-cut)*v;
       const [ex,ez]=rim(a,sin(b));
       return [ex,y+h*cos(b)+.13*(ex-x),ez];
     },shade,1);
     const height=(ex,ez)=>y+h*cos(cut)+.13*(ex-x)+.012*(ez-z);
-    this.surface(3,20,(u,v)=>{
+    this.surface(2,14,(u,v)=>{
       const [ex,ez]=rim(TAU*u,sin(cut)*v);
       return [ex,height(ex,ez)+.008*(1-v*v),ez];
     },shade+.065,1);
     const nx=x+.18*r*cos(angle),nz=z+.18*r*sin(angle);
-    this.blob([nx,height(nx,nz)+.006,nz],[r*.34,.016,r*.26],.32+.035*cos(seed),1,seed,.06,6,13);
-    this.blob([nx+.055*r,height(nx,nz)+.020,nz+.055*r],[r*.100,.006,r*.080],.21,1,seed,.04,4,8);
+    this.blob([nx,height(nx,nz)+.006,nz],[r*.34,.016,r*.26],.32+.035*cos(seed),1,seed,.06,5,11);
+    this.blob([nx+.055*r,height(nx,nz)+.020,nz+.055*r],[r*.100,.006,r*.080],.21,1,seed,.04,3,7);
   }
   tube(path,radius,shade,group,steps=20,sides=6) {
     const ring = (t,a) => {
@@ -76,16 +84,16 @@ function rim(a) {
 }
 function tissue() {
   const mesh=new Mesh(), rnd=randomGenerator(42), bins=[];
-  mesh.surface(22,140,(u,v)=>{
+  mesh.surface(14,104,(u,v)=>{
     const [ex,ez]=rim(TAU*u),x=ex*v,z=ez*v;
     return [x,topHeight(x,z),z];
   },.70,3);
-  mesh.surface(16,140,(u,v)=>{
+  mesh.surface(10,104,(u,v)=>{
     const a=u*TAU, [ex,ez]=rim(a);
     const edge=1-.035*Math.pow(1-v,2)+.007*sin(60*a+v*5)+.006*sin(v*20+a*5);
     return [ex*edge, -.47+.035*sin(a*11)+(topHeight(ex,ez)+.47-.035*sin(a*11))*v,ez*edge];
   },.64,3);
-  mesh.surface(2,140,(u,v)=>{const [x,z]=rim(-TAU*u);return [x*.965*v,-.47,z*.965*v];},.62,3);
+  mesh.surface(2,104,(u,v)=>{const [x,z]=rim(-TAU*u);return [x*.965*v,-.47,z*.965*v];},.62,3);
   // Curved strands converge and diverge at the margins of gland-like nests.
   const nests=[[-1.12,-.62,.54,.36,.4],[.02,-.67,.57,.40,-.35],[1.14,-.12,.57,.43,.3],[-.65,.48,.64,.42,-.35],[.54,.63,.48,.31,.4]];
   const inside=(x,z)=>Math.pow(Math.abs(x)/2.05,2.78)+Math.pow(Math.abs(z)/1.37,2.78)<1;
@@ -136,27 +144,32 @@ function tissue() {
     if(bins.some(([a,b])=>Math.hypot(a-x,b-z)<.16))continue;
     bins.push([x,z]);
     const r=.065+.034*rnd(),y=topHeight(x,z)+r*.75;
-    mesh.blob([x,y,z],[r,r*.9,r*.95],.32+.16*rnd(),2,rnd()*6,.16,8,13);
+    mesh.blob([x,y,z],[r,r*.9,r*.95],.32+.16*rnd(),2,rnd()*6,.16,7,11);
   }
   // Exposed side: layers of connective fibers and interrupted cell profiles.
-  for(let j=0;j<10;j++){
-    const row=(j+.5)/10;
+  for(let j=0;j<8;j++){
+    const row=(j+.5)/8;
     for(let s=0;s<8;s++){
       const begin=(s+rnd()*.08)/8,end=(s+.87+rnd()*.12)/8;
       mesh.tube(t=>{
         const a=TAU*(begin+(end-begin)*t),[x,z]=rim(a),v=row+.026*sin(a*10+j*.6)+.017*cos(a*23-j);
         const k=1-.035*(1-v)**2+.008*sin(a*60+v*5)+.009;
         return [x*k,-.47+.035*sin(a*11)+(topHeight(x,z)+.47-.035*sin(a*11))*v,z*k];
-      },.006+rnd()*.004,.52+.19*rnd(),3,15,5);
+      },.006+rnd()*.004,.52+.19*rnd(),3,12,4);
     }
   }
-  for(let i=0;i<192;i++){
+  for(let i=0;i<128;i++){
     const a=rnd()*TAU,[x,z]=rim(a),v=.11+rnd()*.75;
     const k=1-.035*(1-v)**2+.012;
     const y=-.47+(topHeight(x,z)+.47)*v, r=.025+.025*rnd();
-    mesh.blob([x*k,y,z*k],[r*1.35,r*.75,r],.39+.18*rnd(),3,rnd(),.12,5,9);
+    mesh.blob([x*k,y,z*k],[r*1.35,r*.75,r],.39+.18*rnd(),3,rnd(),.12,4,7);
   }
-  return {vertices:new Float32Array(mesh.vertices),yaw:-.46,pitch:.54,half:2.62,center:.02,floor:-.52};
+  return {
+    ...mesh.buffers(),
+    // Tumor epithelium, immune cells, and extracellular matrix.
+    colors: [[.87,.49,.47], [.10,.53,.53], [.91,.77,.55]],
+    yaw: -.46, pitch: .54, half: 2.62, center: .02, floor: -.52
+  };
 }
 function ecdna(){
   const mesh=new Mesh(), rnd=randomGenerator(711);
@@ -178,7 +191,7 @@ function ecdna(){
       const radius=rad(t)*(.91+.10*sin(100*t+phase));
       return p.map((v,k)=>v+radius*(cos(a)*n[k]+sin(a)*b[k]));
     };
-    for(let j=0;j<3;j++)mesh.tube(t=>filament(t,j*TAU/3),.025+.007*rnd(),.49+j*.08,1,240,8);
+    for(let j=0;j<3;j++)mesh.tube(t=>filament(t,j*TAU/3),.025+.007*rnd(),.49+j*.08,1,200,6);
   }
   // The separate circle shows a schematic local double helix without implying scale.
   const loop=(t,phase,amp=1)=>{
@@ -187,12 +200,17 @@ function ecdna(){
     const ex=(.72*wiggle+radial)*cos(a),ey=(.66*wiggle+radial)*sin(a);
     return [1.10+ex+.18*ey,.05+ey-.13*ex,.13*sin(a+.6)+.067*amp*sin(tw)];
   };
-  mesh.tube(t=>loop(t,0),.025,.33,2,420,8);
-  mesh.tube(t=>loop(t,Math.PI),.026,.60,2,420,8);
+  mesh.tube(t=>loop(t,0),.025,.33,2,360,6);
+  mesh.tube(t=>loop(t,Math.PI),.026,.60,2,360,6);
   for(let i=0;i<106;i++){
     const a=loop(i/106,0),b=loop(i/106,Math.PI);
     mesh.tube(t=>a.map((x,k)=>x+(b[k]-x)*t),.014,.5,2,1,6);
   }
-  return {vertices:new Float32Array(mesh.vertices),yaw:-.18,pitch:.17,half:2.95,center:0,floor:-1.74};
+  return {
+    ...mesh.buffers(),
+    // Chromosome and circular ecDNA. The third group is unused in this scene.
+    colors: [[.42,.44,.73], [.87,.56,.15], [1,1,1]],
+    yaw: -.18, pitch: .17, half: 2.95, center: 0, floor: -1.74
+  };
 }
 export function getScene(kind) {return kind==="ecdna"?ecdna():tissue();}

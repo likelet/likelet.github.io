@@ -30,6 +30,19 @@ def verify(build):
         route = "/" + file.parent.relative_to(build).as_posix() + "/"
         pages[route] = Page(file)
     assert base in pages, "Missing preview homepage"
+    illustrated = {
+        "": ["tissue"],
+        "research/": ["tissue", "ecdna"],
+        "research/treatment-response/": ["tissue"],
+        "research/extrachromosomal-dna/": ["ecdna"],
+    }
+    for path, models in illustrated.items():
+        page = pages[base + path]
+        assert page.values("figure", "data-science-model") == models, path
+        renderers = page.values("script", "data-renderer")
+        assert len(renderers) == 1 and (build / renderers[0].lstrip("/")).is_file(), base + path
+        assert not any(src.startswith(base + "media/") for src in page.values("img", "src")), base + path
+        assert not any("data-model-open" in attrs for _, attrs in page.tags), base + path
     content = Path(__file__).resolve().parents[1] / "content"
     lists = [("tool-db", "tools", "index.md"), ("post", "news", "index.md"), ("authors", "people", "_index.md")]
     for source, listing, filename in lists:

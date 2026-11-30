@@ -1,6 +1,47 @@
-{{ $dna := eq . "ecdna" }}
+{{ $features := slice
+  (dict "color" "tumor" "label" "Tumor cells" "description" "Closely packed tumor cells form nests in the tissue. The darker centers represent their nuclei.")
+  (dict "color" "immune" "label" "Immune cells" "description" "Smaller, rounded immune cells occupy the spaces between tumor cell nests.")
+  (dict "color" "matrix" "label" "Extracellular matrix" "description" "Fibers run through the supporting tissue around the cell nests.")
+}}
+{{ $title := "The tumor microenvironment" }}
+{{ if eq . "ecdna" }}
+  {{ $title = "Extrachromosomal DNA" }}
+  {{ $features = slice
+    (dict "color" "chromosome" "label" "Chromosome" "description" "The replicated chromosome has two chromatids joined at a centromere.")
+    (dict "color" "ecdna" "label" "Circular ecDNA" "description" "A separate circle of DNA sits beside the chromosome. Its double helix is enlarged for visibility.")
+  }}
+{{ end }}
 <figure class="model-figure" data-science-model="{{ . }}">
-  <img data-model-poster src="/3d-preview/media/{{ . }}.webp" width="1200" height="800" alt="{{ if $dna }}A chromosome and a separate ring of extrachromosomal DNA.{{ else }}Oblique cutaway of gastric tumor tissue showing clusters of tumor cells, smaller immune cells, and surrounding fibers.{{ end }}">
-  <div class="figure-action"><button type="button" data-model-open hidden>Explore in 3D</button></div>
-  <figcaption><span>{{ if $dna }}Extrachromosomal DNA{{ else }}The tumor microenvironment{{ end }}</span><small>Illustrative model</small></figcaption>
+  <div class="model-stage">
+    <div class="model-pending" hidden>Loading 3D model…</div>
+    <canvas class="model-canvas" tabindex="0" role="group" aria-label="Interactive 3D model of {{ lower $title }}. Use arrow keys to rotate, plus and minus to zoom, and Home to reset." hidden></canvas>
+    <div class="model-fallback">
+      <p class="model-fallback-title">Structures in this illustration</p>
+      <dl>{{ range $features }}
+        <dt><i class="model-dot model-dot-{{ .color }}" aria-hidden="true"></i>{{ .label }}</dt>
+        <dd>{{ .description }}</dd>
+      {{ end }}</dl>
+    </div>
+  </div>
+  <div class="model-tools" hidden>
+    <div class="model-controls">
+      <p class="model-instructions">Drag to rotate. Select a structure to explore it.</p>
+      <div class="model-navigation" role="group" aria-label="Model view">
+        <button type="button" data-view="left" aria-label="Rotate left" title="Rotate left">←</button>
+        <button type="button" data-view="right" aria-label="Rotate right" title="Rotate right">→</button>
+        <button type="button" data-view="out" aria-label="Zoom out" title="Zoom out">−</button>
+        <button type="button" data-view="in" aria-label="Zoom in" title="Zoom in">+</button>
+        <button type="button" data-view="reset" aria-label="Reset view" title="Reset view">Reset</button>
+      </div>
+    </div>
+    <div class="model-features" role="group" aria-label="Model structures">
+      {{ range $i, $feature := $features }}
+        <button type="button" data-feature="{{ add $i 1 }}" aria-pressed="false">
+          <i class="model-dot model-dot-{{ .color }}" aria-hidden="true"></i>{{ .label }}
+        </button>
+      {{ end }}
+    </div>
+    <p class="model-description" aria-live="polite"></p>
+  </div>
+  <figcaption><span>{{ $title }}</span><small>Illustrative model</small></figcaption>
 </figure>

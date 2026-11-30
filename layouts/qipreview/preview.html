@@ -6,7 +6,7 @@
   {{- with site.GetPage (printf "/%s/%s" . $key) -}}{{- $title = trim (replaceRE "[（(].*$" "" .Title) " " -}}{{- end -}}
 {{- end -}}
 {{- $science := in (slice "research" "tissue" "ecdna" "publications") $kind -}}
-{{- $figure := in (slice "home" "tissue" "ecdna") $kind -}}
+{{- $figure := in (slice "home" "research" "tissue" "ecdna") $kind -}}
 {{- $nav := slice (dict "id" "about" "name" "About") (dict "id" "research" "name" "Research") (dict "id" "publications" "name" "Publications") (dict "id" "tools" "name" "Tools") (dict "id" "people" "name" "People") (dict "id" "news" "name" "News") (dict "id" "contact" "name" "Contact") -}}
 <!doctype html>
 <html lang="en">
@@ -16,10 +16,13 @@
   <meta name="robots" content="noindex,follow">
   <meta name="color-scheme" content="light">
   <title>{{ $title }} · Qi Lab</title>
-  <link rel="stylesheet" href="/3d-preview/site.css">
-  {{ if $science }}<link rel="stylesheet" href="/3d-preview/science.css">{{ end }}
-  {{ if $figure }}<link rel="stylesheet" href="/3d-preview/media/explore.css">
-  <script defer src="/3d-preview/media/explore.js"></script>{{ end }}
+  {{ with resources.Get "3d-preview/site.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ if $science }}{{ with resources.Get "3d-preview/science.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}{{ end }}
+  {{ if $figure }}
+    {{ with resources.Get "3d-preview/media/explore.css" | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+    {{ $renderer := resources.Get "3d-preview/media/renderer.js" | js.Build (dict "format" "esm" "minify" true "targetPath" "3d-preview/media/model.js") | fingerprint }}
+    {{ with resources.Get "3d-preview/media/explore.js" | fingerprint }}<script defer src="{{ .RelPermalink }}" data-renderer="{{ $renderer.RelPermalink }}"></script>{{ end }}
+  {{ end }}
   <script defer src="/3d-preview/nav.js"></script>
 </head>
 <body class="kind-{{ $kind }}">

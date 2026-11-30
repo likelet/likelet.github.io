@@ -1,0 +1,102 @@
+.model-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  background: #fff;
+  position: relative;
+}
+.model-figure[data-model-state="live"] .model-stage,
+.model-figure[data-model-state="loading"] .model-stage {
+  aspect-ratio: 3 / 2;
+}
+.model-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.model-canvas:active { cursor: grabbing; }
+.model-pending, .model-instructions {
+  color: var(--muted, #48605e);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.model-tools { padding: .25rem 0 1rem; }
+.model-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+}
+.model-navigation, .model-features {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.model-features { margin-top: .6rem; gap: .35rem .4rem; }
+.model-tools button {
+  appearance: none;
+  cursor: pointer;
+  background: white;
+  color: var(--ink, #112e31);
+  font: 500 .82rem/1.2 var(--sans, Arial, sans-serif);
+}
+.model-navigation button {
+  min-width: 30px;
+  min-height: 32px;
+  padding: .3rem .4rem;
+  border: 0;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+.model-navigation button[data-view="reset"] { font-size: .8rem; }
+.model-features button {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  min-height: 34px;
+  padding: .4rem .72rem;
+  border: 1px solid var(--rule, #c8d2c9);
+  border-radius: 999px;
+}
+.model-tools button:hover { background: var(--sage, #e2ede7); }
+.model-features [aria-pressed="true"] {
+  color: var(--teal-dark, #0c4845);
+  border-color: var(--teal, #115d58);
+  background: var(--sage, #e2ede7);
+}
+.model-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: .7rem;
+  height: .7rem;
+  border: 1px solid rgba(0,0,0,.18);
+  border-radius: 50%;
+}
+.model-dot-tumor { background: #db847f; }
+.model-dot-immune { background: #39968d; }
+.model-dot-matrix { background: #d5b577; }
+.model-dot-chromosome { background: #787abc; }
+.model-dot-ecdna { background: #dfa944; }
+.model-description:not(:empty) { max-width: 62ch; margin: .6rem 0 0; font-size: .93rem; }
+.model-fallback { width: 100%; max-width: 52ch; padding-block: 1rem; }
+.model-fallback-title { font-weight: 600; }
+.model-fallback dl { margin: .75rem 0; }
+.model-fallback dt { font-weight: 600; }
+.model-fallback dt .model-dot { margin-right: .45rem; }
+.model-fallback dd { margin: .08rem 0 .8rem 1.15rem; font-size: .9rem; }
+.model-tools button:focus-visible, .model-canvas:focus-visible {
+  outline: 2px solid var(--teal-dark, #0c4845);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .model-navigation button { min-width: 40px; }
+  .model-tools button { min-height: 44px; }
+}
