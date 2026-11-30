@@ -9,7 +9,9 @@
 
     function update() {
       svg.dataset.playback = playback === 'playing' && !onScreen ? 'paused' : playback;
-      button.textContent = playback === 'playing' ? 'Pause animation' : 'Play animation';
+      if (button) {
+        button.textContent = playback === 'playing' ? 'Pause animation' : 'Play animation';
+      }
     }
 
     function applyPreference() {
@@ -17,10 +19,13 @@
       update();
     }
 
-    button.addEventListener('click', () => {
-      playback = playback === 'playing' ? 'paused' : 'playing';
-      update();
-    });
+    if (button) {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        playback = playback === 'playing' ? 'paused' : 'playing';
+        update();
+      });
+    }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => {
         onScreen = entry.isIntersecting;
@@ -29,6 +34,5 @@
     }
     preference.addEventListener('change', applyPreference);
     applyPreference();
-    button.hidden = false;
   }
 })();

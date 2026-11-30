@@ -1,8 +1,9 @@
 {{ $base := printf "/3d-preview/media/%s" .name }}
 {{ $artwork := readFile (printf "static%s.svg" $base) }}
-{{ $version := substr (sha256 $artwork) 0 12 }}
 <figure class="cell-diagram" id="{{ .id }}" aria-label="{{ .label }}">
   {{ $artwork | safeHTML }}
+  {{ if not .hideActions }}
+  {{ $version := substr (sha256 $artwork) 0 12 }}
   <figcaption>
     <div class="diagram-actions">
       <button type="button" data-motion-toggle hidden>Pause animation</button>
@@ -10,4 +11,5 @@
       <a href="{{ $base }}.gif?v={{ $version }}" download aria-label="Download GIF for {{ .label }}">Download GIF</a>
     </div>
   </figcaption>
+  {{ end }}
 </figure>

@@ -226,6 +226,11 @@ def verify(build):
         assert len(drawings) == len(names) and all(svg.get("role") == "img" for svg in drawings), route
         assert page.schematic_labels == [labels[name] for name in names], f"Inline/download labels differ at {route}"
         controls = [attrs for tag, attrs in page.tags if tag == "button" and "data-motion-toggle" in attrs]
+        if route == "/":
+            assert not controls, "The homepage diagrams should not show playback controls"
+            links = [urlsplit(href).path for card in home.directions for href in card["links"]]
+            assert not any(path.endswith((".svg", ".gif")) for path in links), "The homepage diagrams should not offer downloads"
+            continue
         assert len(controls) == len(names), f"Expected one playback control per diagram at {route}"
         downloads = [urlsplit(attrs["href"]).path for tag, attrs in page.tags if tag == "a" and "download" in attrs]
         for name in names:

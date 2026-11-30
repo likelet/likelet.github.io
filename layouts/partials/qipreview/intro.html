@@ -20,7 +20,7 @@
       <article class="home-direction" data-research-direction="{{ .illustration }}">
         <h3>{{ .field }}</h3>
         {{ $figureID := cond (eq .illustration "tumor-immune-suppression") "tissue-figure" (printf "%s-figure" .illustration) }}
-        {{ partial "qipreview/direction-figure.html" (dict "name" .illustration "id" $figureID "label" .field) }}
+        {{ partial "qipreview/direction-figure.html" (dict "name" .illustration "id" $figureID "label" .field "hideActions" true) }}
         <p>{{ .example }}</p>
         <div class="direction-links">
           {{ range .links }}<a href="{{ .url }}">{{ .label }} <span aria-hidden="true">↗</span></a>{{ end }}
