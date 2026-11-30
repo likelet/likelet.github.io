@@ -1,0 +1,18 @@
+{{ $gif := "/3d-preview/media/cell-interactions.gif" }}
+<figure class="cell-animation" data-cell-animation id="{{ if eq . "home" }}tissue-figure{{ else }}cell-interactions{{ end }}">
+  <img src="/3d-preview/media/cell-interactions-poster.png" width="800" height="700" alt="Two illustrated responses to immunochemotherapy before surgery. In EC1, teal activated T cells approach a shrinking group of pink tumor cells. In EC5, pink APOA1-positive tumor cells persist beside violet TREM2-positive macrophages.">
+  <figcaption>
+    <div class="animation-toolbar">
+      <span class="animation-title">Cell interactions in gastric cancer</span>
+      <div class="animation-actions">
+        <button type="button" data-animation-toggle hidden>Play GIF</button>
+        <noscript><a href="{{ $gif }}">Open GIF</a></noscript>
+        <a href="{{ $gif }}" download>Download GIF</a>
+      </div>
+    </div>
+    {{ if eq . "study" }}
+      <p>Each panel illustrates a pattern seen across patients in the NEOSUMMIT-01 trial. Cell counts, movements, and timing are schematic.</p>
+    {{ end }}
+    <p class="animation-error" role="status" hidden></p>
+  </figcaption>
+</figure>

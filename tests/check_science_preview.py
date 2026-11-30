@@ -30,8 +30,25 @@ def verify(build):
         route = "/" + file.parent.relative_to(build).as_posix() + "/"
         pages[route] = Page(file)
     assert base in pages, "Missing preview homepage"
+    study = base + "research/treatment-response/"
+    animation = base + "media/cell-interactions.gif"
+    poster = base + "media/cell-interactions-poster.png"
+    study_anchor = study + "#cell-interactions"
+    assert any(attrs.get("id") == "cell-interactions" for _, attrs in pages[study].tags), study
+    for route in (base, base + "research/"):
+        assert study_anchor in pages[route].values("a", "href"), f"Missing animation link at {route}"
+    for route in (base, study):
+        page = pages[route]
+        posters = [attrs for tag, attrs in page.tags if tag == "img" and attrs.get("src") == poster]
+        assert len(posters) == 1 and posters[0].get("alt", "").strip(), f"Missing accessible poster at {route}"
+        assert any(tag == "a" and attrs.get("href") == animation and "download" in attrs
+                   for tag, attrs in page.tags), f"Missing GIF download at {route}"
+    with (build / animation.lstrip("/")).open("rb") as file:
+        assert file.read(6) == b"GIF89a", "Expected an animated GIF file"
+    with (build / poster.lstrip("/")).open("rb") as file:
+        assert file.read(8) == b"\x89PNG\r\n\x1a\n", "Expected a PNG poster"
+    assert not pages[base].values("figure", "data-science-model"), "Home should feature the cell animation"
     illustrated = {
-        "": ["tissue"],
         "research/": ["tissue", "ecdna"],
         "research/treatment-response/": ["tissue"],
         "research/extrachromosomal-dna/": ["ecdna"],
@@ -46,7 +63,8 @@ def verify(build):
             assert timeline.get("min") == "0" and timeline.get("max") == "3", base + path
         renderers = page.values("script", "data-renderer")
         assert len(renderers) == 1 and (build / renderers[0].lstrip("/")).is_file(), base + path
-        assert not any(src.startswith(base + "media/") for src in page.values("img", "src")), base + path
+        preview_images = [src for src in page.values("img", "src") if src.startswith(base + "media/")]
+        assert preview_images == ([poster] if base + path == study else []), base + path
         assert not any("data-model-open" in attrs for _, attrs in page.tags), base + path
     content = Path(__file__).resolve().parents[1] / "content"
     lists = [("tool-db", "tools", "index.md"), ("post", "news", "index.md"), ("authors", "people", "_index.md")]

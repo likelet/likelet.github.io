@@ -10,13 +10,13 @@
     <p class="home-lead">I study why gastrointestinal tumors respond differently to treatment. My group uses genomics and single-cell data to understand how cancer cells and their neighbors shape that response.</p>
     <div class="action-links"><a class="primary-action" href="/3d-preview/research/">Explore the research <span aria-hidden="true">↗</span></a><a href="/3d-preview/about/">About me</a></div>
   </div>
-  {{ partial "qipreview/figure.html" "tissue" }}
+  {{ partial "qipreview/cell-interactions.html" "home" }}
 </section>
 <section class="feature-band">
   <div class="section-label"><span class="kicker">Featured study</span><p>Cancer Cell<br>2026</p></div>
   <div><h2><a href="{{ $study }}">Why do gastric tumors respond differently to treatment?</a></h2>
     <p>Across samples from 110 patients, five distinct tumor microenvironments were associated with differences in treatment response.</p>
-    <a class="inline-link" href="{{ $study }}">Read the study story <span aria-hidden="true">→</span></a></div>
+    <div class="action-links"><a href="{{ $study }}#cell-interactions">Watch the cell interactions <span aria-hidden="true">→</span></a><a href="{{ $study }}#tissue-figure">View the tissue in 3D</a></div></div>
 </section>
 <section class="home-news"><div class="list-heading"><h2>Latest research</h2><a href="/3d-preview/news/">All updates <span aria-hidden="true">→</span></a></div>
 {{ $updates := where (where site.RegularPages "Section" "post") "Params.tags" "intersect" (slice "research-updates") }}

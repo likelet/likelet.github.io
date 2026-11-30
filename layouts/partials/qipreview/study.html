@@ -9,7 +9,11 @@
 
   <div class="study-body">
     <div class="study-illustration">
-      {{ partial "qipreview/figure.html" .kind }}
+      {{ if eq .kind "tissue" }}
+        {{ partial "qipreview/cell-interactions.html" "study" }}
+      {{ else }}
+        {{ partial "qipreview/figure.html" .kind }}
+      {{ end }}
     </div>
     <div class="study-prose">
       {{ if eq .kind "tissue" }}
@@ -19,11 +23,11 @@
         </section>
         <section>
           <h2>Five tissue environments</h2>
-          <p>The team identified five recurring cellular environments, called ecotypes. Responses to the combined treatment were seen in the three associated with active T cells, organized clusters of immune cells, or changes in blood vessels. The two resistant ecotypes showed remodeling of the extracellular matrix or an abundance of immune-suppressing macrophages.</p>
+          <p>The team identified five recurring cellular environments, called ecotypes. Tumors responded to the combined treatment in three of them. Activated T cells characterized EC1, organized clusters of immune cells characterized EC2, and blood vessel normalization characterized EC3. The two resistant environments showed remodeling of the extracellular matrix (EC4) or an abundance of immune-suppressing macrophages (EC5).</p>
         </section>
         <section>
           <h2>A closer look at resistance</h2>
-          <p>In the macrophage-rich ecotype, the study traced resistance to an interaction between tumor cells expressing APOA1 and macrophages expressing TREM2. The finding gives researchers a specific pair of cell types to investigate when studying resistance.</p>
+          <p>In EC5, the study traced resistance to an interaction between tumor cells expressing APOA1 and macrophages expressing TREM2.</p>
         </section>
         <div class="study-links">
           <a class="science-link" href="https://pubmed.ncbi.nlm.nih.gov/41720086/">Read the paper in Cancer Cell <span aria-hidden="true">↗</span></a>
@@ -51,4 +55,11 @@
       {{ end }}
     </div>
   </div>
+  {{ if eq .kind "tissue" }}
+    <section class="study-anatomy" aria-labelledby="anatomy-heading">
+      <div><h2 class="science-section-heading" id="anatomy-heading">Explore the tissue in 3D</h2>
+        <p>Follow the edges of a tumor cell nest to see where immune cells sit among the surrounding fibers.</p></div>
+      {{ partial "qipreview/figure.html" .kind }}
+    </section>
+  {{ end }}
 </article>

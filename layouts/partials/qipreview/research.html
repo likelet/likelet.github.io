@@ -13,7 +13,11 @@
         {{ partial "qipreview/figure.html" . }}
         <p class="kicker">{{ $study.journal }} · {{ $study.year }}</p>
         <h3><a href="/3d-preview/research/{{ $study.slug }}/">{{ $study.title }}</a></h3>
-        <a class="science-link" href="/3d-preview/research/{{ $study.slug }}/">Explore the study <span aria-hidden="true">→</span></a>
+        {{ if eq . "tissue" }}
+          <a class="science-link" href="/3d-preview/research/{{ $study.slug }}/#cell-interactions">Explore the cell interactions <span aria-hidden="true">→</span></a>
+        {{ else }}
+          <a class="science-link" href="/3d-preview/research/{{ $study.slug }}/">Explore the study <span aria-hidden="true">→</span></a>
+        {{ end }}
       </article>
     {{ end }}
   </div>

@@ -43,6 +43,11 @@ a.science-link { text-decoration: underline; }
 }
 .study-illustration { position: sticky; top: 1rem; }
 .study-illustration figure { margin-inline: 0; }
+.study-anatomy {
+  display: grid; grid-template-columns: minmax(0,.65fr) minmax(0,1fr); align-items: start;
+  gap: clamp(2rem,5vw,6rem); margin-top: clamp(3.5rem,6vw,6rem); padding-top: 2rem; border-top: 1px solid var(--ink);
+}
+.study-anatomy > div > p { max-width: 45ch; }
 .study-prose section { margin: 0 0 2rem; }
 .study-links { display: flex; align-items: flex-start; flex-direction: column; gap: .85rem; padding: 1.25rem 0; border-top: 1px solid var(--rule); }
 .pub-tools:not([hidden]) {
@@ -73,7 +78,7 @@ a.science-link { text-decoration: underline; }
 .pub-entry sup { font-size: .7em; }
 .bibliography [hidden], .pub-tools[hidden] { display: none; }
 @media (max-width: 800px) {
-  .study-body { grid-template-columns: 1fr; }
+  .study-body, .study-anatomy { grid-template-columns: 1fr; }
   .study-illustration, .pub-years { position: static; }
   .study-illustration { max-width: 40rem; }
   .pub-tools:not([hidden]) { grid-template-columns: 1fr; gap: .45rem; }
